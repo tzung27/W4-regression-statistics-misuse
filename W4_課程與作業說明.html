@@ -74,6 +74,15 @@ details summary{cursor:pointer;font-weight:600;color:var(--pri)}
 .kpi .k{font-size:14px;color:var(--muted)}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
 @media print{nav{display:none} .steps>li,.card{break-inside:avoid}}
+.ws-q{background:#fffef9;border:1px solid #e3dccb;border-radius:12px;padding:16px 18px;margin:16px 0;box-shadow:0 2px 0 #efe8d6}
+.ws-h{font-weight:600;margin-bottom:10px}
+.ws-n{display:inline-block;background:var(--ink);color:#fff;border-radius:6px;padding:0 10px;margin-right:8px;font-size:14px}
+.ws-figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-bottom:10px}
+.ws-figs>div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px}
+.ws-figs .bad{color:var(--warn)} .ws-figs .good{color:var(--ok)}
+.ws-a th{width:20%;background:#f6f1e4;text-align:left;white-space:nowrap}
+.ws-a td{text-align:left;background:#fff}
+@media print{.ws-q{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -403,19 +412,172 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
 
 <!-- ============ 學習單 ============ -->
 <section id="sheet">
-  <h2>圖表分析學習單：怎麼分析一張圖</h2>
-  <p>學習單會給你一些圖表或新聞數據。每一題都可以照這個流程檢查：</p>
+  <h2>圖表分析學習單：實作步驟與完成樣貌</h2>
+  <div class="note info">學習單的檔案請向老師索取或到課程平台下載（不在本資料夾內）。下面用簡報〈統計的謬誤〉的案例當練習題，示範每一題從「讀題」到「重畫正確圖表」的完整作法，以及寫完後應該長什麼樣子。</div>
+
+  <h3>一、分析流程總覽</h3>
+  <p>每一題都照這個流程檢查：</p>
   <div class="fig"><svg id="flowSheet" viewBox="0 0 900 300"></svg></div>
 
-  <div class="card">
-    <h3 style="margin-top:0">回答格式（建議）</h3>
-    <table>
-      <tr><th style="width:22%">項目</th><th class="l">寫什麼</th><th class="l">例子</th></tr>
-      <tr><td>屬於哪一種謬誤</td><td class="l">對照上面 A-I～IV、B-I～V</td><td class="l">原點座標的誤導</td></tr>
-      <tr><td>錯在哪裡</td><td class="l">指出圖上具體的位置或數字</td><td class="l">Y 軸從 3.5 開始，讓 3.6 與 4.4 的差距看起來像 9 倍</td></tr>
-      <tr><td>造成的錯誤印象</td><td class="l">讀者會誤以為什麼</td><td class="l">其他公司不良率遠高於本公司</td></tr>
-      <tr><td>正確的做法</td><td class="l">改用哪種圖、怎麼調整</td><td class="l">Y 軸從 0 開始，或直接標出實際數值與差距 0.8 個百分點</td></tr>
+  <h3>二、實作步驟</h3>
+  <ol class="steps">
+    <li><h4>準備工具</h4>
+      打開學習單，旁邊開著簡報〈統計的謬誤〉和這個網頁的<a href="#misuse">統計謬誤</a>一節，方便對照。準備一個空白 Excel 檔，用來重畫正確的圖。</li>
+    <li><h4>讀題：把關鍵資訊圈出來</h4>
+      用螢光筆（或在學習單上用紅字）標出：
+      <ul style="margin:4px 0;padding-left:20px">
+        <li><b>數字與單位</b>：是「件」、「%」、「元」還是「每萬人」？</li>
+        <li><b>樣本數 n</b>：例如「樣本數：80」。</li>
+        <li><b>題型</b>：問卷是「單選」還是「可複選」？</li>
+        <li><b>圖的座標軸</b>：Y 軸最小值是多少？兩張圖的刻度一樣嗎？</li>
+      </ul></li>
+    <li><h4>四看檢查：判斷屬於哪一種謬誤</h4>
+      依上面的流程圖，依序看<b>資料類型 → 圖表類型 → 座標軸 → 數字</b>。用下表對照，寫下謬誤名稱：
+      <div style="overflow-x:auto;margin-top:8px"><table>
+        <tr><th>看到的現象</th><th>謬誤名稱</th><th>簡報頁</th></tr>
+        <tr><td class="l">只比總數，沒除以人口、規模</td><td>絕對 vs 相對（數字的錯覺 I）</td><td>p.3</td></tr>
+        <tr><td class="l">先減再加同樣百分比、成長率、進步幅度、漲幅比較</td><td>基值不同（數字的錯覺 II～IV）</td><td>p.4–7</td></tr>
+        <tr><td class="l">複選題畫成圓餅圖，百分比加起來超過 100%</td><td>複選題誤用圓餅圖（圖表的誤導 I）</td><td>p.8–9</td></tr>
+        <tr><td class="l">立體、傾斜的圓餅圖或長條圖</td><td>立體圖的視覺誤差（II）</td><td>p.10–11</td></tr>
+        <tr><td class="l">兩個總數不同的群體，各畫一張圓餅圖比較</td><td>百分比和絕對次數的誤導（III）</td><td>p.12</td></tr>
+        <tr><td class="l">Y 軸不是從 0 開始</td><td>原點座標的誤導（IV）</td><td>p.13–14</td></tr>
+        <tr><td class="l">兩張圖並排，但 Y 軸刻度不同</td><td>座標軸刻度的誤導（V）</td><td>p.15</td></tr>
+      </table></div></li>
+    <li><h4>計算驗證：用數字證明「圖在騙人」</h4>
+      光說「看起來差很多」不夠，要算出<b>圖上看起來的差距</b>和<b>真實差距</b>：
+<div class="formula"><span class="c">真實倍數　　</span> = 大的數值 ÷ 小的數值
+<span class="c">圖上長度倍數</span> = (大的數值 − Y軸最小值) ÷ (小的數值 − Y軸最小值)
+
+<span class="c">例：不良率</span>  真實 4.4 ÷ 3.6 ≈ 1.22 倍
+            圖上 (4.4−3.5) ÷ (3.6−3.5) = 0.9 ÷ 0.1 = 9 倍  ← 被放大了 7 倍多</div>
+      其他常用的算法：複選題把百分比加總（超過 100% 就不能用圓餅圖）、換算成「每萬人」、比較實際增加的金額而不只是百分比。</li>
+    <li><h4>用 Excel 重畫正確的圖</h4>
+      <ol style="margin:4px 0;padding-left:20px">
+        <li>把題目的數據輸入 Excel（第一欄類別，第二欄數值）。</li>
+        <li>選取資料 → <kbd>插入</kbd> → 選正確的圖（複選題、比較大小 → <b>直條圖</b>；部分與整體 → <b>平面</b>圓形圖）。</li>
+        <li>雙擊 Y 軸 → 「座標軸格式」→ <b>最小值設為 0</b>；兩張圖要比較時，<b>最大值設成一樣</b>。</li>
+        <li>圖表項目 <kbd>＋</kbd> → 勾選<b>資料標籤</b>，讓讀者直接看到數字。</li>
+        <li>標題寫清楚單位與樣本數，例如「不喜歡網咖的原因（可複選，n=80）」。</li>
+        <li>點圖表 → <kbd>Ctrl</kbd>+<kbd>C</kbd>，貼到學習單的「修正後」欄位（Word 可用「選擇性貼上 → 圖片」）。</li>
+      </ol>
+      <div class="fig"><svg id="xlAxis" viewBox="0 0 640 230"></svg><figcaption>雙擊 Y 軸 → 座標軸選項：最小值改 0、需要時固定最大值</figcaption></div>
+      <div class="note">如果最小值欄位旁邊顯示「自動」，Excel 會自己決定起點，常常不是 0。手動輸入 0 之後，右邊會出現「重設」按鈕，表示已改成固定值。</div></li>
+    <li><h4>寫答案：四欄格式</h4>
+      <div style="overflow-x:auto"><table>
+        <tr><th style="width:20%">欄位</th><th class="l">寫什麼</th><th class="l">好的寫法 vs 不夠的寫法</th></tr>
+        <tr><td>① 謬誤類型</td><td class="l">寫出名稱</td><td class="l">✓ 原點座標的誤導　✗ 圖怪怪的</td></tr>
+        <tr><td>② 錯在哪裡</td><td class="l">指出圖上具體的位置、數字</td><td class="l">✓ Y 軸從 3.5 開始　✗ 座標有問題</td></tr>
+        <tr><td>③ 錯誤印象＋驗證</td><td class="l">讀者會誤以為什麼，再用計算證明</td><td class="l">✓ 看起來差 9 倍，實際只差 1.22 倍　✗ 會被誤導</td></tr>
+        <tr><td>④ 正確做法</td><td class="l">改用哪種圖、怎麼設定，附上重畫的圖</td><td class="l">✓ Y 軸從 0 開始並加資料標籤（附圖）　✗ 畫對就好</td></tr>
+      </table></div></li>
+    <li><h4>存檔、上傳</h4>
+      檔名用「班級_座號_姓名_圖表分析學習單」，例如 <code>101_05_王小明_圖表分析學習單.docx</code>。如果平台只收 PDF，在 Word 用 <kbd>檔案</kbd> → <kbd>另存新檔</kbd> → 存檔類型選 <b>PDF</b>。上傳後點開確認圖片有顯示。</li>
+  </ol>
+
+  <h3>三、完成樣貌（範例答案）</h3>
+  <p class="muted">以下是每種謬誤各一題的完整作答範例。左邊是題目的圖，右邊是重畫後的正確圖，下方是四欄作答。</p>
+
+  <div class="ws-q">
+    <div class="ws-h"><span class="ws-n">第 1 題</span>網咖調查：「請問您不喜歡使用網咖的原因？（可複選）」樣本數 80</div>
+    <div class="ws-figs"><div><b class="bad">✗ 題目的圖</b><svg class="wsfig" data-draw="multi" data-v="0" viewBox="0 0 420 260"></svg></div>
+      <div><b class="good">✓ 修正後</b><svg class="wsfig" data-draw="multi" data-v="1" viewBox="0 0 420 260"></svg></div></div>
+    <table class="ws-a">
+      <tr><th>① 謬誤類型</th><td>複選題誤用圓餅圖（圖表的誤導 I）</td></tr>
+      <tr><th>② 錯在哪裡</th><td>題目是「可複選」，80 人共勾選 28+22+22+14+10+4 = 100 次，卻用圓餅圖表示。</td></tr>
+      <tr><th>③ 錯誤印象＋驗證</th><td>圓餅圖讓人以為各原因加起來是全部受訪者，例如「不需要」只占約四分之一。實際上 28 ÷ 80 = 35% 的人勾選「不需要」，各項百分比加總是 125%，不是 100%。</td></tr>
+      <tr><th>④ 正確做法</th><td>改用直條圖，以「勾選人數 ÷ 樣本數 80」計算百分比，標題註明「可複選，n=80」，並加上資料標籤。</td></tr>
     </table>
+  </div>
+
+  <div class="ws-q">
+    <div class="ws-h"><span class="ws-n">第 2 題</span>班上血型人數：A 22、B 27、O 40、AB 11（共 100 人）</div>
+    <div class="ws-figs"><div><b class="bad">✗ 題目的圖</b><svg class="wsfig" data-draw="pie3d" data-v="0" viewBox="0 0 420 260"></svg></div>
+      <div><b class="good">✓ 修正後</b><svg class="wsfig" data-draw="pie3d" data-v="1" viewBox="0 0 420 260"></svg></div></div>
+    <table class="ws-a">
+      <tr><th>① 謬誤類型</th><td>立體圖的視覺誤差（圖表的誤導 II）</td></tr>
+      <tr><th>② 錯在哪裡</th><td>圓餅圖被傾斜成立體，靠近讀者的 O 型、B 型多了一圈「側面」，後方的 A 型、AB 型被壓扁。</td></tr>
+      <tr><th>③ 錯誤印象＋驗證</th><td>B 型（27%）看起來比 A 型（22%）大很多，O 型看起來超過一半。實際上 O 型 40%，A 和 B 只差 5 個百分點。</td></tr>
+      <tr><th>④ 正確做法</th><td>Excel：右鍵圖表 → <b>變更圖表類型</b> → 選<b>平面圓形圖</b>，資料標籤勾選「百分比」。</td></tr>
+    </table>
+  </div>
+
+  <div class="ws-q">
+    <div class="ws-h"><span class="ws-n">第 3 題</span>兩家門市各類書籍銷售金額（萬元）：忠孝 90 萬、信義 190 萬</div>
+    <div class="ws-figs"><div><b class="bad">✗ 題目的圖</b><svg class="wsfig" data-draw="store" data-v="0" viewBox="0 0 420 260"></svg></div>
+      <div><b class="good">✓ 修正後</b><svg class="wsfig" data-draw="store" data-v="1" viewBox="0 0 420 260"></svg></div></div>
+    <table class="ws-a">
+      <tr><th>① 謬誤類型</th><td>百分比和絕對次數的誤導（圖表的誤導 III）</td></tr>
+      <tr><th>② 錯在哪裡</th><td>兩家門市總金額不同（90 萬 vs 190 萬），卻各畫一張一樣大的圓餅圖比較。</td></tr>
+      <tr><th>③ 錯誤印象＋驗證</th><td>漫畫在忠孝占 40 ÷ 90 ≈ 44%，在信義只占 50 ÷ 190 ≈ 26%，看起來忠孝的漫畫賣得比較好。實際金額是信義 50 萬 &gt; 忠孝 40 萬。</td></tr>
+      <tr><th>④ 正確做法</th><td>要比較金額時，用<b>群組直條圖</b>把兩家門市放在同一張圖、同一個刻度。若一定要用圓餅圖，要在圖上註明各自的總額。</td></tr>
+    </table>
+  </div>
+
+  <div class="ws-q">
+    <div class="ws-h"><span class="ws-n">第 4 題</span>今年 1–9 月貸款利率（%）：2.97、3.08、2.65、2.82、2.80、2.82、2.79、2.67、2.70</div>
+    <div class="ws-figs"><div><b class="bad">✗ 題目的圖</b><svg class="wsfig" data-draw="rate" data-v="0" viewBox="0 0 420 260"></svg></div>
+      <div><b class="good">✓ 修正後</b><svg class="wsfig" data-draw="rate" data-v="1" viewBox="0 0 420 260"></svg></div></div>
+    <table class="ws-a">
+      <tr><th>① 謬誤類型</th><td>原點座標的誤導（圖表的誤導 IV）</td></tr>
+      <tr><th>② 錯在哪裡</th><td>Y 軸從 2.5 開始、到 3.1 結束，只顯示 0.6 個百分點的範圍。</td></tr>
+      <tr><th>③ 錯誤印象＋驗證</th><td>2 月到 3 月下跌 3.08 − 2.65 = 0.43 個百分點，在題目的圖上占了 0.43 ÷ 0.6 ≈ 72% 的高度，看起來像崩盤。若 Y 軸從 0 到 3.5，只占 0.43 ÷ 3.5 ≈ 12%。</td></tr>
+      <tr><th>④ 正確做法</th><td>雙擊 Y 軸 → 最小值設 0。若真的需要放大看細節，必須在軸上加「≈」斷軸符號或註明「Y 軸未從 0 開始」。</td></tr>
+    </table>
+  </div>
+
+  <div class="ws-q">
+    <div class="ws-h"><span class="ws-n">第 5 題</span>某公司廣告：「本公司產品不良率 3.6%，其他公司 4.4%」</div>
+    <div class="ws-figs"><div><b class="bad">✗ 題目的圖</b><svg class="wsfig" data-draw="defect" data-v="0" viewBox="0 0 420 260"></svg></div>
+      <div><b class="good">✓ 修正後</b><svg class="wsfig" data-draw="defect" data-v="1" viewBox="0 0 420 260"></svg></div></div>
+    <table class="ws-a">
+      <tr><th>① 謬誤類型</th><td>原點座標的誤導（圖表的誤導 IV）</td></tr>
+      <tr><th>② 錯在哪裡</th><td>長條圖的 Y 軸從 3.5% 開始，長條的高度不再和數值成正比。</td></tr>
+      <tr><th>③ 錯誤印象＋驗證</th><td>圖上長度比 (4.4 − 3.5) ÷ (3.6 − 3.5) = 9 倍，看起來其他公司的不良率是本公司的 9 倍。真實倍數 4.4 ÷ 3.6 ≈ 1.22 倍，只差 0.8 個百分點。</td></tr>
+      <tr><th>④ 正確做法</th><td><b>長條圖的 Y 軸一定要從 0 開始</b>，並加上資料標籤 3.6% 和 4.4%。</td></tr>
+    </table>
+  </div>
+
+  <div class="ws-q">
+    <div class="ws-h"><span class="ws-n">第 6 題</span>兩家公司各產品銷售量：A 公司（面膜 60、保養品 20、化妝品 50）、B 公司（300、400、700）</div>
+    <div class="ws-figs"><div><b class="bad">✗ 題目的圖</b><svg class="wsfig" data-draw="scale" data-v="0" viewBox="0 0 420 260"></svg></div>
+      <div><b class="good">✓ 修正後</b><svg class="wsfig" data-draw="scale" data-v="1" viewBox="0 0 420 260"></svg></div></div>
+    <table class="ws-a">
+      <tr><th>① 謬誤類型</th><td>座標軸刻度的誤導（圖表的誤導 V）</td></tr>
+      <tr><th>② 錯在哪裡</th><td>兩張圖並排，但 A 公司的 Y 軸最大 80，B 公司最大 800，刻度差 10 倍。</td></tr>
+      <tr><th>③ 錯誤印象＋驗證</th><td>兩家公司的長條看起來差不多高，好像規模相當。實際總計 A 公司 130、B 公司 1,400，B 約是 A 的 10.8 倍；A 公司最高的面膜 60，還不到 B 公司面膜 300 的四分之一。</td></tr>
+      <tr><th>④ 正確做法</th><td>兩張圖的 Y 軸最大值都設成 800（雙擊 Y 軸 → 最大值），或合併成一張群組直條圖。</td></tr>
+    </table>
+  </div>
+
+  <div class="ws-q">
+    <div class="ws-h"><span class="ws-n">第 7 題</span>新聞：「颱風後空心菜每公斤從 15 元漲到 26 元，漲幅七成以上；調薪只有 3%，薪水永遠追不上菜價。」</div>
+    <table class="ws-a">
+      <tr><th>① 謬誤類型</th><td>基值不同（數字的錯覺 IV）</td></tr>
+      <tr><th>② 錯在哪裡</th><td>拿兩個基值差很多的東西直接比較漲幅百分比。</td></tr>
+      <tr><th>③ 錯誤印象＋驗證</th><td>菜價：26 − 15 = 11 元，11 ÷ 15 ≈ 73%。<br>薪資：以月薪 30,000 元計，3% = 900 元。<br>多出的 900 元可以多買 900 ÷ 26 ≈ 34 公斤空心菜，加薪金額遠大於菜價上漲的金額。</td></tr>
+      <tr><th>④ 正確做法</th><td>比較時要看<b>實際增加的金額</b>，或用整體物價（消費者物價指數）跟薪資比較，不能只挑單一商品的漲幅。</td></tr>
+    </table>
+  </div>
+
+  <div class="ws-q">
+    <div class="ws-h"><span class="ws-n">第 8 題</span>「臺北市病床數 24,899 床，遠多於花蓮縣 4,489 床，所以臺北市醫療資源最好。」</div>
+    <table class="ws-a">
+      <tr><th>① 謬誤類型</th><td>絕對 vs 相對（數字的錯覺 I）</td></tr>
+      <tr><th>② 錯在哪裡</th><td>只比較病床總數，沒有考慮人口數。</td></tr>
+      <tr><th>③ 錯誤印象＋驗證</th><td>每萬人病床數 = 病床數 ÷ 人口 × 10,000。<br>臺北市 24,899 ÷ 2,702,315 × 10,000 ≈ 92.14；新北市 ≈ 42.85；花蓮縣 4,489 ÷ 333,392 × 10,000 ≈ <b>134.65</b>，反而最高。</td></tr>
+      <tr><th>④ 正確做法</th><td>比較不同規模的縣市時，用「每萬人口病床數」這類相對指標。Excel：新增一欄 <code>=B2/C2*10000</code>（B 欄病床數、C 欄人口）。</td></tr>
+    </table>
+  </div>
+
+  <h3>四、自我檢核</h3>
+  <div class="card" style="padding:0;overflow-x:auto">
+  <table>
+    <tr><th>項目</th><th>待加強</th><th>達成</th><th>優秀</th></tr>
+    <tr><td>謬誤類型</td><td class="l">沒寫或寫錯</td><td class="l">寫出正確名稱</td><td class="l">名稱正確並對應簡報頁</td></tr>
+    <tr><td>錯在哪裡</td><td class="l">「圖怪怪的」</td><td class="l">指出圖上的位置</td><td class="l">指出位置和具體數字</td></tr>
+    <tr><td>驗證計算</td><td class="l">沒有計算</td><td class="l">算出真實數值</td><td class="l">同時算出「圖上看起來」與「真實」的差距</td></tr>
+    <tr><td>正確做法</td><td class="l">只寫「改正」</td><td class="l">說明要怎麼改</td><td class="l">附上用 Excel 重畫的正確圖</td></tr>
+  </table>
   </div>
 </section>
 
@@ -443,9 +605,11 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
       </ul></div>
     <div class="card"><span class="tag acc">學習單</span>
       <ul class="check">
-        <li>每題指出謬誤類型</li>
-        <li>具體說明錯在哪</li>
-        <li>提出正確畫法</li>
+        <li>每題寫出謬誤類型</li>
+        <li>具體說明錯在哪（位置＋數字）</li>
+        <li>計算「圖上」與「真實」差距</li>
+        <li>附上 Excel 重畫的正確圖</li>
+        <li>檔名：班級_座號_姓名</li>
         <li>已上傳到課程平台</li>
       </ul></div>
   </div>
@@ -585,7 +749,7 @@ function bars(s,o){const W=420,H=260,m={l:50,r:15,t:o.title?30:15,b:40};const n=
     o.series.forEach((se,j)=>{const w=bw*.7/ns,x=m.l+bw*i+bw*.15+j*w,v=se.v[i];el("rect",{x,y:Y(v),width:w-2,height:H-m.b-Y(v),fill:se.c||PAL[j]},s);el("text",{x:x+w/2-1,y:Y(v)-4,"text-anchor":"middle","font-size":11,fill:C.ink},s,v+(o.unit||""));});});
   el("line",{x1:m.l,x2:W-m.r,y1:H-m.b,y2:H-m.b,stroke:"#9aa3ad"},s);
   if(ns>1)o.series.forEach((se,j)=>{el("rect",{x:m.l+j*110,y:H-14,width:10,height:10,fill:se.c||PAL[j]},s);el("text",{x:m.l+14+j*110,y:H-5,"font-size":11,fill:C.ink},s,se.n);});
-  if(o.warnAxis){el("text",{x:m.l+4,y:H-m.b-4,"font-size":11,fill:C.warn,"font-weight":700},s,"⚠ 原點 ≠ 0");}}
+  if(o.warnAxis){el("text",{x:W-m.r,y:m.t-2,"text-anchor":"end","font-size":11,fill:C.warn,"font-weight":700},s,"⚠ Y 軸從 "+o.ymin+" 開始");}}
 const draw={
   multi(s,v){if(v==0){const vals=[28,22,22,14,10,4];pie(s,210,135,105,vals,["不需要","髒亂","吵雜","吸菸","老舊","其他"]);el("text",{x:210,y:254,"text-anchor":"middle","font-size":12,fill:C.warn,"font-weight":700},s,"80 人勾了 100 次 → 合計 125%，不是 100%！");}
     else bars(s,{cats:["不需要","環境髒亂","吵雜","有人吸菸","設備老舊","其他"],series:[{v:[35,28,28,18,13,5],c:C.pri}],ymin:0,ymax:40,ystep:10,unit:"%",title:"不喜歡網咖的原因（可複選，n=80）"});},
@@ -611,6 +775,24 @@ const draw={
 document.querySelectorAll(".btns").forEach(box=>{const id=box.dataset.for,s=document.getElementById(id);
   const go=v=>{clear(s);draw[id](s,+v);box.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.v==v));};
   box.addEventListener("click",e=>{if(e.target.dataset.v!=null)go(e.target.dataset.v);});go(0);});
+
+
+document.querySelectorAll("svg.wsfig").forEach(s=>draw[s.dataset.draw](s,+s.dataset.v));
+(function(){const s=document.getElementById("xlAxis");
+  el("rect",{x:10,y:10,width:250,height:200,fill:"#fff",stroke:"#ccc"},s);
+  [[0,3.6],[1,4.4]].forEach(([i,v])=>{const h=v/5*150;el("rect",{x:70+i*100,y:180-h,width:60,height:h,fill:C.pri},s);el("text",{x:100+i*100,y:175-h,"text-anchor":"middle","font-size":12},s,v+"%");});
+  el("line",{x1:40,x2:240,y1:180,y2:180,stroke:"#999"},s);el("line",{x1:40,x2:40,y1:25,y2:180,stroke:C.xl,"stroke-width":4},s);
+  el("text",{x:30,y:184,"text-anchor":"end","font-size":11,fill:"#666"},s,"0");
+  el("text",{x:150,y:202,"text-anchor":"middle","font-size":12,fill:C.xl,"font-weight":700},s,"① 雙擊 Y 軸（綠色粗線）");
+  el("rect",{x:290,y:10,width:340,height:200,fill:"#fafafa",stroke:"#ccc"},s);
+  el("text",{x:302,y:34,"font-size":14,"font-weight":700,fill:"#333"},s,"座標軸格式　▸ 座標軸選項");
+  [["最小值","0","重設"],["最大值","5.0","重設"],["主要","1.0","自動"]].forEach((r,i)=>{const y=52+i*38;
+    el("text",{x:302,y:y+18,"font-size":13,fill:"#333"},s,r[0]);
+    el("rect",{x:370,y,width:120,height:26,fill:"#fff",stroke:i<2?C.xl:"#bbb","stroke-width":i<2?2:1},s);
+    el("text",{x:380,y:y+18,"font-size":13,fill:"#222"},s,r[1]);
+    el("text",{x:505,y:y+18,"font-size":12,fill:i<2?C.xl:"#888"},s,r[2]);});
+  el("text",{x:302,y:180,"font-size":12,fill:C.xl,"font-weight":700},s,"② 最小值輸入 0");
+  el("text",{x:302,y:198,"font-size":12,fill:C.xl,"font-weight":700},s,"③ 並排比較時，兩張圖最大值設一樣");})();
 
 /* ---------- flow for worksheet ---------- */
 (function(){const s=document.getElementById("flowSheet");
