@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 4 週｜迴歸與統計資料誤用 — 課程與作業說明</title>
+<style>
+:root{
+  --bg:#f7f8fb; --card:#fff; --ink:#1f2933; --muted:#5b6672; --line:#e2e6ec;
+  --pri:#2f6fb3; --pri-soft:#e8f0fa; --ok:#2e8b57; --ok-soft:#e7f5ec;
+  --warn:#c0392b; --warn-soft:#fdecea; --acc:#d68910; --acc-soft:#fdf3e3;
+  --xl:#217346; --xl-soft:#e6f2ea;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;font-size:16px}
+header{background:linear-gradient(135deg,#24507f,#2f6fb3 60%,#3d8bd4);color:#fff;padding:40px 20px 32px}
+header .wrap{max-width:1040px;margin:0 auto}
+header small{opacity:.85;letter-spacing:.05em}
+header h1{margin:6px 0 8px;font-size:30px;line-height:1.35}
+header p{margin:0;opacity:.92}
+nav{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 4px rgba(0,0,0,.04)}
+nav .wrap{max-width:1040px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:0 12px}
+nav a{white-space:nowrap;padding:12px 12px;color:var(--muted);text-decoration:none;font-size:15px;border-bottom:3px solid transparent}
+nav a:hover{color:var(--pri);border-bottom-color:var(--pri)}
+main{max-width:1040px;margin:0 auto;padding:24px 16px 80px}
+section{margin:0 0 40px;scroll-margin-top:60px}
+h2{font-size:24px;margin:0 0 14px;padding-left:12px;border-left:6px solid var(--pri)}
+h3{font-size:19px;margin:26px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:14px 0;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.tag{display:inline-block;font-size:13px;padding:1px 10px;border-radius:99px;background:var(--pri-soft);color:var(--pri);font-weight:600;margin-right:6px}
+.tag.ok{background:var(--ok-soft);color:var(--ok)} .tag.warn{background:var(--warn-soft);color:var(--warn)} .tag.acc{background:var(--acc-soft);color:var(--acc)} .tag.xl{background:var(--xl-soft);color:var(--xl)}
+.note{border-left:5px solid var(--acc);background:var(--acc-soft);padding:12px 16px;border-radius:8px;margin:14px 0}
+.note.warn{border-color:var(--warn);background:var(--warn-soft)}
+.note.ok{border-color:var(--ok);background:var(--ok-soft)}
+.note.info{border-color:var(--pri);background:var(--pri-soft)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:center}
+th{background:#f0f3f7}
+td.l,th.l{text-align:left}
+code,kbd{font-family:Consolas,"Cascadia Mono",monospace;font-size:14px}
+code{background:#f1f3f6;padding:1px 6px;border-radius:4px;color:#8a2d55}
+kbd{border:1px solid #c9ced6;border-bottom-width:2px;border-radius:4px;padding:0 6px;background:#fff}
+.formula{font-family:Consolas,monospace;background:#1f2933;color:#e7f0f8;padding:10px 14px;border-radius:8px;overflow-x:auto;font-size:14.5px;line-height:1.7}
+.formula .c{color:#8fb3d1}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps>li{counter-increment:s;position:relative;padding:16px 18px 16px 70px;background:#fff;border:1px solid var(--line);border-radius:12px;margin:12px 0}
+.steps>li::before{content:counter(s);position:absolute;left:16px;top:16px;width:38px;height:38px;border-radius:50%;background:var(--pri);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:18px}
+.steps.xl>li::before{background:var(--xl)}
+.steps>li h4{margin:2px 0 6px;font-size:17px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:10px 0}
+.flow .box{flex:1 1 160px;background:var(--pri-soft);border:2px solid var(--pri);border-radius:10px;padding:10px 12px;text-align:center}
+.flow .box b{display:block;color:var(--pri);font-size:17px}
+.flow .arr{align-self:center;color:var(--pri);font-size:26px;font-weight:700}
+svg{max-width:100%;height:auto;display:block}
+.fig{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;margin:10px 0}
+.fig figcaption{font-size:14px;color:var(--muted);text-align:center;margin-top:4px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.btns button{font:inherit;font-size:14px;padding:5px 14px;border-radius:99px;border:1px solid var(--pri);background:#fff;color:var(--pri);cursor:pointer}
+.btns button.on{background:var(--pri);color:#fff}
+.check li{list-style:none;margin:6px 0}
+.check li::before{content:"☐ ";color:var(--pri);font-weight:700}
+.check{padding-left:4px}
+details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:10px 0}
+details summary{cursor:pointer;font-weight:600;color:var(--pri)}
+.answer{background:#fbfcfe;border:1px dashed #b9c6d6;border-radius:8px;padding:12px 16px;margin-top:10px}
+.muted{color:var(--muted)}
+.big{font-size:22px;font-weight:700}
+.kpi{text-align:center}
+.kpi .v{font-size:26px;font-weight:700;color:var(--pri)}
+.kpi .k{font-size:14px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
+@media print{nav{display:none} .steps>li,.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <small>北市陽明高中｜高一校訂必修</small>
+  <h1>第 4 週｜迴歸與統計資料誤用<br>課程重點與作業完成指南</h1>
+  <p>這一頁整理本週的兩份簡報（迴歸、圖表的誤用）、課堂示範的 Excel 檔，以及作業的完成步驟。</p>
+</div></header>
+
+<nav><div class="wrap">
+  <a href="#todo">📋 要交什麼</a>
+  <a href="#concept">📘 迴歸觀念</a>
+  <a href="#demo">🚦 課堂示範</a>
+  <a href="#hw">📝 Excel 作業</a>
+  <a href="#misuse">⚠️ 統計謬誤</a>
+  <a href="#sheet">🔍 學習單</a>
+  <a href="#check">✅ 繳交檢查</a>
+</div></nav>
+
+<main>
+
+<!-- ============ 要交什麼 ============ -->
+<section id="todo">
+  <h2>本週要完成的事</h2>
+  <p>總分 <b>100 分</b>，課程結束後上傳。共三件：</p>
+  <div class="grid g3">
+    <div class="card">
+      <span class="tag">1｜迴歸</span>
+      <h3 style="margin-top:8px">課堂示範</h3>
+      <p>檔案：<code>4.W4_課堂示範Excel 4</code>（學生版）<br>工作表 <b>EX 2-6</b>：15 個路口的「日均車流量」與「年度交通事故數」。</p>
+      <p class="muted">要做出：散佈圖 + 線性趨勢線 + 方程式 + R²，然後寫解讀。</p>
+      <a href="#demo">看步驟 →</a>
+    </div>
+    <div class="card">
+      <span class="tag acc">2｜圖表誤用</span>
+      <h3 style="margin-top:8px">圖表分析學習單</h3>
+      <p>需上傳。用簡報〈統計的謬誤〉學到的「數字的錯覺」與「圖表的誤導」，判斷圖表哪裡有問題。</p>
+      <p class="muted">學習單檔案不在這個資料夾裡，請向老師索取或到課程平台下載。</p>
+      <a href="#sheet">看分析方法 →</a>
+    </div>
+    <div class="card">
+      <span class="tag xl">3｜作業</span>
+      <h3 style="margin-top:8px">Excel 4 作業</h3>
+      <p>檔案：<code>4.W4_學生練習_Excel 4作業</code><br>某國 2000–2024 年「機動車輛登記數」與「年度總事故件數」。</p>
+      <p class="muted">要做出：散佈圖 + 迴歸分析 + 文字討論。</p>
+      <a href="#hw">看步驟 →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 迴歸觀念 ============ -->
+<section id="concept">
+  <h2>迴歸的核心觀念</h2>
+
+  <h3>資料分析四步驟</h3>
+  <p>本週所有題目都照這四步走：</p>
+  <div class="flow">
+    <div class="box"><b>Step 1</b>確認問題（變數）</div><div class="arr">➜</div>
+    <div class="box"><b>Step 2</b>判斷變數類型</div><div class="arr">➜</div>
+    <div class="box"><b>Step 3</b>選擇適當的圖表工具</div><div class="arr">➜</div>
+    <div class="box"><b>Step 4</b>解讀數據</div>
+  </div>
+
+  <h3>選圖表的依據</h3>
+  <div class="card" style="padding:0;overflow-x:auto">
+  <table>
+    <tr><th>資料類型</th><th>表格</th><th class="l">統計圖</th></tr>
+    <tr><td>類別資料</td><td class="l">單變數：次數分配表<br>雙變數：交叉分析表</td>
+        <td class="l">長條圖：比較類別項目<br>圓餅圖：部分與整體<br>群組長條圖：比較類別（雙變數）<br>堆疊圖：加總概念（雙變數）</td></tr>
+    <tr style="background:#fff7f6"><td><b style="color:var(--warn)">數值資料</b></td><td class="l">分組資料：次數分配表</td>
+        <td class="l">分組資料：直方圖（單變數）<br><b style="color:var(--warn)">未分組資料：散佈圖（雙變數）← 本週重點</b></td></tr>
+  </table>
+  </div>
+  <p>兩個變數都是<b>數值</b>（例如車流量與事故數），又想知道「一個變大時，另一個會不會跟著變」，就用<b>散佈圖</b>，再加上<b>迴歸直線（趨勢線）</b>。</p>
+
+  <h3>名詞解釋</h3>
+  <div class="grid g2">
+    <div class="card">
+      <span class="tag">迴歸直線</span>
+      <p style="font-size:20px;margin:8px 0"><b>y = a x + b</b></p>
+      <ul style="margin:0;padding-left:20px">
+        <li><b>x</b>：自變數（橫軸，原因方），例如車流量</li>
+        <li><b>y</b>：應變數（縱軸，結果方），例如事故數</li>
+        <li><b>a（斜率）</b>：x 每增加 1 單位，y 平均增加多少</li>
+        <li><b>b（截距）</b>：x = 0 時的 y 值（常常沒有實際意義）</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag">判定係數 R²</span>
+      <p style="margin:8px 0">介於 0～1。表示 y 的變化有多少比例能用這條直線解釋。</p>
+      <svg viewBox="0 0 400 60" aria-label="R平方值尺度">
+        <defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#e5e7eb"/><stop offset="1" stop-color="#2f6fb3"/></linearGradient></defs>
+        <rect x="10" y="10" width="380" height="16" rx="8" fill="url(#rg)"/>
+        <text x="10" y="45" font-size="13" fill="#5b6672">0 幾乎沒關係</text>
+        <text x="200" y="45" font-size="13" fill="#5b6672" text-anchor="middle">0.5 中度</text>
+        <text x="390" y="45" font-size="13" fill="#5b6672" text-anchor="end">1 完全落在線上</text>
+      </svg>
+      <p class="muted" style="margin:4px 0 0">相關係數 r = ±√R²，正負號跟斜率相同。r &gt; 0 為正相關，r &lt; 0 為負相關。</p>
+    </div>
+  </div>
+
+  <h3>相關的三種樣子</h3>
+  <div class="fig"><svg id="corrTypes" viewBox="0 0 900 230"></svg>
+  <figcaption>散佈圖的點越貼近一條直線，R² 越接近 1</figcaption></div>
+
+  <div class="note warn"><b>重要：相關不等於因果。</b>兩個變數一起變大，可能是有第三個因素同時影響兩者（例如「時間」、「人口成長」）。寫解讀時要小心用詞，例如寫「呈正相關」、「預期增加約…」，不要寫「車流量造成事故」。</div>
+</section>
+
+<!-- ============ 課堂示範 ============ -->
+<section id="demo">
+  <h2>課堂示範：車流量與事故數量</h2>
+  <div class="card">
+    <p style="margin-top:0"><b>情境：</b>交通部統計年報指出，「交通暴露量」（單位時間內通過路口的車流量）是影響事故機率最關鍵的基礎因子。但相同車流量下，路型設計、號誌管制、車流交織也會造成差異。這裡選了某都會區 15 個關鍵路口，分析「日均車流量（千輛/日）」與「年度交通事故數（件）」的關係。</p>
+    <div class="grid g3" style="margin-top:8px">
+      <div><span class="tag">Step 1 問題</span><br>日均車流量與年度事故數的關係</div>
+      <div><span class="tag">Step 2 類型</span><br>雙數值變數<br><span class="muted">母體：全國路口；樣本：15 個路口</span></div>
+      <div><span class="tag">Step 3 圖表</span><br>散佈圖 + 線性趨勢線</div>
+    </div>
+  </div>
+
+  <details>
+    <summary>展開原始資料（工作表 EX 2-6，B6:C20）</summary>
+    <div style="overflow-x:auto"><table id="demoTable"></table></div>
+    <p class="muted">注意：第 4 列「編號／身高／體重」是範本留下的舊標題，<b>不要選到</b>。真正的欄名在第 5 列。</p>
+  </details>
+
+  <h3>Excel 操作步驟</h3>
+  <ol class="steps xl">
+    <li><h4>選取資料範圍</h4>
+      用滑鼠框選 <code>B5:C20</code>（包含第 5 列的欄名，不含 A 欄的路口名稱）。<br>
+      B 欄會變成 X 軸（車流量），C 欄變成 Y 軸（事故數）。
+      <div class="fig"><svg id="xlSelect" viewBox="0 0 640 250"></svg><figcaption>只選 B、C 兩欄；左欄自動成為 X 軸</figcaption></div>
+    </li>
+    <li><h4>插入散佈圖</h4>
+      功能區 <kbd>插入</kbd> → 「圖表」群組 → <kbd>插入 XY 散佈圖或泡泡圖</kbd> → 選第一個 <b>散佈圖</b>（只有點、沒有線）。
+      <div class="fig"><svg id="xlRibbon" viewBox="0 0 640 200"></svg><figcaption>插入 → XY 散佈圖 → 散佈圖</figcaption></div>
+      <div class="note warn">不要選「折線圖」。折線圖的 X 軸是等距的類別，不會照車流量的數值排列。</div>
+    </li>
+    <li><h4>加上標題與座標軸標題</h4>
+      點圖表 → 右上角 <kbd>＋</kbd>（圖表項目）→ 勾選 <b>座標軸標題</b>、<b>圖表標題</b>。<br>
+      建議：圖表標題「日均車流量與年度交通事故數」；X 軸「日均車流量（千輛/日）」；Y 軸「年度交通事故數（件）」。
+    </li>
+    <li><h4>加入線性趨勢線，顯示方程式與 R²</h4>
+      在任一個資料點上按右鍵 → <kbd>加入趨勢線</kbd> → 右側窗格選 <b>線性</b>，往下勾選：<br>
+      ☑ <b>在圖表上顯示方程式</b>　☑ <b>在圖表上顯示 R 平方值</b>
+      <div class="fig"><svg id="xlTrend" viewBox="0 0 640 260"></svg><figcaption>右鍵選單與「趨勢線格式」窗格</figcaption></div>
+    </li>
+    <li><h4>（選做）調整座標軸範圍，讓點不擠在角落</h4>
+      雙擊 X 軸 → 「座標軸選項」→ <b>最小值</b>改為 10、<b>最大值</b>改為 50。<br>
+      <span class="muted">這樣做在散佈圖上可以接受，因為重點是看趨勢。但長條圖如果截斷 Y 軸會誤導讀者（見<a href="#misuse">統計謬誤</a>）。</span>
+    </li>
+    <li><h4>用函數驗算（加分）</h4>
+      在空白儲存格（例如 F6 起）輸入下面的函數，結果應該跟圖上的方程式一致：
+<div class="formula"><span class="c">斜率 a　　</span> =SLOPE(C6:C20, B6:B20)          → 2.853
+<span class="c">截距 b　　</span> =INTERCEPT(C6:C20, B6:B20)      → 8.637
+<span class="c">R²　　　　</span> =RSQ(C6:C20, B6:B20)            → 0.957
+<span class="c">相關係數 r</span> =CORREL(B6:B20, C6:C20)         → 0.978
+<span class="c">預測 50 千輛</span> =FORECAST.LINEAR(50, C6:C20, B6:B20) → 151.3</div>
+      <span class="muted">記法：這些函數都是先放 <b>Y（C 欄）</b>、再放 <b>X（B 欄）</b>，只有 CORREL 順序不影響結果。</span>
+    </li>
+  </ol>
+
+  <h3>完成後的樣子</h3>
+  <div class="fig"><svg id="demoChart" viewBox="0 0 760 460"></svg>
+  <figcaption>工作表「EX 2-6（完成檔）」的結果：y = 2.853x + 8.637，R² = 0.957</figcaption></div>
+
+  <h3>Step 4：解讀數據（三段式寫法）</h3>
+  <div class="grid g3">
+    <div class="card"><span class="tag">1. 統計關聯性</span>
+      <p>15 個路口的日均車流量與年度事故數呈<b>高度正相關</b>（R² = 0.957）。斜率約 <b>2.85</b>：日均車流量每增加 1,000 輛，預期年度事故增加約 <b>2.85 件</b>。</p></div>
+    <div class="card"><span class="tag">2. 實務意涵</span>
+      <p>結果支持「交通暴露量」是事故的關鍵因素。高車流量路口車流交織點多、車速差大、反應時間受限，碰撞風險明顯較高（如路口 N、M、L）。</p></div>
+    <div class="card"><span class="tag">3. 改善建議</span>
+      <p>針對車流量 &gt; 35 千輛/日且事故偏高的路口，單靠執法難以根本改善。建議導入<b>時相分流</b>（左轉專用時相、偏心左轉車道）與<b>路口簡化設計</b>。</p></div>
+  </div>
+  <div class="note info"><b>進階觀察：</b>看殘差（點離直線多遠）。例如路口 B（17.7 千輛，51 件）比預測值 59 件<b>少</b>約 8 件；路口 N（44.3 千輛，144 件）比預測值 135 件<b>多</b>約 9 件。高於直線的路口代表「同樣車流量下更危險」，可以優先檢討路型或號誌。</div>
+</section>
+
+<!-- ============ 作業 ============ -->
+<section id="hw">
+  <h2>Excel 4 作業：機動車輛登記數與總事故件數</h2>
+  <div class="card">
+    <p style="margin-top:0"><b>題目：</b>某國的機動車輛登記數和年度總事故件數，從西元 2000 年至 2024 年的紀錄如下，請依登記數量和總事故件數的關係進行討論。</p>
+    <div class="grid g3">
+      <div><span class="tag">Step 1 問題</span><br>機動車輛登記數與年度總事故件數的關係</div>
+      <div><span class="tag">Step 2 類型</span><br>雙數值變數（25 筆，每年一筆）</div>
+      <div><span class="tag">Step 3 圖表</span><br>散佈圖 + 線性趨勢線</div>
+    </div>
+  </div>
+
+  <details>
+    <summary>展開原始資料（Sheet1，A3:C28）</summary>
+    <div style="overflow-x:auto"><table id="hwTable"></table></div>
+  </details>
+
+  <h3>詳細步驟</h3>
+  <ol class="steps xl">
+    <li><h4>打開檔案、另存新檔</h4>
+      開啟 <code>4.W4_學生練習_Excel 4作業.xlsx</code>，先 <kbd>檔案</kbd> → <kbd>另存新檔</kbd>，檔名加上班級座號姓名（例如 <code>101_05_王小明_Excel4作業.xlsx</code>），避免覆蓋原檔。</li>
+    <li><h4>選取資料：B3:C28</h4>
+      只選 B、C 兩欄（含第 3 列欄名）。<b>不要選 A 欄「年份」</b>，否則 Excel 會把年份也當成一組資料畫上去。
+      <div class="note">X 軸＝機動車輛登記數（原因方），Y 軸＝年度總事故件數（結果方）。B 欄在左，Excel 會自動把它當 X 軸。</div>
+    </li>
+    <li><h4>插入散佈圖</h4>
+      <kbd>插入</kbd> → <kbd>插入 XY 散佈圖或泡泡圖</kbd> → <b>散佈圖</b>。把圖表拖到資料右邊（例如 E3 附近），不要蓋住資料。</li>
+    <li><h4>加標題</h4>
+      圖表標題：「機動車輛登記數與年度總事故件數（2000–2024）」<br>
+      X 軸標題：「機動車輛登記數（輛）」　Y 軸標題：「年度總事故件數（件）」</li>
+    <li><h4>加入趨勢線、方程式與 R²</h4>
+      右鍵點資料點 → <kbd>加入趨勢線</kbd> → <b>線性</b> → 勾選「在圖表上顯示方程式」與「在圖表上顯示 R 平方值」。<br>
+      圖上應出現：<b>y = 0.0169x − 22823　R² = 0.9803</b>
+      <div class="note">如果方程式顯示成 <code>y = 0.0169x - 22823</code> 看不出意義，可以把斜率換算：0.0169 件/輛 × 10,000 ＝ <b>每多 1 萬輛車，事故約多 169 件</b>。</div>
+    </li>
+    <li><h4>調整 X 軸（讓點分布開來）</h4>
+      雙擊 X 軸 → 座標軸選項 → 最小值 <code>10000000</code>、最大值 <code>25000000</code>；「顯示單位」可選 <b>百萬</b>，數字比較好讀。</li>
+    <li><h4>用函數驗算，並做一個「事故率」輔助欄</h4>
+      在 E 欄以後的空白處輸入：
+<div class="formula"><span class="c">斜率 a　　</span> =SLOPE(C4:C28, B4:B28)       → 0.016898
+<span class="c">截距 b　　</span> =INTERCEPT(C4:C28, B4:B28)   → -22823
+<span class="c">R²　　　　</span> =RSQ(C4:C28, B4:B28)         → 0.9803
+<span class="c">相關係數 r</span> =CORREL(B4:B28, C4:C28)      → 0.990</div>
+      再在 <code>D3</code> 輸入「每萬輛事故數」，<code>D4</code> 輸入 <code>=C4/B4*10000</code>，往下填滿到 D28。
+      <div class="note info">事故率從 2000 年約 <b>140.5</b> 件/萬輛，到 2024 年約 <b>159.0</b> 件/萬輛。也就是說，事故不只是跟著車輛「等比例」增加，每輛車對應的事故還變多了。這是很好的討論素材。</div>
+    </li>
+    <li><h4>撰寫討論（照四步驟 + 謬誤檢查）</h4>
+      在圖表下方合併幾格儲存格，或插入文字方塊，寫下你的討論。參考下面的架構。</li>
+  </ol>
+
+  <h3>作業完成示意圖</h3>
+  <div class="fig"><svg id="hwChart" viewBox="0 0 760 460"></svg>
+  <figcaption>y = 0.0169x − 22823，R² = 0.9803（X 軸以「百萬輛」為單位顯示）</figcaption></div>
+  <div class="fig"><svg id="hwRate" viewBox="0 0 760 300"></svg>
+  <figcaption>輔助分析：每萬輛車的事故件數（D 欄）逐年變化</figcaption></div>
+
+  <h3>討論怎麼寫？</h3>
+  <div class="grid g2">
+    <div class="card"><span class="tag">1. 統計關聯性</span>
+      <p>寫出方程式、R²、斜率的意義（換算成「每增加 1 萬輛」比較好懂），並說明是正相關還是負相關、強或弱。</p></div>
+    <div class="card"><span class="tag">2. 實務意涵</span>
+      <p>車輛越多→道路越擁擠→衝突點越多。再用「每萬輛事故數」說明事故增加的速度是否比車輛還快。</p></div>
+    <div class="card"><span class="tag warn">3. 謬誤檢查（加分關鍵）</span>
+      <ul style="margin:0;padding-left:20px">
+        <li><b>相關不等於因果：</b>兩者都隨「時間」增加，人口、都市化、道路里程、統計方式改變也可能同時影響。</li>
+        <li><b>截距 −22823 沒有實際意義：</b>車輛數不可能接近 0，事故也不可能為負數。</li>
+        <li><b>不可過度外推：</b>資料只到 2,350 萬輛，用這條線預測 5,000 萬輛的情況並不可靠。</li>
+        <li><b>絕對 vs 相對：</b>只看事故件數會忽略車輛基數變大，要看「事故率」。</li>
+      </ul></div>
+    <div class="card"><span class="tag">4. 建議</span>
+      <p>例如：控制車輛總量或鼓勵大眾運輸、加強高風險路段工程改善、駕駛教育。建議要對應到你前面的發現。</p></div>
+  </div>
+
+  <details>
+    <summary>參考範例（先自己寫，再打開對照）</summary>
+    <div class="answer">
+      <p><b>1. 統計關聯性：</b>根據 2000–2024 年共 25 筆資料，機動車輛登記數與年度總事故件數呈高度正相關（R² = 0.9803，r ≈ 0.99）。迴歸方程式為 y = 0.0169x − 22823，表示登記車輛每增加 1 萬輛，年度事故件數預期增加約 169 件。</p>
+      <p><b>2. 實務意涵：</b>車輛數從 1,200 萬增加到 2,350 萬（約 1.96 倍），事故件數從約 16.9 萬件增加到約 37.4 萬件（約 2.2 倍），事故成長比車輛快。每萬輛車的事故數也從約 140 件升到約 159 件，顯示交通安全環境並沒有隨著車輛增加而改善。</p>
+      <p><b>3. 限制：</b>兩者都隨年份增加，相關不代表車輛數是唯一原因，人口、都市化、道路設計與統計標準的改變都可能影響。截距為負沒有實際意義；也不應把這條線外推到資料範圍以外。</p>
+      <p><b>4. 建議：</b>除了控制車輛成長、發展大眾運輸外，也應針對事故率上升的原因（例如高風險路口、機車比例）進行工程改善與交通安全教育。</p>
+    </div>
+  </details>
+</section>
+
+<!-- ============ 統計謬誤 ============ -->
+<section id="misuse">
+  <h2>統計的謬誤：數字的錯覺與圖表的誤導</h2>
+  <p>簡報〈統計的謬誤〉分成兩大類。寫學習單時，先判斷是哪一類，再說明「錯在哪」與「怎麼改」。</p>
+
+  <h3>A. 數字的錯覺</h3>
+  <div class="grid g2">
+    <div class="card"><span class="tag acc">I. 絕對 vs 相對</span>
+      <p>2014 年病床數：臺北市 24,899、新北市 16,998、花蓮縣 4,489。看起來臺北最多。</p>
+      <table><tr><th>縣市</th><th>病床數</th><th>人口</th><th>每萬人病床</th></tr>
+        <tr><td>臺北市</td><td>24,899</td><td>2,702,315</td><td>92.14</td></tr>
+        <tr><td>新北市</td><td>16,998</td><td>3,966,818</td><td>42.85</td></tr>
+        <tr style="background:var(--ok-soft)"><td>花蓮縣</td><td>4,489</td><td>333,392</td><td><b>134.65</b></td></tr></table>
+      <p class="muted" style="margin-bottom:0">除以人口後，花蓮縣反而最高。<b>比較不同規模的對象，要用相對數字。</b></p></div>
+    <div class="card"><span class="tag acc">II. 基值不同（減薪再加薪）</span>
+      <div class="fig" style="border:0;padding:0"><svg id="salary" viewBox="0 0 420 190"></svg></div>
+      <p class="muted" style="margin-bottom:0">減 10% 是以 30,000 為基準（−3,000），加 10% 是以 27,000 為基準（+2,700），最後只有 29,700 元。</p></div>
+    <div class="card"><span class="tag acc">III. 成長率的基值</span>
+      <p>2014 年經濟成長率：臺灣 3.8%、美國 2.4%、中國大陸 7.3%。但人均生產毛額分別是 22,635、54,605、7,591 美元，實際增加約 860、1,310、550 美元。</p>
+      <p>考試：A 從 20 分進步到 40 分（+100%）；B 從 90 分到 100 分（+11%）。B 要再進步 100% 是不可能的。</p>
+      <p class="muted" style="margin-bottom:0"><b>百分比大不代表實際增加多。</b></p></div>
+    <div class="card"><span class="tag acc">IV. 不同事物的漲幅比較</span>
+      <p>颱風後空心菜每公斤從 15 元漲到 26 元（漲七成），而調薪只有 3%，所以「薪水永遠追不上菜價」？</p>
+      <p class="muted" style="margin-bottom:0">錯。薪資基值是幾萬元，菜價基值只有十幾元，<b>基值不同不能直接比百分比</b>。</p></div>
+  </div>
+
+  <h3>B. 圖表的誤導</h3>
+  <p class="muted">點按鈕切換「誤導版」和「正確版」：</p>
+
+  <div class="grid g2">
+    <div class="card"><span class="tag warn">I. 複選題用圓餅圖</span>
+      <p>「不喜歡網咖的原因（可複選）」樣本 80 人，共被勾選 100 次，百分比加起來 <b>125%</b>，超過 100%。</p>
+      <div class="btns" data-for="multi"><button class="on" data-v="0">誤導：圓餅圖</button><button data-v="1">正確：長條圖</button></div>
+      <svg id="multi" viewBox="0 0 420 260"></svg>
+      <p class="muted" style="margin-bottom:0"><b>複選題絕對不能用圓餅圖</b>，因為圓餅圖代表「部分加起來剛好是整體」。</p></div>
+
+    <div class="card"><span class="tag warn">II. 立體圖的視覺誤差</span>
+      <p>血型人數 A 22、B 27、O 40、AB 11。立體圓餅圖把前方的扇形放大、後方的壓扁。</p>
+      <div class="btns" data-for="pie3d"><button class="on" data-v="0">誤導：立體圓餅</button><button data-v="1">正確：平面圓餅</button></div>
+      <svg id="pie3d" viewBox="0 0 420 260"></svg>
+      <p class="muted" style="margin-bottom:0">簡報例子：Macworld 2008 發表會的立體圓餅圖，讓 19.5% 的區塊看起來比 21.2% 還大。</p></div>
+
+    <div class="card"><span class="tag warn">III. 百分比 vs 絕對次數</span>
+      <p>忠孝門市總銷售 90 萬，信義門市 190 萬。各畫一個圓餅圖，看起來「漫畫」在忠孝占比較大，但實際金額信義較多（50 萬 vs 40 萬）。</p>
+      <div class="btns" data-for="store"><button class="on" data-v="0">誤導：兩個圓餅</button><button data-v="1">正確：群組長條</button></div>
+      <svg id="store" viewBox="0 0 420 260"></svg></div>
+
+    <div class="card"><span class="tag warn">IV. 原點不是 0</span>
+      <p>貸款利率 1–9 月介於 2.65%–3.08%。Y 軸從 2.5 開始時，看起來像是暴漲暴跌。</p>
+      <div class="btns" data-for="rate"><button class="on" data-v="0">誤導：Y 軸 2.5–3.1</button><button data-v="1">正確：Y 軸 0–3.5</button></div>
+      <svg id="rate" viewBox="0 0 420 260"></svg></div>
+
+    <div class="card"><span class="tag warn">IV. 原點不是 0（長條圖）</span>
+      <p>不良率：本公司 3.6%、其他公司 4.4%。Y 軸從 3.5 開始，其他公司看起來是本公司的 9 倍。</p>
+      <div class="btns" data-for="defect"><button class="on" data-v="0">誤導：Y 軸從 3.5</button><button data-v="1">正確：Y 軸從 0</button></div>
+      <svg id="defect" viewBox="0 0 420 260"></svg></div>
+
+    <div class="card"><span class="tag warn">V. 座標軸刻度不同</span>
+      <p>A 公司（總計 130）和 B 公司（總計 1,400）各畫一張圖，Y 軸刻度各自調整，兩張圖的長條看起來差不多高。</p>
+      <div class="btns" data-for="scale"><button class="on" data-v="0">誤導：各自刻度</button><button data-v="1">正確：同一刻度</button></div>
+      <svg id="scale" viewBox="0 0 420 260"></svg></div>
+  </div>
+</section>
+
+<!-- ============ 學習單 ============ -->
+<section id="sheet">
+  <h2>圖表分析學習單：怎麼分析一張圖</h2>
+  <p>學習單會給你一些圖表或新聞數據。每一題都可以照這個流程檢查：</p>
+  <div class="fig"><svg id="flowSheet" viewBox="0 0 900 300"></svg></div>
+
+  <div class="card">
+    <h3 style="margin-top:0">回答格式（建議）</h3>
+    <table>
+      <tr><th style="width:22%">項目</th><th class="l">寫什麼</th><th class="l">例子</th></tr>
+      <tr><td>屬於哪一種謬誤</td><td class="l">對照上面 A-I～IV、B-I～V</td><td class="l">原點座標的誤導</td></tr>
+      <tr><td>錯在哪裡</td><td class="l">指出圖上具體的位置或數字</td><td class="l">Y 軸從 3.5 開始，讓 3.6 與 4.4 的差距看起來像 9 倍</td></tr>
+      <tr><td>造成的錯誤印象</td><td class="l">讀者會誤以為什麼</td><td class="l">其他公司不良率遠高於本公司</td></tr>
+      <tr><td>正確的做法</td><td class="l">改用哪種圖、怎麼調整</td><td class="l">Y 軸從 0 開始，或直接標出實際數值與差距 0.8 個百分點</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ============ 繳交檢查 ============ -->
+<section id="check">
+  <h2>繳交前檢查清單</h2>
+  <div class="grid g3">
+    <div class="card"><span class="tag">課堂示範</span>
+      <ul class="check">
+        <li>散佈圖（不是折線圖）</li>
+        <li>圖表標題、X/Y 軸標題</li>
+        <li>線性趨勢線</li>
+        <li>方程式 y = 2.853x + 8.637</li>
+        <li>R² = 0.957</li>
+        <li>三段式解讀</li>
+      </ul></div>
+    <div class="card"><span class="tag xl">Excel 4 作業</span>
+      <ul class="check">
+        <li>檔名含班級座號姓名</li>
+        <li>只選 B、C 欄畫散佈圖</li>
+        <li>標題、軸標題、單位</li>
+        <li>趨勢線＋方程式＋R²（0.9803）</li>
+        <li>斜率換算成「每萬輛約 169 件」</li>
+        <li>討論含「相關≠因果」等限制</li>
+      </ul></div>
+    <div class="card"><span class="tag acc">學習單</span>
+      <ul class="check">
+        <li>每題指出謬誤類型</li>
+        <li>具體說明錯在哪</li>
+        <li>提出正確畫法</li>
+        <li>已上傳到課程平台</li>
+      </ul></div>
+  </div>
+</section>
+
+</main>
+<footer>依據課程資料夾「迴歸與統計資料誤用」整理｜數值以 Excel 的 SLOPE／INTERCEPT／RSQ 計算結果為準</footer>
+
+<script>
+const NS="http://www.w3.org/2000/svg";
+const C={pri:"#2f6fb3",pri2:"#8fb4dc",warn:"#c0392b",ok:"#2e8b57",acc:"#d68910",grid:"#e6e9ef",ink:"#1f2933",mut:"#5b6672",xl:"#217346"};
+const PAL=["#2f6fb3","#d68910","#2e8b57","#8e44ad","#c0392b","#16a085"];
+function el(tag,attrs,parent,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e;}
+function clear(s){while(s.firstChild)s.removeChild(s.firstChild);}
+function linreg(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxy=0,sxx=0,syy=0;for(let i=0;i<n;i++){sxy+=(x[i]-mx)*(y[i]-my);sxx+=(x[i]-mx)**2;syy+=(y[i]-my)**2;}const a=sxy/sxx;return{a,b:my-a*mx,r2:sxy*sxy/(sxx*syy)};}
+function fmt(n){return n.toLocaleString("zh-TW");}
+
+/* ---------- data ---------- */
+const demo={names:"ABCDEFGHIJKLMNO".split("").map(c=>"路口 "+c),
+  x:[16.4,17.7,20.9,21.6,23.9,24.1,26.9,27.4,29.4,31.7,38.5,41.8,42.4,44.3,44.6],
+  y:[66,51,76,66,75,75,79,90,92,96,122,129,130,144,127]};
+const hw={yr:[],x:[],y:[168609,198235,189285,208302,211897,214698,217808,242066,247888,245502,280029,277123,271425,292843,290014,301389,316311,308072,330857,345567,333078,343227,365973,353902,373734]};
+for(let i=0;i<25;i++)hw.yr.push(2000+i);
+hw.x=[12000000,12479167,12958333,13437500,13916667,14395833,14875000,15354167,15833333,16312500,16791667,17270833,17750000,18229167,18708333,19187500,19666667,20145833,20625000,21104167,21583333,22062500,22541667,23020833,23500000];
+
+/* ---------- tables ---------- */
+(function(){const t=document.getElementById("demoTable");let h="<tr><th>列</th><th>A 觀察路口/路段</th><th>B 日均車流量(千輛)</th><th>C 年度交通事故數(件)</th></tr>";
+demo.x.forEach((v,i)=>h+=`<tr><td>${i+6}</td><td>${demo.names[i]}</td><td>${v}</td><td>${demo.y[i]}</td></tr>`);t.innerHTML=h;
+const u=document.getElementById("hwTable");h="<tr><th>列</th><th>A 年份</th><th>B 機動車輛登記數(輛)</th><th>C 年度總事故件數(件)</th><th>D 每萬輛事故數（自行新增）</th></tr>";
+hw.x.forEach((v,i)=>h+=`<tr><td>${i+4}</td><td>${hw.yr[i]}</td><td>${fmt(v)}</td><td>${fmt(hw.y[i])}</td><td>${(hw.y[i]/v*1e4).toFixed(1)}</td></tr>`);u.innerHTML=h;})();
+
+/* ---------- generic scatter ---------- */
+function scatter(svg,o){
+  clear(svg);const W=+svg.viewBox.baseVal.width,H=+svg.viewBox.baseVal.height;
+  const m={l:o.ml||80,r:30,t:o.title?50:20,b:60};
+  const X=v=>m.l+(v-o.xmin)/(o.xmax-o.xmin)*(W-m.l-m.r), Y=v=>H-m.b-(v-o.ymin)/(o.ymax-o.ymin)*(H-m.t-m.b);
+  if(o.title)el("text",{x:W/2,y:28,"text-anchor":"middle","font-size":18,"font-weight":700,fill:C.ink},svg,o.title);
+  for(let v=o.ymin;v<=o.ymax+1e-9;v+=o.ystep){el("line",{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),stroke:C.grid},svg);el("text",{x:m.l-8,y:Y(v)+4,"text-anchor":"end","font-size":12,fill:C.mut},svg,o.yfmt?o.yfmt(v):v);}
+  for(let v=o.xmin;v<=o.xmax+1e-9;v+=o.xstep){el("text",{x:X(v),y:H-m.b+18,"text-anchor":"middle","font-size":12,fill:C.mut},svg,o.xfmt?o.xfmt(v):v);}
+  el("line",{x1:m.l,x2:W-m.r,y1:H-m.b,y2:H-m.b,stroke:"#9aa3ad"},svg);el("line",{x1:m.l,x2:m.l,y1:m.t,y2:H-m.b,stroke:"#9aa3ad"},svg);
+  el("text",{x:(m.l+W-m.r)/2,y:H-14,"text-anchor":"middle","font-size":14,fill:C.ink},svg,o.xlabel);
+  el("text",{x:18,y:(m.t+H-m.b)/2,"text-anchor":"middle","font-size":14,fill:C.ink,transform:`rotate(-90 18 ${(m.t+H-m.b)/2})`},svg,o.ylabel);
+  if(o.trend){const r=linreg(o.x,o.y);const x1=Math.min(...o.x)-1e-9*0-(o.xmax-o.xmin)*.03,x2=Math.max(...o.x)+(o.xmax-o.xmin)*.03;
+    el("line",{x1:X(x1),y1:Y(r.a*x1+r.b),x2:X(x2),y2:Y(r.a*x2+r.b),stroke:C.pri,"stroke-width":2,"stroke-dasharray":"3 4"},svg);
+    const g=el("g",{},svg);el("rect",{x:m.l+20,y:m.t+10,width:o.eqW||230,height:52,rx:6,fill:"#eef1f5"},g);
+    el("text",{x:m.l+32,y:m.t+32,"font-size":16,"font-weight":700,fill:C.ink},g,o.eq);el("text",{x:m.l+32,y:m.t+54,"font-size":16,"font-weight":700,fill:C.ink},g,o.r2);}
+  o.x.forEach((v,i)=>{el("circle",{cx:X(v),cy:Y(o.y[i]),r:o.r||5,fill:o.color||C.pri,"fill-opacity":.85},svg);
+    if(o.labels&&o.labels[i])el("text",{x:X(v)+7,y:Y(o.y[i])-6,"font-size":11,fill:C.mut},svg,o.labels[i]);});
+  return {X,Y};
+}
+scatter(document.getElementById("demoChart"),{x:demo.x,y:demo.y,xmin:10,xmax:50,xstep:5,ymin:40,ymax:160,ystep:20,
+  title:"日均車流量與年度交通事故數",xlabel:"日均車流量（千輛/日）",ylabel:"年度交通事故數（件）",trend:1,
+  eq:"y = 2.8531x + 8.6371",r2:"R² = 0.957",labels:demo.names.map(s=>s.slice(-1))});
+scatter(document.getElementById("hwChart"),{x:hw.x.map(v=>v/1e6),y:hw.y,xmin:10,xmax:25,xstep:2.5,ymin:150000,ymax:400000,ystep:50000,ml:90,
+  title:"機動車輛登記數與年度總事故件數（2000–2024）",xlabel:"機動車輛登記數（百萬輛）",ylabel:"年度總事故件數（件）",trend:1,eqW:250,
+  eq:"y = 0.0169x − 22823",r2:"R² = 0.9803",yfmt:v=>fmt(v),color:C.xl,r:5});
+/* rate line */
+(function(){const s=document.getElementById("hwRate");const W=760,H=300,m={l:70,r:30,t:20,b:50};
+  const rate=hw.y.map((v,i)=>v/hw.x[i]*1e4);const ymin=130,ymax=170;
+  const X=i=>m.l+i/24*(W-m.l-m.r),Y=v=>H-m.b-(v-ymin)/(ymax-ymin)*(H-m.t-m.b);
+  for(let v=ymin;v<=ymax;v+=10){el("line",{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),stroke:C.grid},s);el("text",{x:m.l-8,y:Y(v)+4,"text-anchor":"end","font-size":12,fill:C.mut},s,v);}
+  for(let i=0;i<25;i+=4)el("text",{x:X(i),y:H-m.b+18,"text-anchor":"middle","font-size":12,fill:C.mut},s,2000+i);
+  el("text",{x:(W)/2,y:H-10,"text-anchor":"middle","font-size":14,fill:C.ink},s,"年份");
+  el("text",{x:18,y:H/2-10,"text-anchor":"middle","font-size":14,fill:C.ink,transform:`rotate(-90 18 ${H/2-10})`},s,"每萬輛事故數（件）");
+  el("polyline",{points:rate.map((v,i)=>X(i)+","+Y(v)).join(" "),fill:"none",stroke:C.acc,"stroke-width":2.5},s);
+  rate.forEach((v,i)=>el("circle",{cx:X(i),cy:Y(v),r:3.5,fill:C.acc},s));
+  el("text",{x:X(0)+6,y:Y(rate[0])+20,"font-size":13,fill:C.ink},s,"2000：140.5");
+  el("text",{x:X(24)-6,y:Y(rate[24])-12,"font-size":13,fill:C.ink,"text-anchor":"end"},s,"2024：159.0");
+  el("text",{x:W-m.r,y:m.t+6,"font-size":12,fill:C.mut,"text-anchor":"end"},s,"註：此圖 Y 軸從 130 開始，只為看清趨勢；報告中請註明");
+})();
+
+/* ---------- correlation types ---------- */
+(function(){const s=document.getElementById("corrTypes");let seed=7;const rnd=()=>((seed=seed*16807%2147483647)/2147483647);
+  const sets=[{t:"正相關（R² 接近 1）",f:x=>x},{t:"負相關",f:x=>1-x},{t:"幾乎無相關（R² 接近 0）",f:x=>null}];
+  sets.forEach((st,k)=>{const ox=20+k*300,oy=20,w=260,h=170;
+    el("rect",{x:ox,y:oy,width:w,height:h,fill:"#fafbfc",stroke:C.grid},s);
+    for(let i=0;i<28;i++){const x=rnd();const y=st.f(x)==null?rnd():Math.min(1,Math.max(0,st.f(x)+(rnd()-.5)*.25));
+      el("circle",{cx:ox+12+x*(w-24),cy:oy+h-12-y*(h-24),r:4,fill:PAL[k===2?3:k===0?0:1],"fill-opacity":.8},s);}
+    if(k<2){const y0=k==0?0:1,y1=k==0?1:0;el("line",{x1:ox+12,y1:oy+h-12-y0*(h-24),x2:ox+w-12,y2:oy+h-12-y1*(h-24),stroke:C.ink,"stroke-dasharray":"4 4"},s);}
+    el("text",{x:ox+w/2,y:oy+h+28,"text-anchor":"middle","font-size":15,fill:C.ink,"font-weight":600},s,st.t);});})();
+
+/* ---------- Excel mockups ---------- */
+function xlGrid(s,ox,oy,cols,rows,cw,rh,sel){
+  cols.forEach((c,j)=>{el("rect",{x:ox+40+j*cw,y:oy,width:cw,height:22,fill:"#f3f3f3",stroke:"#d0d0d0"},s);el("text",{x:ox+40+j*cw+cw/2,y:oy+15,"text-anchor":"middle","font-size":12,fill:"#444"},s,c);});
+  rows.forEach((r,i)=>{const y=oy+22+i*rh;el("rect",{x:ox,y,width:40,height:rh,fill:"#f3f3f3",stroke:"#d0d0d0"},s);el("text",{x:ox+20,y:y+rh/2+4,"text-anchor":"middle","font-size":12,fill:"#444"},s,r[0]);
+    r.slice(1).forEach((v,j)=>{el("rect",{x:ox+40+j*cw,y,width:cw,height:rh,fill:"#fff",stroke:"#e0e0e0"},s);el("text",{x:ox+46+j*cw,y:y+rh/2+4,"font-size":12,fill:"#222"},s,v);});});
+  if(sel){const [c0,c1,r0,r1]=sel;el("rect",{x:ox+40+c0*cw,y:oy+22+r0*rh,width:(c1-c0+1)*cw,height:(r1-r0+1)*rh,fill:"rgba(33,115,70,.12)",stroke:C.xl,"stroke-width":2.5},s);}
+}
+(function(){const s=document.getElementById("xlSelect");
+  const rows=[["4","編號","身高","體重"],["5","觀察路口/路段","日均車流量(千輛)","年度交通事故數(件)"],["6","路口 A","16.4","66"],["7","路口 B","17.7","51"],["8","路口 C","20.9","76"],["⋮","⋮","⋮","⋮"],["20","路口 O","44.6","127"]];
+  xlGrid(s,10,10,["A","B","C"],rows,170,28,[1,2,1,6]);
+  el("text",{x:410,y:24,"font-size":13,fill:C.warn},s,"✗ 第 4 列不要選");
+  el("line",{x1:405,y1:20,x2:385,y2:44,stroke:C.warn},s);
+  el("text",{x:60,y:240,"font-size":14,fill:C.xl,"font-weight":700},s,"選取範圍 B5:C20 → B 欄＝X 軸、C 欄＝Y 軸");})();
+(function(){const s=document.getElementById("xlRibbon");
+  el("rect",{x:0,y:0,width:640,height:30,fill:C.xl},s);
+  ["檔案","常用","插入","頁面配置","公式","資料"].forEach((t,i)=>{const x=20+i*70;if(t==="插入"){el("rect",{x:x-8,y:4,width:56,height:26,fill:"#fff",rx:3},s);el("text",{x:x+20,y:22,"text-anchor":"middle","font-size":14,fill:C.xl,"font-weight":700},s,t);}else el("text",{x:x+20,y:21,"text-anchor":"middle","font-size":14,fill:"#fff"},s,t);});
+  el("rect",{x:0,y:30,width:640,height:62,fill:"#f8f8f8",stroke:"#ddd"},s);
+  ["建議圖表","直條圖","折線圖","圓形圖","XY 散佈圖"].forEach((t,i)=>{const x=20+i*92;const on=i===4;
+    el("rect",{x,y:38,width:80,height:46,rx:4,fill:on?"#d7ebdf":"#fff",stroke:on?C.xl:"#ccc","stroke-width":on?2:1},s);el("text",{x:x+40,y:66,"text-anchor":"middle","font-size":12,fill:"#333"},s,t);});
+  el("text",{x:510,y:66,"font-size":12,fill:"#888"},s,"「圖表」群組");
+  el("rect",{x:388,y:96,width:240,height:96,fill:"#fff",stroke:"#bbb"},s);el("text",{x:398,y:114,"font-size":12,fill:"#666"},s,"散佈圖");
+  [0,1,2].forEach(i=>{const x=398+i*72;el("rect",{x,y:122,width:62,height:60,fill:i===0?"#d7ebdf":"#fafafa",stroke:i===0?C.xl:"#ddd","stroke-width":i===0?2:1},s);
+    [[12,44],[24,34],[34,30],[46,18],[52,14]].forEach(p=>el("circle",{cx:x+p[0],cy:122+p[1],r:3,fill:C.pri},s));
+    if(i>0)el("polyline",{points:"12,44 24,34 34,30 46,18 52,14".split(" ").map(q=>{const[a,b]=q.split(",");return (x+ +a)+","+(122+ +b)}).join(" "),fill:"none",stroke:C.pri},s);});
+  el("text",{x:20,y:130,"font-size":14,fill:C.xl,"font-weight":700},s,"① 插入");el("text",{x:20,y:152,"font-size":14,fill:C.xl,"font-weight":700},s,"② XY 散佈圖");el("text",{x:20,y:174,"font-size":14,fill:C.xl,"font-weight":700},s,"③ 第一個「散佈圖」（只有點）");})();
+(function(){const s=document.getElementById("xlTrend");
+  el("rect",{x:10,y:10,width:270,height:240,fill:"#fff",stroke:"#ccc"},s);
+  [[40,200],[70,180],[100,170],[130,140],[160,130],[190,100],[220,80],[250,60]].forEach((p,i)=>el("circle",{cx:p[0],cy:p[1],r:5,fill:C.pri,stroke:i===5?C.ink:"none","stroke-width":2},s));
+  el("rect",{x:195,y:100,width:150,height:120,fill:"#fff",stroke:"#999",filter:""},s);
+  ["刪除","重設以符合樣式","變更數列圖表類型…","選取資料…","加入資料標籤","加入趨勢線…"].forEach((t,i)=>{const y=100+i*20;const on=i===5;if(on)el("rect",{x:196,y,width:148,height:20,fill:"#d7ebdf"},s);el("text",{x:205,y:y+15,"font-size":12,fill:on?C.xl:"#333","font-weight":on?700:400},s,t);});
+  el("text",{x:20,y:32,"font-size":13,fill:C.xl,"font-weight":700},s,"① 右鍵點資料點");
+  el("rect",{x:370,y:10,width:260,height:240,fill:"#fafafa",stroke:"#ccc"},s);el("text",{x:382,y:32,"font-size":14,"font-weight":700,fill:"#333"},s,"趨勢線格式");
+  ["指數","線性","對數","多項式","乘冪","移動平均"].forEach((t,i)=>{const y=52+i*22;const on=i===1;el("circle",{cx:390,cy:y,r:6,fill:"#fff",stroke:"#666"},s);if(on)el("circle",{cx:390,cy:y,r:3.5,fill:C.xl},s);el("text",{x:402,y:y+4,"font-size":12,fill:on?C.xl:"#444","font-weight":on?700:400},s,t);});
+  ["在圖表上顯示方程式","在圖表上顯示 R 平方值"].forEach((t,i)=>{const y=196+i*24;el("rect",{x:383,y:y-8,width:12,height:12,fill:C.xl},s);el("text",{x:385,y:y+2,"font-size":11,fill:"#fff"},s,"✓");el("text",{x:402,y:y+3,"font-size":12,fill:C.xl,"font-weight":700},s,t);});
+  el("text",{x:520,y:120,"font-size":13,fill:C.xl,"font-weight":700},s,"② 選線性");el("text",{x:500,y:176,"font-size":13,fill:C.xl,"font-weight":700},s,"③ 勾選兩項");})();
+
+/* ---------- salary ---------- */
+(function(){const s=document.getElementById("salary");const v=[30000,27000,29700],lab=["原本","減薪 10%","再加薪 10%"],cols=[C.pri,C.warn,C.acc];
+  const Y=x=>170-x/30000*130;v.forEach((x,i)=>{const X=40+i*130;el("rect",{x:X,y:Y(x),width:80,height:170-Y(x),fill:cols[i],rx:3},s);el("text",{x:X+40,y:Y(x)-6,"text-anchor":"middle","font-size":14,"font-weight":700,fill:C.ink},s,fmt(x));el("text",{x:X+40,y:186,"text-anchor":"middle","font-size":13,fill:C.mut},s,lab[i]);});
+  el("line",{x1:30,x2:410,y1:Y(30000),y2:Y(30000),stroke:C.pri,"stroke-dasharray":"4 4"},s);
+  el("text",{x:125,y:Y(28500),"font-size":12,fill:C.warn},s,"−3,000");el("text",{x:255,y:Y(28500),"font-size":12,fill:C.acc},s,"+2,700");})();
+
+/* ---------- misuse charts ---------- */
+function pie(s,cx,cy,r,vals,labels,ry,total){const sum=total||vals.reduce((a,b)=>a+b);let a0=-Math.PI/2;ry=ry||r;
+  if(ry<r){ // 3D: draw side
+    let b0=-Math.PI/2;vals.forEach((v,i)=>{const b1=b0+v/sum*2*Math.PI;const pts=[];for(let t=b0;t<=b1+1e-6;t+=0.05){const tt=Math.min(t,b1);if(Math.sin(tt)>0)pts.push([cx+r*Math.cos(tt),cy+ry*Math.sin(tt)]);}
+      if(pts.length>1){const d="M"+pts.map(p=>p.join(",")).join("L")+"L"+pts.slice().reverse().map(p=>p[0]+","+(p[1]+28)).join("L")+"Z";el("path",{d,fill:PAL[i],"fill-opacity":.65},s);}b0=b1;});}
+  vals.forEach((v,i)=>{const a1=a0+v/sum*2*Math.PI;const large=a1-a0>Math.PI?1:0;
+    el("path",{d:`M${cx},${cy}L${cx+r*Math.cos(a0)},${cy+ry*Math.sin(a0)}A${r},${ry} 0 ${large} 1 ${cx+r*Math.cos(a1)},${cy+ry*Math.sin(a1)}Z`,fill:PAL[i],stroke:"#fff","stroke-width":1.5},s);
+    const am=(a0+a1)/2;el("text",{x:cx+r*.65*Math.cos(am),y:cy+ry*.65*Math.sin(am)+4,"text-anchor":"middle","font-size":12,fill:"#fff","font-weight":700},s,labels[i]);a0=a1;});}
+function bars(s,o){const W=420,H=260,m={l:50,r:15,t:o.title?30:15,b:40};const n=o.cats.length,ns=o.series.length;
+  const Y=v=>H-m.b-(v-o.ymin)/(o.ymax-o.ymin)*(H-m.t-m.b);const bw=(W-m.l-m.r)/n;
+  if(o.title)el("text",{x:W/2,y:20,"text-anchor":"middle","font-size":14,"font-weight":700,fill:C.ink},s,o.title);
+  for(let v=o.ymin;v<=o.ymax+1e-9;v+=o.ystep){el("line",{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),stroke:C.grid},s);el("text",{x:m.l-6,y:Y(v)+4,"text-anchor":"end","font-size":11,fill:C.mut},s,+v.toFixed(2));}
+  o.cats.forEach((c,i)=>{el("text",{x:m.l+bw*(i+.5),y:H-m.b+18,"text-anchor":"middle","font-size":12,fill:C.ink},s,c);
+    o.series.forEach((se,j)=>{const w=bw*.7/ns,x=m.l+bw*i+bw*.15+j*w,v=se.v[i];el("rect",{x,y:Y(v),width:w-2,height:H-m.b-Y(v),fill:se.c||PAL[j]},s);el("text",{x:x+w/2-1,y:Y(v)-4,"text-anchor":"middle","font-size":11,fill:C.ink},s,v+(o.unit||""));});});
+  el("line",{x1:m.l,x2:W-m.r,y1:H-m.b,y2:H-m.b,stroke:"#9aa3ad"},s);
+  if(ns>1)o.series.forEach((se,j)=>{el("rect",{x:m.l+j*110,y:H-14,width:10,height:10,fill:se.c||PAL[j]},s);el("text",{x:m.l+14+j*110,y:H-5,"font-size":11,fill:C.ink},s,se.n);});
+  if(o.warnAxis){el("text",{x:m.l+4,y:H-m.b-4,"font-size":11,fill:C.warn,"font-weight":700},s,"⚠ 原點 ≠ 0");}}
+const draw={
+  multi(s,v){if(v==0){const vals=[28,22,22,14,10,4];pie(s,210,135,105,vals,["不需要","髒亂","吵雜","吸菸","老舊","其他"]);el("text",{x:210,y:254,"text-anchor":"middle","font-size":12,fill:C.warn,"font-weight":700},s,"80 人勾了 100 次 → 合計 125%，不是 100%！");}
+    else bars(s,{cats:["不需要","環境髒亂","吵雜","有人吸菸","設備老舊","其他"],series:[{v:[35,28,28,18,13,5],c:C.pri}],ymin:0,ymax:40,ystep:10,unit:"%",title:"不喜歡網咖的原因（可複選，n=80）"});},
+  pie3d(s,v){const vals=[22,27,40,11],lab=["A 22%","B 27%","O 40%","AB 11%"];if(v==0)pie(s,210,115,170,vals,lab,62);else pie(s,210,130,110,vals,lab);},
+  store(s,v){if(v==0){pie(s,105,130,90,[40,20,30],["漫畫44%","小說22%","雜誌33%"]);pie(s,315,130,90,[50,70,70],["漫畫26%","小說37%","雜誌37%"]);el("text",{x:105,y:245,"text-anchor":"middle","font-size":13,fill:C.ink},s,"忠孝門市");el("text",{x:315,y:245,"text-anchor":"middle","font-size":13,fill:C.ink},s,"信義門市");}
+    else bars(s,{cats:["漫畫","小說","雜誌"],series:[{n:"忠孝門市",v:[40,20,30]},{n:"信義門市",v:[50,70,70]}],ymin:0,ymax:80,ystep:20,title:"各類書籍銷售金額（萬元）"});},
+  rate(s,v){const d=[2.97,3.08,2.65,2.82,2.8,2.82,2.79,2.67,2.7];const ymin=v==0?2.5:0,ymax=v==0?3.1:3.5;const W=420,H=260,m={l:50,r:15,t:30,b:40};
+    const X=i=>m.l+(i+.5)*(W-m.l-m.r)/9,Y=x=>H-m.b-(x-ymin)/(ymax-ymin)*(H-m.t-m.b);
+    el("text",{x:W/2,y:20,"text-anchor":"middle","font-size":14,"font-weight":700,fill:C.ink},s,"貸款利率（%）");
+    const st=v==0?0.1:0.5;for(let y=ymin;y<=ymax+1e-9;y+=st){el("line",{x1:m.l,x2:W-m.r,y1:Y(y),y2:Y(y),stroke:C.grid},s);el("text",{x:m.l-6,y:Y(y)+4,"text-anchor":"end","font-size":11,fill:C.mut},s,y.toFixed(1));}
+    el("polyline",{points:d.map((x,i)=>X(i)+","+Y(x)).join(" "),fill:"none",stroke:v==0?C.warn:C.pri,"stroke-width":2.5},s);
+    d.forEach((x,i)=>{el("circle",{cx:X(i),cy:Y(x),r:3.5,fill:v==0?C.warn:C.pri},s);el("text",{x:X(i),y:H-m.b+18,"text-anchor":"middle","font-size":11,fill:C.mut},s,(i+1)+"月");});
+    if(v==0)el("text",{x:m.l+4,y:H-m.b-4,"font-size":11,fill:C.warn,"font-weight":700},s,"⚠ 原點 ≠ 0");},
+  defect(s,v){bars(s,{cats:["本公司產品","其他公司產品"],series:[{v:[3.6,4.4],c:v==0?C.warn:C.pri}],ymin:v==0?3.5:0,ymax:v==0?4.5:5,ystep:v==0?.2:1,unit:"%",title:"產品不良率",warnAxis:v==0});},
+  scale(s,v){const a=[60,20,50],b=[300,400,700];clear(s);
+    const mk=(ox,vals,name,ymax,col)=>{const g=el("g",{transform:`translate(${ox},0)`},s);const H=260,m={l:40,b:40,t:30},w=170;const Y=x=>H-m.b-x/ymax*(H-m.t-m.b);
+      el("text",{x:w/2+20,y:20,"text-anchor":"middle","font-size":14,"font-weight":700,fill:C.ink},g,name);
+      for(let y=0;y<=ymax;y+=ymax/4){el("line",{x1:m.l,x2:m.l+w-20,y1:Y(y),y2:Y(y),stroke:C.grid},g);el("text",{x:m.l-5,y:Y(y)+4,"text-anchor":"end","font-size":10,fill:C.mut},g,y);}
+      ["面膜","保養品","化妝品"].forEach((c,i)=>{const x=m.l+8+i*48;el("rect",{x,y:Y(vals[i]),width:34,height:H-m.b-Y(vals[i]),fill:col},g);el("text",{x:x+17,y:Y(vals[i])-4,"text-anchor":"middle","font-size":11,fill:C.ink},g,vals[i]);el("text",{x:x+17,y:H-m.b+16,"text-anchor":"middle","font-size":11,fill:C.ink},g,c);});};
+    if(v==0){mk(0,a,"A 公司",80,PAL[0]);mk(210,b,"B 公司",800,PAL[1]);el("text",{x:210,y:254,"text-anchor":"middle","font-size":12,fill:C.warn,"font-weight":700},s,"⚠ 左圖最大 80、右圖最大 800");}
+    else{mk(0,a,"A 公司",800,PAL[0]);mk(210,b,"B 公司",800,PAL[1]);el("text",{x:210,y:254,"text-anchor":"middle","font-size":12,fill:C.ok,"font-weight":700},s,"✓ 兩張圖刻度相同（0–800）");}}
+};
+document.querySelectorAll(".btns").forEach(box=>{const id=box.dataset.for,s=document.getElementById(id);
+  const go=v=>{clear(s);draw[id](s,+v);box.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.v==v));};
+  box.addEventListener("click",e=>{if(e.target.dataset.v!=null)go(e.target.dataset.v);});go(0);});
+
+/* ---------- flow for worksheet ---------- */
+(function(){const s=document.getElementById("flowSheet");
+  const box=(x,y,w,h,t,sub,col)=>{el("rect",{x,y,width:w,height:h,rx:10,fill:"#fff",stroke:col,"stroke-width":2},s);el("text",{x:x+w/2,y:y+(sub?24:h/2+5),"text-anchor":"middle","font-size":15,"font-weight":700,fill:col},s,t);if(sub)sub.split("|").forEach((l,i)=>el("text",{x:x+w/2,y:y+46+i*18,"text-anchor":"middle","font-size":12.5,fill:C.mut},s,l));};
+  const arr=(x1,y1,x2,y2)=>{el("line",{x1,y1,x2,y2,stroke:"#9aa3ad","stroke-width":2,"marker-end":"url(#ah)"},s);};
+  const d=el("defs",{},s);const mk=el("marker",{id:"ah",viewBox:"0 0 10 10",refX:9,refY:5,markerWidth:7,markerHeight:7,orient:"auto"},d);el("path",{d:"M0,0L10,5L0,10Z",fill:"#9aa3ad"},mk);
+  box(20,20,200,110,"① 看資料類型","類別 or 數值？|單選 or 複選？",C.pri);
+  box(250,20,200,110,"② 看圖表類型","圓餅、長條、折線、|立體？合適嗎？",C.pri);
+  box(480,20,200,110,"③ 看座標軸","原點是 0 嗎？|兩張圖刻度一樣嗎？",C.pri);
+  box(710,20,170,110,"④ 看數字","絕對 or 相對？|基值相同嗎？",C.pri);
+  arr(220,75,248,75);arr(450,75,478,75);arr(680,75,708,75);
+  box(20,170,200,110,"複選題用圓餅","→ 改長條圖",C.warn);box(250,170,200,110,"立體圖誤差","→ 改平面圖",C.warn);
+  box(480,170,200,110,"原點/刻度誤導","→ 從 0 開始、|統一刻度",C.warn);box(710,170,170,110,"基值不同","→ 換算成比率|（每萬人、%）",C.warn);
+  [120,350,580,795].forEach(x=>arr(x,130,x,168));})();
+</script>
+</body>
+</html>
