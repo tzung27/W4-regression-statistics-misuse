@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>③ Excel 4 作業：車輛數與事故｜第 4 週</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="3">
+<header><div class="wrap">
+  <small>第 3 站｜要交｜約 50 分鐘</small>
+  <h1>③ Excel 4 作業：自己做一次</h1>
+  <p>題目：某國 2000～2024 年的「機動車輛登記數」和「年度總事故件數」有什麼關係？</p>
+</div></header>
+<nav class="top"></nav>
+
+<main>
+<div class="progress"></div>
+
+<div class="box src"><b>來源</b>資料和題目在 <code>4.W4_學生練習_Excel 4作業.xlsx</code>（Sheet1）。方法和第 2 站的課堂示範（簡報〈迴歸〉）完全相同。檔案裡<b>沒有答案</b>：本頁的數字是用原始資料算出來的，「討論怎麼寫」和「參考範例」是依照簡報的三段式架構加上〈統計的謬誤〉的觀念補充設計的，<b>請用自己的話改寫，不要整段照抄</b>。</div>
+
+<section>
+  <h2>這份作業和課堂示範有什麼不同？</h2>
+  <div class="card" style="padding:0;overflow-x:auto"><table>
+    <tr><th></th><th class="l">課堂示範（第 2 站）</th><th class="l">Excel 4 作業（這一站）</th></tr>
+    <tr><td>一筆資料是</td><td class="l">一個路口</td><td class="l"><b>一年</b></td></tr>
+    <tr><td>資料筆數</td><td class="l">15 個路口</td><td class="l">25 年（2000～2024）</td></tr>
+    <tr><td>X 變數</td><td class="l">日均車流量（千輛），數字小</td><td class="l">機動車輛登記數（輛），<b>數字很大</b>（1,200 萬～2,350 萬）</td></tr>
+    <tr><td>Y 變數</td><td class="l">年度事故數（件）</td><td class="l">年度總事故件數（件）</td></tr>
+    <tr><td>有沒有答案</td><td class="l">有完成檔可對照</td><td class="l"><b>沒有</b>，要靠自己（和這個網頁）</td></tr>
+    <tr><td>多出來的挑戰</td><td class="l">—</td><td class="l">斜率很小要換算；兩個變數都跟著「時間」變大</td></tr>
+  </table></div>
+  <div class="box why"><b>老師為什麼出這題？</b><p>課堂示範是老師帶你做，你可能只是照著按。這題換了資料，看你是不是<b>真的懂每一步的意思</b>。同時，因為資料是「每一年」，兩個數字都會隨時間增加，剛好可以練習第 1 站說的「相關不等於因果」。</p></div>
+</section>
+
+<section>
+  <h2>先看懂題目（Step 1、2、3）</h2>
+  <div class="grid g3">
+    <div class="card"><span class="tag">Step 1 確認問題</span><p style="margin-bottom:0">車輛登記數越多的年份，事故是不是也越多？多多少？</p></div>
+    <div class="card"><span class="tag">Step 2 判斷類型</span><p style="margin-bottom:0">兩個都是數字 → 雙數值變數。<br>年份只是標記是哪一年，<b>不是</b>這次要分析的變數。</p></div>
+    <div class="card"><span class="tag">Step 3 選圖表</span><p style="margin-bottom:0">散佈圖＋線性趨勢線（和課堂示範一樣）。</p></div>
+  </div>
+  <details><summary>展開原始資料（Sheet1，A3:C28）</summary>
+    <div style="overflow-x:auto"><table id="hwTable"></table></div>
+    <p class="muted small">D 欄「每萬輛事故數」是第 7 步要你自己加的，原始檔案裡沒有。</p></details>
+</section>
+
+<section>
+  <h2>Excel 操作：一步一步來</h2>
+  <ol class="steps xl">
+    <li><h4>打開檔案、另存新檔</h4>
+      <p>打開 <code>4.W4_學生練習_Excel 4作業.xlsx</code>，按 <kbd>F12</kbd> 另存新檔，檔名加班級座號姓名，例如 <code>101_05_王小明_Excel4作業.xlsx</code>。</p></li>
+
+    <li><h4>選取資料：B3 到 C28（不要選 A 欄）</h4>
+      <p>點 <b>B3</b>（「機動車輛登記數(輛)」），按住拖到 <b>C28</b>（最後一個數字 373734）。</p>
+      <div class="fig"><svg id="xlSelectHw" viewBox="0 0 560 240"></svg></div>
+      <div class="box trap"><b>最常見的錯誤：把 A 欄「年份」也選進去</b>
+        <p>如果從 A3 開始選，Excel 會以為你有三組資料，把年份也畫上去，變成下面這種看不懂的圖：</p>
+        <div class="fig"><svg id="hwWrong" viewBox="0 0 760 360"></svg></div>
+        <p>如果你的圖長這樣：刪掉圖表（點圖表按 <kbd>Delete</kbd>），重新只選 B3:C28。</p></div></li>
+
+    <li><h4>插入散佈圖</h4>
+      <p><kbd>插入</kbd> → <kbd>XY 散佈圖</kbd> → 第一個<b>散佈圖</b>（只有點）。把圖拖到資料右邊（E3 附近）並拉大。</p>
+      <div class="box done"><b>做到這裡應該看到</b>25 個點，從左下往右上排成一條帶狀。橫軸數字很大（例如 10000000、15000000…）。</div></li>
+
+    <li><h4>加標題</h4>
+      <p>點圖表 → 右上角 <kbd>＋</kbd> → 勾「座標軸標題」、「圖表標題」，然後改字：</p>
+      <table><tr><th>位置</th><th class="l">建議寫</th></tr>
+        <tr><td>圖表標題</td><td class="l">機動車輛登記數與年度總事故件數（2000–2024）</td></tr>
+        <tr><td>X 軸</td><td class="l">機動車輛登記數（輛）</td></tr>
+        <tr><td>Y 軸</td><td class="l">年度總事故件數（件）</td></tr></table></li>
+
+    <li><h4>加入趨勢線、方程式、R²</h4>
+      <p>右鍵點任一個點 → <kbd>加入趨勢線</kbd> → <b>線性</b> → 勾<b>「在圖表上顯示方程式」</b>和<b>「在圖表上顯示 R 平方值」</b>。</p>
+      <div class="box done"><b>做到這裡應該看到</b><b>y = 0.0169x − 22823</b>，<b>R² = 0.9803</b>。</div>
+      <div class="box plain"><b>斜率 0.0169 太小了，看不懂？</b>
+        <p>因為 X 的單位是「一輛」。0.0169 的意思是：<b>每多 1 輛車，事故多 0.0169 件</b>。一輛車很難想像，所以乘上 10,000 換成比較好懂的說法：</p>
+        <div class="formula">0.0169 件/輛 × 10,000 輛 ≈ 169 件
+→ 每多 1 萬輛車，一年的事故約多 169 件</div></div>
+      <div class="box why"><b>截距 −22823 是負的，是不是錯了？</b><p>沒有錯。截距是「車輛數 = 0 時」的值，但這個國家不可能一輛車都沒有，資料最少也有 1,200 萬輛。直線延伸到那麼遠的地方本來就沒有意義，所以<b>截距不用解讀</b>，也不能說「沒有車時事故是負的」。</p></div></li>
+
+    <li><h4>讓 X 軸好讀一點</h4>
+      <p>對 X 軸數字快按兩下 → 「座標軸選項」：</p>
+      <ul style="margin:4px 0;padding-left:20px"><li><b>最小值</b>輸入 <code>10000000</code>、<b>最大值</b>輸入 <code>25000000</code>：點會分散開來，不會擠在右邊。</li>
+        <li><b>顯示單位</b>選<b>「百萬」</b>：橫軸會從 10000000 變成 10，比較清楚。記得把 X 軸標題改成「機動車輛登記數（百萬輛）」。</li></ul>
+      <div class="box tip"><b>另一個方法（選做）</b>在 D 欄新增「車輛數（萬輛）」，D4 輸入 <code>=B4/10000</code> 往下填滿，用 D、C 兩欄畫圖。這樣方程式的斜率會直接顯示約 169，不用自己換算。</div></li>
+
+    <li><h4>用函數驗算，並算「每萬輛事故數」</h4>
+      <p>在空白處（例如 F4 開始）輸入：</p>
+      <div class="formula"><span class="c">斜率 a　　</span> =SLOPE(C4:C28,B4:B28)      → 0.016898
+<span class="c">截距 b　　</span> =INTERCEPT(C4:C28,B4:B28)  → -22823
+<span class="c">R²　　　　</span> =RSQ(C4:C28,B4:B28)        → 0.9803
+<span class="c">相關係數 r</span> =CORREL(B4:B28,C4:C28)     → 0.990</div>
+      <p style="margin-top:12px">接著新增一欄「每萬輛事故數」：</p>
+      <ol style="margin:4px 0;padding-left:20px"><li>在 <b>D3</b> 輸入標題：<code>每萬輛事故數</code></li>
+        <li>在 <b>D4</b> 輸入：<code>=C4/B4*10000</code>，按 Enter</li>
+        <li>點 D4，把右下角的小方塊<b>快按兩下</b>（或往下拖到 D28），整欄就會算好</li></ol>
+      <div class="box why"><b>為什麼要多算這一欄？</b>
+        <p>車子變多，事故變多是很正常的。真正要問的是：<b>事故有沒有增加得比車子還快？</b>「每萬輛車發生幾件事故」就是用來回答這個問題的。這是〈統計的謬誤〉教的「<b>絕對數字 vs 相對數字</b>」（簡報 p.3 的病床數例子）。</p></div>
+      <div class="fig"><svg id="hwRate" viewBox="0 0 760 300"></svg><figcaption>每萬輛事故數從約 140.5 件升到約 159.0 件：事故增加得比車輛快</figcaption></div></li>
+
+    <li><h4>寫討論</h4>
+      <p>在圖表下方選一塊空白儲存格（例如 E22:M40），按 <kbd>常用</kbd> → <kbd>跨欄置中</kbd> 旁的箭頭 → <b>合併儲存格</b>，再按 <kbd>自動換行</kbd>，就可以在裡面打字。也可以用 <kbd>插入</kbd> → <kbd>文字方塊</kbd>。內容怎麼寫看下面。</p></li>
+  </ol>
+</section>
+
+<section>
+  <h2>完成樣貌</h2>
+  <div class="fig"><svg id="hwChart" viewBox="0 0 760 460"></svg>
+  <figcaption>y = 0.0169x − 22823，R² = 0.9803（X 軸以「百萬輛」顯示）</figcaption></div>
+  <div class="box done"><b>你的檔案裡應該有</b>
+    <ul><li>B、C 欄畫的散佈圖，有標題、軸標題</li>
+      <li>虛線趨勢線、方程式、R²</li>
+      <li>（加分）驗算函數、D 欄每萬輛事故數</li>
+      <li>一段討論文字</li></ul></div>
+</section>
+
+<section>
+  <h2>討論怎麼寫？（四段式）</h2>
+  <p>照課堂示範的三段（看到什麼 → 為什麼 → 怎麼辦），再多加一段「<b>限制</b>」，因為這題特別需要。</p>
+
+  <div class="card"><span class="tag">第 1 段｜統計關聯性</span>
+    <p><b>要寫：</b>方程式、R²、正相關或負相關、斜率換算後的意思。</p>
+    <p class="muted"><b>句型：</b>根據＿＿年共＿＿筆資料，＿＿與＿＿呈＿＿相關（R² = ＿＿）。迴歸方程式為＿＿，表示＿＿每增加＿＿，＿＿預期增加約＿＿。</p></div>
+
+  <div class="card"><span class="tag">第 2 段｜實務意涵</span>
+    <p><b>要寫：</b>為什麼車多事故就多？再用「每萬輛事故數」說明事故是不是增加得比車快。</p>
+    <p class="muted"><b>可以用的數字：</b>車輛從 1,200 萬變 2,350 萬（約 1.96 倍）；事故從約 16.9 萬變約 37.4 萬（約 2.2 倍）；每萬輛事故數從 140.5 變 159.0。</p></div>
+
+  <div class="card"><span class="tag warn">第 3 段｜限制（加分關鍵）</span>
+    <p><b>要寫：</b>這個分析有哪些不能過度解讀的地方。挑 2～3 點寫：</p>
+    <ul style="margin:0;padding-left:20px">
+      <li><b>相關不等於因果：</b>兩者都隨時間增加。人口變多、都市化、道路變多、統計方式改變，都可能同時讓事故增加。</li>
+      <li><b>截距沒有意義：</b>−22823 件不代表什麼，因為車輛數不可能接近 0。</li>
+      <li><b>不能過度外推：</b>資料最多到 2,350 萬輛，用這條線預測 5,000 萬輛的情況不可靠。</li>
+      <li><b>只看總數會誤導：</b>要看「每萬輛事故數」這種相對數字。</li></ul>
+    <div class="box why" style="margin-bottom:0"><b>為什麼這題特別要寫限制？</b><p>課堂示範是「同一年、不同路口」比較；這題是「同一國、不同年」比較。不同年之間除了車輛數，還有很多東西也在變，所以更容易出現「看起來有關，其實是別的原因」的情況。</p></div></div>
+
+  <div class="card"><span class="tag">第 4 段｜建議</span>
+    <p><b>要寫：</b>對應前面的發現提出建議。</p>
+    <p class="muted" style="margin-bottom:0">例：發展大眾運輸減少車輛成長、改善高風險路口（呼應課堂示範的時相分流）、加強交通安全教育。重點是<b>要和你發現的問題連起來</b>：因為每萬輛事故數上升，所以不能只靠控制車輛數，還要讓每輛車更安全。</p></div>
+
+  <details><summary>參考範例（先自己寫，寫完再打開對照）</summary>
+    <div class="answer">
+      <p><b>1. 統計關聯性：</b>根據 2000–2024 年共 25 筆資料，機動車輛登記數與年度總事故件數呈高度正相關（R² = 0.9803，r ≈ 0.99）。迴歸方程式為 y = 0.0169x − 22823，表示登記車輛每增加 1 萬輛，年度事故件數預期增加約 169 件。</p>
+      <p><b>2. 實務意涵：</b>車輛越多，道路越擁擠，車與車之間的衝突機會也越多。車輛數從 1,200 萬增加到 2,350 萬（約 1.96 倍），事故件數從約 16.9 萬件增加到約 37.4 萬件（約 2.2 倍），事故成長比車輛快。每萬輛車的事故數也從約 140 件升到約 159 件，顯示交通安全並沒有隨著車輛增加而改善。</p>
+      <p><b>3. 限制：</b>兩者都隨年份增加，相關不代表車輛數是唯一原因，人口、都市化、道路設計與統計標準的改變都可能影響。截距為負沒有實際意義；也不應把這條線外推到資料範圍以外。</p>
+      <p><b>4. 建議：</b>除了發展大眾運輸、減緩車輛成長外，也應找出每萬輛事故數上升的原因（例如高風險路口、機車比例），針對路口進行工程改善，並加強交通安全教育。</p>
+    </div></details>
+</section>
+
+<div class="box done"><b>Excel 作業完成了！</b><p>兩份 Excel 都做完後，下一站換主題：學會看穿數字和圖表的誤導，為學習單做準備。</p></div>
+
+<div class="pager"></div>
+</main>
+<footer>依據 4.W4_學生練習_Excel 4作業.xlsx 與簡報〈迴歸〉整理｜討論架構為補充內容</footer>
+<script src="charts.js"></script>
+</body>
+</html>

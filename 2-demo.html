@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>② 課堂示範：車流量與事故｜第 4 週</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="2">
+<header><div class="wrap">
+  <small>第 2 站｜要交｜約 40 分鐘</small>
+  <h1>② 課堂示範：跟著老師做一次</h1>
+  <p>題目：15 個路口的「日均車流量」和「年度交通事故數」有什麼關係？</p>
+</div></header>
+<nav class="top"></nav>
+
+<main>
+<div class="progress"></div>
+
+<div class="box src"><b>來源</b>這一題就是簡報〈迴歸〉p.2–9 的範例，資料在 <code>4.W4_課堂示範Excel 4.xlsx</code> 的「EX 2-6」工作表。同一個檔案裡的「EX 2-6（完成檔）」是老師做好的答案。Step 4 的解讀文字出自簡報 p.7–9；Excel 每一步要按哪裡、為什麼，是補充說明。</div>
+
+<section>
+  <h2>先看懂題目</h2>
+  <div class="card">
+    <p style="margin-top:0"><b>題目在說什麼？（白話翻譯）</b></p>
+    <p>交通部的報告說：一個路口每天經過的車越多（叫做「交通暴露量」），就越容易發生車禍，這是最基本的原因。不過，就算兩個路口車一樣多，事故數也可能不同，因為路口的設計、紅綠燈、車子交錯的方式都不一樣。</p>
+    <p style="margin-bottom:0">所以老師找了 15 個路口，記錄「每天平均幾千輛車經過」和「一年發生幾件事故」，要你用 Excel 分析兩者的關係，並想想怎麼改善。</p>
+  </div>
+  <div class="grid g3">
+    <div class="card"><span class="tag">Step 1 確認問題</span><p style="margin-bottom:0">日均車流量（千輛）和年度交通事故數（件）有沒有關係？</p></div>
+    <div class="card"><span class="tag">Step 2 判斷類型</span><p style="margin-bottom:0">兩個都是數字 → <b>雙數值變數</b>。母體：全國路口；樣本：15 個路口。</p></div>
+    <div class="card"><span class="tag">Step 3 選圖表</span><p style="margin-bottom:0">雙數值、沒分組 → <b>散佈圖</b>，再加趨勢線。</p></div>
+  </div>
+  <div class="box why"><b>為什麼車流量放 X 軸（橫軸）？</b>
+    <p>習慣上把「可能是原因」的放橫軸、「可能是結果」的放縱軸。車多 → 事故多，所以車流量是 X、事故數是 Y。簡報 p.4 也說兩軸「可互換」，不過照這個習慣，方程式的意思比較好解釋（每多 1 千輛車，事故多幾件）。</p></div>
+</section>
+
+<section>
+  <h2>Excel 操作：一步一步來</h2>
+  <ol class="steps xl">
+    <li><h4>打開檔案，切到「EX 2-6」工作表</h4>
+      <p>打開 <code>4.W4_課堂示範Excel 4.xlsx</code>，看視窗最下方的工作表分頁，點<b>「EX 2-6」</b>（不是「完成檔」）。</p>
+      <div class="box tip"><b>先另存新檔</b>按 <kbd>F12</kbd> 或 <kbd>檔案</kbd> → <kbd>另存新檔</kbd>，檔名加上班級座號姓名，例如 <code>101_05_王小明_課堂示範Excel4.xlsx</code>。這樣原始檔不會被改壞。</div></li>
+
+    <li><h4>選取資料：B5 到 C20</h4>
+      <p>滑鼠點一下 <b>B5</b> 格（寫著「日均車流量(千輛)」），按住左鍵不放，拖到 <b>C20</b>（最後一個數字 127），放開。</p>
+      <div class="fig"><svg id="xlSelect" viewBox="0 0 640 250"></svg></div>
+      <div class="box why"><b>為什麼這樣選？</b>
+        <ul><li><b>包含第 5 列的標題</b>：Excel 會拿標題當圖表和座標軸的名稱。</li>
+        <li><b>不選 A 欄</b>：「路口 A、路口 B」是名字，不是數字，散佈圖用不到。</li>
+        <li><b>B 在左、C 在右</b>：Excel 會自動把左邊那欄當 X 軸、右邊當 Y 軸，剛好是我們要的。</li></ul></div>
+      <div class="box trap"><b>常見錯誤</b>第 4 列寫著「編號／身高／體重」，這是老師範本留下的舊標題，和這題無關。<b>不要從第 4 列開始選</b>，不然圖表標題會變成「體重」。</div></li>
+
+    <li><h4>插入散佈圖</h4>
+      <p>上方功能區點 <kbd>插入</kbd> → 在「圖表」那一區找到一個有很多小點的圖示（<b>插入 XY 散佈圖或泡泡圖</b>）→ 點下去，選<b>第一個「散佈圖」</b>（只有點、沒有線的那個）。</p>
+      <div class="fig"><svg id="xlRibbon" viewBox="0 0 640 200"></svg></div>
+      <div class="box trap"><b>常見錯誤：選成折線圖</b>折線圖的橫軸是「第 1、第 2、第 3 筆」，間隔都一樣，不會照車流量的大小排列，所以趨勢會被扭曲。一定要選<b>散佈圖</b>。</div>
+      <div class="box done"><b>做到這裡應該看到</b>畫面中間出現一張圖，有 15 個藍色的點，大致從左下往右上排。</div></li>
+
+    <li><h4>把圖拉大、移到旁邊</h4>
+      <p>點住圖表的邊框（不是點）拖到資料右邊（例如 E3 附近），不要蓋住資料。拉圖表的角可以放大。</p></li>
+
+    <li><h4>加上圖表標題和座標軸標題</h4>
+      <p>點一下圖表 → 圖表右上角會出現一個 <kbd>＋</kbd> 按鈕 → 點它 → 勾選<b>「座標軸標題」</b>和<b>「圖表標題」</b>。</p>
+      <div class="fig"><svg id="xlPlus" viewBox="0 0 640 250"></svg></div>
+      <p>然後點圖上的文字框直接改字：</p>
+      <table><tr><th>位置</th><th class="l">建議寫</th></tr>
+        <tr><td>圖表標題</td><td class="l">日均車流量與年度交通事故數</td></tr>
+        <tr><td>X 軸（下方）</td><td class="l">日均車流量（千輛/日）</td></tr>
+        <tr><td>Y 軸（左邊）</td><td class="l">年度交通事故數（件）</td></tr></table>
+      <div class="box why"><b>為什麼一定要寫標題和單位？</b><p>別人看圖時不知道「30」是 30 輛、30 千輛還是 30 件。沒有單位的圖等於沒說清楚，這也是〈統計的謬誤〉要你注意的事。</p></div></li>
+
+    <li><h4>加入趨勢線，並顯示方程式和 R²（最重要的一步）</h4>
+      <p>在<b>任何一個藍點</b>上按<b>滑鼠右鍵</b> → 選 <kbd>加入趨勢線</kbd> → 右邊會跑出「趨勢線格式」窗格：</p>
+      <ol style="margin:4px 0;padding-left:20px"><li>選<b>「線性」</b>（通常預設就是）。</li>
+        <li>往下捲，勾選<b>「在圖表上顯示方程式」</b>。</li>
+        <li>勾選<b>「在圖表上顯示 R 平方值」</b>。</li></ol>
+      <div class="fig"><svg id="xlTrend" viewBox="0 0 640 260"></svg></div>
+      <div class="box why"><b>為什麼選「線性」？</b><p>因為點大致排成一條直線，而且簡報要你找的是直線關係。其他選項（指數、多項式）是彎曲的線，這週用不到。</p></div>
+      <div class="box done"><b>做到這裡應該看到</b>圖上多了一條虛線，旁邊出現 <b>y = 2.8531x + 8.6371</b> 和 <b>R² = 0.957</b>（小數位數可能稍有不同）。</div>
+      <div class="box tip"><b>方程式擋住點了？</b>直接用滑鼠把那個文字框拖到空白的地方。</div></li>
+
+    <li><h4>（選做）調整座標軸，讓點不要擠在一起</h4>
+      <p>對 X 軸的數字快按兩下 → 右邊「座標軸選項」→ <b>最小值</b>改成 10、<b>最大值</b>改成 50。</p>
+      <div class="box why"><b>可以這樣改嗎？不是說原點要從 0 開始？</b><p>散佈圖的重點是看「點的排列方向」，從 10 開始不會讓趨勢變樣，所以可以。但<b>長條圖</b>的高度代表大小，截斷就會誤導（第 4 站會教）。</p></div></li>
+
+    <li><h4>（加分）用函數驗算</h4>
+      <p>在 F5～G8 之類的空白格子，輸入下面的公式（打字時要用英文半形）：</p>
+      <div class="fig"><svg id="xlFunc" viewBox="0 0 540 180"></svg></div>
+      <div class="formula"><span class="c">斜率 a　　</span> =SLOPE(C6:C20,B6:B20)              → 2.853
+<span class="c">截距 b　　</span> =INTERCEPT(C6:C20,B6:B20)          → 8.637
+<span class="c">R²　　　　</span> =RSQ(C6:C20,B6:B20)                → 0.957
+<span class="c">相關係數 r</span> =CORREL(B6:B20,C6:C20)             → 0.978
+<span class="c">預測 50 千輛</span> =FORECAST.LINEAR(50,C6:C20,B6:B20) → 151.3</div>
+      <div class="box why"><b>為什麼要驗算？</b><p>圖上的方程式是 Excel 自動顯示的，用函數再算一次，可以確認你沒選錯範圍。兩邊數字一樣就代表做對了。</p></div>
+      <div class="box trap"><b>常見錯誤：括號裡的順序</b>這些函數都是<b>先放 Y（C 欄，事故數），再放 X（B 欄，車流量）</b>。放反了斜率會完全不一樣。只有 CORREL 的順序不影響結果。</div></li>
+  </ol>
+</section>
+
+<section>
+  <h2>完成樣貌</h2>
+  <div class="fig"><svg id="demoChart" viewBox="0 0 760 460"></svg>
+  <figcaption>和老師的「EX 2-6（完成檔）」對照：y = 2.8531x + 8.6371，R² = 0.957</figcaption></div>
+  <div class="box done"><b>對答案</b>切到「EX 2-6（完成檔）」工作表，看你的圖和老師的是不是一樣：點的位置、虛線、方程式、R² 都要對得上。</div>
+</section>
+
+<section>
+  <h2>Step 4：解讀數據（寫文字）</h2>
+  <p>圖做好只完成一半，接下來要用文字說明圖代表什麼。簡報 p.7–9 用<b>三段</b>來寫：</p>
+
+  <div class="card"><span class="tag">第 1 段｜統計關聯性：圖上看到什麼？</span>
+    <p><b>要寫：</b>正相關還是負相關？R² 多少？斜率是什麼意思？</p>
+    <div class="answer">根據 15 個示範路口的實測數據，路口的「日均車流量」與「年度交通事故數」呈現<b>高度正相關</b>（R² = 0.957）。線性趨勢線斜率約為 2.85，代表在該區域條件下，路口日均車流量每增加 1,000 輛，預期年度事故件數將增加約 2.85 件。</div>
+    <p class="muted small">📚 出自簡報 p.7</p></div>
+
+  <div class="card"><span class="tag">第 2 段｜實務意涵：為什麼會這樣？</span>
+    <p><b>要寫：</b>用常識解釋這個結果，並指出特別的例子。</p>
+    <div class="answer">研究結果驗證了「交通暴露量」為事故發生的關鍵主因。高車流量路口因車流交織點多、車速差大及駕駛反應時間受限，致使碰撞風險顯著提升（如路口 N、M、L）。</div>
+    <p class="muted small">📚 出自簡報 p.8</p></div>
+
+  <div class="card"><span class="tag">第 3 段｜改善策略：可以怎麼做？</span>
+    <p><b>要寫：</b>根據前面的發現，提出具體建議。</p>
+    <div class="answer">針對車流量大（&gt; 35 千輛/日）且事故數偏高之重點路口，單靠執法難以根本降低事故。建議優先導入「交通工程時相分流（如設置左轉專用時相與繪設偏心左轉車道）」及「路口簡化設計」，減輕高車流量帶來的交織衝突，落實路口風險控管。</div>
+    <p class="muted small">📚 出自簡報 p.9</p></div>
+
+  <div class="box plain"><b>這三段的邏輯</b><p><b>看到什麼（數字）→ 為什麼（原因）→ 怎麼辦（建議）。</b>第 3 站的作業也要照這個架構寫，所以這裡先記住。</p></div>
+  <div class="box tip"><b>專有名詞白話</b>
+    <ul><li><b>交通暴露量</b>：路口每天有多少車經過，車越多，「暴露」在危險中的機會越多。</li>
+      <li><b>車流交織</b>：不同方向的車在路口交錯、搶道。</li>
+      <li><b>時相分流</b>：紅綠燈分時段放行，例如左轉車有自己的綠燈，不和直行車搶。</li></ul></div>
+</section>
+
+<section>
+  <h2>進階（想拿高分可以加）：哪個路口特別危險？</h2>
+  <p>趨勢線代表「一般情況」。點在線的<b>上面</b>，表示這個路口的事故<b>比同樣車流量的路口多</b>，可能設計有問題。</p>
+  <div class="fig"><svg id="demoResid" viewBox="0 0 760 460"></svg></div>
+  <details><summary>展開：每個路口的預測值和差距</summary>
+    <div style="overflow-x:auto"><table id="demoTable"></table></div>
+    <p class="muted small">預測值 = 2.853 × 車流量 + 8.637。Excel 做法：在 D6 輸入 <code>=2.853*B6+8.637</code>，E6 輸入 <code>=C6-D6</code>，往下填滿。</p></details>
+  <div class="answer"><b>可以這樣寫：</b>路口 A（+10.6）、N（+9.0）、C（+7.7）的事故數明顯高於趨勢線預測，代表除了車流量之外，可能還有路型或號誌的問題，應優先檢討。其中路口 N 車流量最大、事故也最多，是最需要改善的路口。路口 O（−8.9）、B（−8.1）則低於預測，可以參考它們的設計。</div>
+</section>
+
+<div class="box done"><b>課堂示範完成了！</b><p>你已經會做「散佈圖 → 趨勢線 → 方程式和 R² → 三段解讀」。下一站的作業是一模一樣的步驟，只是換一組資料。</p></div>
+
+<div class="pager"></div>
+</main>
+<footer>依據簡報〈迴歸〉p.2–9 與 4.W4_課堂示範Excel 4.xlsx 整理</footer>
+<script src="charts.js"></script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>① 觀念：迴歸是什麼？｜第 4 週</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="1">
+<header><div class="wrap">
+  <small>第 1 站｜只要讀，不用做｜約 20 分鐘</small>
+  <h1>① 迴歸是什麼？（白話版）</h1>
+  <p>做 Excel 之前，先弄懂你等一下會看到的每一個名詞。</p>
+</div></header>
+<nav class="top"></nav>
+
+<main>
+<div class="progress"></div>
+
+<div class="box src"><b>來源</b>本頁對應簡報〈第 4 週｜迴歸與統計資料誤用－迴歸〉p.4–7 的「四步驟」與「選擇適當的圖表工具」表格。名詞解釋和例子是補充的白話說明。</div>
+
+<section>
+  <h2>1. 先認識「變數」</h2>
+  <div class="box plain"><b>白話</b><p><b>變數 = 會變的那個東西。</b>每個路口的車流量都不一樣，所以「車流量」是一個變數；每個路口的事故數也不一樣，所以「事故數」也是一個變數。</p></div>
+  <p>變數分兩種：</p>
+  <div class="grid g2">
+    <div class="card"><span class="tag">類別資料</span><p>答案是「種類」，不能拿來加減。</p><p class="muted" style="margin-bottom:0">例：血型（A、B、O、AB）、喜歡的科目、縣市名稱</p></div>
+    <div class="card"><span class="tag ok">數值資料</span><p>答案是「數字」，可以比大小、可以計算。</p><p class="muted" style="margin-bottom:0">例：身高、車流量、事故件數、薪水</p></div>
+  </div>
+  <p>本週兩份 Excel 作業都是<b>兩個數值變數</b>（簡報叫「雙數值變數」）：車流量和事故數都是數字。</p>
+</section>
+
+<section>
+  <h2>2. 老師教的「分析四步驟」</h2>
+  <p>簡報 p.4–7 把分析資料分成四步。之後每一題都照這個順序：</p>
+  <div class="flow">
+    <div class="fb"><b>Step 1</b>確認問題</div><div class="arr">➜</div>
+    <div class="fb"><b>Step 2</b>判斷變數類型</div><div class="arr">➜</div>
+    <div class="fb"><b>Step 3</b>選擇圖表工具</div><div class="arr">➜</div>
+    <div class="fb"><b>Step 4</b>解讀數據</div>
+  </div>
+  <div class="card" style="padding:0;overflow-x:auto"><table>
+    <tr><th>步驟</th><th class="l">要問自己的問題</th><th class="l">以課堂示範為例</th></tr>
+    <tr><td>1 確認問題</td><td class="l">我想知道什麼？有哪兩個變數？</td><td class="l">「車流量」和「事故數」有沒有關係？</td></tr>
+    <tr><td>2 判斷類型</td><td class="l">這兩個變數是類別還是數值？</td><td class="l">兩個都是數值 → 雙數值變數</td></tr>
+    <tr><td>3 選圖表</td><td class="l">這種資料該用什麼圖？</td><td class="l">雙數值、沒分組 → <b>散佈圖</b></td></tr>
+    <tr><td>4 解讀</td><td class="l">圖告訴我什麼？能給什麼建議？</td><td class="l">車流量越大，事故越多；建議改善大路口</td></tr>
+  </table></div>
+  <div class="box tip"><b>簡報上的「母體」和「樣本」</b>
+    <p><b>母體</b>是你真正想了解的全部對象（全國所有路口）；<b>樣本</b>是你實際拿到資料的那一小部分（15 個路口）。因為不可能調查全國每個路口，所以用樣本來推測母體。</p></div>
+</section>
+
+<section>
+  <h2>3. 為什麼是「散佈圖」？</h2>
+  <p>簡報 p.5 有一張表，告訴你什麼資料配什麼圖：</p>
+  <div class="card" style="padding:0;overflow-x:auto"><table>
+    <tr><th>資料類型</th><th class="l">該用的圖</th></tr>
+    <tr><td>類別資料</td><td class="l">長條圖（比大小）、圓餅圖（占全部的幾成）、群組長條圖、堆疊圖</td></tr>
+    <tr><td>數值資料（分組）</td><td class="l">直方圖（單一變數，例如全班身高分布）</td></tr>
+    <tr style="background:#fff7f6"><td><b>數值資料（未分組、兩個變數）</b></td><td class="l"><b style="color:var(--warn)">散佈圖 ← 本週用這個</b></td></tr>
+  </table></div>
+  <div class="box why"><b>為什麼不用長條圖或折線圖？</b>
+    <p>長條圖適合比較「類別」，但車流量是連續的數字。折線圖會把點按照順序連起來，但我們關心的不是「順序」，而是「車流量大的地方，事故是不是也多」。散佈圖把每個路口畫成一個點，橫的位置是車流量、高的位置是事故數，一眼就能看出兩者有沒有一起變大。</p></div>
+</section>
+
+<section>
+  <h2>4. 怎麼看散佈圖？</h2>
+  <div class="fig"><svg id="demoRaw" viewBox="0 0 760 440"></svg><figcaption>課堂示範的 15 個路口，每個點就是一個路口</figcaption></div>
+  <div class="box plain"><b>白話</b>
+    <p><b>一個點 = 一個路口。</b>例如右上角標「N」的點，往下看對到橫軸約 44，往左看對到縱軸約 144，意思是「路口 N 每天約有 44.3 千輛車經過，一年發生 144 件事故」。</p>
+    <p>整體來看，點大致是<b>從左下往右上</b>排的：車流量越大的路口，事故越多。這就叫做<b>正相關</b>。</p></div>
+  <h3>三種常見的樣子</h3>
+  <div class="fig"><svg id="corrTypes" viewBox="0 0 900 230"></svg></div>
+</section>
+
+<section>
+  <h2>5. 趨勢線（迴歸直線）是什麼？</h2>
+  <div class="box plain"><b>白話</b>
+    <p>趨勢線就是<b>穿過這群點、最「公平」的一條直線</b>。它不一定會經過任何一個點，但它讓所有點離它的距離加起來最小。Excel 會自動幫你算出這條線，你不用自己畫。</p>
+    <p>有了這條線，就能用一個公式把「車流量」和「事故數」連起來。這個「找出最貼近的直線」的方法，就叫做<b>迴歸</b>。</p></div>
+
+  <h3>方程式 y = ax + b 怎麼看？</h3>
+  <p>用<b>計程車車資</b>來想最好懂：</p>
+  <div class="formula"><span class="c">車資</span> = <span class="c">每公里</span> 25 元 × <span class="c">公里數</span> + <span class="c">起跳</span> 85 元
+  y   =        a       ×    x     +    b</div>
+  <div class="grid g2" style="margin-top:12px">
+    <div class="card"><span class="tag">a 斜率（最重要）</span>
+      <p style="margin-bottom:0"><b>x 每多 1，y 平均多 a。</b><br>課堂示範的斜率是 2.85：車流量每多 1 千輛，事故平均多約 2.85 件。</p></div>
+    <div class="card"><span class="tag">b 截距</span>
+      <p style="margin-bottom:0">x 等於 0 時，y 是多少。<br>但「一台車都沒有的路口」現實中不存在，所以<b>截距通常不用解讀</b>。</p></div>
+  </div>
+
+  <h3>動手試試看：拉動看看斜率的意思</h3>
+  <div class="card">
+    <p style="margin-top:0">用課堂示範算出來的直線 <b>y = 2.853x + 8.637</b>。拉動下面的拉桿，改變車流量 x，看看直線預測的事故數 y：</p>
+    <div class="slider"><span>車流量 x =</span><input id="slopeIn" type="range" min="15" max="48" step="1" value="30"><span class="big" id="slopeOut">30</span><span>千輛</span></div>
+    <p>直線預測：一年約 <span class="big" id="slopeOut2">94.2</span> 件事故</p>
+    <div class="fig" style="margin:0"><svg id="slopeSvg" viewBox="0 0 760 420"></svg></div>
+    <div class="box tip" style="margin-bottom:0"><b>試試看</b>從 30 拉到 31，預測值會多 2.85；從 30 拉到 40（多 10 千輛），預測值會多 28.5。這就是「斜率 2.85」的意思。</div>
+  </div>
+</section>
+
+<section>
+  <h2>6. R²（R 平方）是什麼？</h2>
+  <div class="box plain"><b>白話</b>
+    <p><b>R² 是這條直線的「可信度分數」</b>，介於 0 到 1。點越貼近直線，R² 越接近 1，用這條線來預測就越準。點越散，R² 越接近 0，這條線就沒什麼參考價值。</p></div>
+  <div class="fig"><svg id="r2Compare" viewBox="0 0 880 250"></svg></div>
+  <div class="card" style="padding:0;overflow-x:auto"><table>
+    <tr><th>R² 大約</th><th class="l">可以怎麼寫</th></tr>
+    <tr><td>0.8 以上</td><td class="l">高度相關、直線很能解釋資料</td></tr>
+    <tr><td>0.5～0.8</td><td class="l">中度相關</td></tr>
+    <tr><td>0.3 以下</td><td class="l">相關很弱，幾乎看不出直線關係</td></tr>
+  </table></div>
+  <p class="muted small">這是方便高中生判斷的大略標準，不是固定規定。</p>
+  <div class="box tip"><b>R² = 0.957 可以怎麼說？</b><p>「事故數的變化，大約有 95.7% 可以用車流量的直線關係來解釋。」剩下的 4.3% 是其他原因，例如路口設計、號誌（簡報 p.2 也有提到）。</p></div>
+  <p class="muted small">補充：Excel 函數 <code>CORREL</code> 算的是「相關係數 r」，介於 −1 到 1，正負號表示正相關或負相關。R² 就是 r 的平方。</p>
+</section>
+
+<section>
+  <h2>7. 兩個一定要記住的陷阱</h2>
+  <div class="box trap"><b>陷阱一：相關不等於因果</b>
+    <p>夏天冰淇淋賣得越多，溺水的人也越多。是冰淇淋害人溺水嗎？不是，是因為<b>天氣熱</b>，吃冰的人和去游泳的人都變多了。</p>
+    <p>所以寫結論時要說「兩者呈正相關」、「預期會增加約…」，<b>不要說「A 造成 B」</b>，除非你有其他證據。</p></div>
+  <div class="box trap"><b>陷阱二：不要拿直線去預測資料範圍以外的情況</b>
+    <p>課堂示範的車流量只有 16～45 千輛。如果用這條線去算「車流量 200 千輛的路口」，結果不可靠，因為我們根本沒有那麼大路口的資料，實際情況可能完全不同。</p></div>
+</section>
+
+<section>
+  <h2>8. 小測驗：確認自己懂了</h2>
+  <details><summary>Q1. 散佈圖上的一個點代表什麼？</summary><div class="answer">一筆資料。課堂示範裡，一個點就是一個路口（它的車流量和事故數）。</div></details>
+  <details><summary>Q2. 方程式 y = 2.853x + 8.637 裡，哪個數字最重要？意思是什麼？</summary><div class="answer">斜率 2.853。意思是車流量每增加 1 千輛，年度事故數平均增加約 2.85 件。</div></details>
+  <details><summary>Q3. R² = 0.957 和 R² = 0.2，哪一個的直線比較能相信？</summary><div class="answer">0.957。越接近 1，點越貼近直線，用直線預測越準。</div></details>
+  <details><summary>Q4. 「車流量和事故呈正相關，所以車流量造成事故」這句話有什麼問題？</summary><div class="answer">相關不等於因果。可能還有其他原因（例如大路口的設計比較複雜），應該寫「呈正相關」而不是「造成」。</div></details>
+  <details><summary>Q5. 兩個變數都是數字，又沒有分組，該用什麼圖？</summary><div class="answer">散佈圖。</div></details>
+  <div class="box done"><b>五題都答得出來？</b><p>可以進入下一站，開始動手做課堂示範了。答不出來的話，回到那一段再看一次就好。</p></div>
+</section>
+
+<div class="pager"></div>
+</main>
+<footer>依據簡報〈迴歸〉整理｜白話說明為補充內容</footer>
+<script src="charts.js"></script>
+</body>
+</html>

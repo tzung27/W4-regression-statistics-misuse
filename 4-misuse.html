@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>④ 統計謬誤：數字和圖表怎麼騙人｜第 4 週</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="4">
+<header><div class="wrap">
+  <small>第 4 站｜只要讀，不用做｜約 30 分鐘</small>
+  <h1>④ 數字和圖表怎麼騙人？</h1>
+  <p>寫學習單之前，先把簡報〈統計的謬誤〉的 9 個例子一個一個搞懂。</p>
+</div></header>
+<nav class="top"></nav>
+
+<main>
+<div class="progress"></div>
+
+<div class="box src"><b>來源</b>本頁所有例子和數字都出自簡報〈第 4 週｜迴歸與統計資料誤用－統計的謬誤〉p.2–15。「白話」、「怎麼一眼看出來」、「正確做法」是補充說明。</div>
+
+<section>
+  <h2>先搞懂一件事：為什麼會「騙人」？</h2>
+  <div class="box plain"><b>白話</b>
+    <p>這些例子裡，<b>數字本身都是真的</b>，沒有人造假。問題出在「怎麼比較」或「怎麼畫圖」，讓看的人得到錯誤的印象。所以這一課要練習的是：看到一個數字或一張圖時，<b>多問一句「這樣比公平嗎？」</b></p></div>
+  <p>簡報把騙人的方法分成兩大類：</p>
+  <div class="grid g2">
+    <div class="card"><span class="tag acc">A. 數字的錯覺（4 種）</span><p style="margin-bottom:0">沒有圖，光是數字的比較方式就有問題。關鍵字：<b>絕對 vs 相對、基值不同</b>。</p></div>
+    <div class="card"><span class="tag warn">B. 圖表的誤導（5 種）</span><p style="margin-bottom:0">數字沒錯，但圖的畫法讓人看錯。關鍵字：<b>圖的種類、立體、座標軸</b>。</p></div>
+  </div>
+  <div class="box tip"><b>兩個關鍵名詞</b>
+    <ul><li><b>絕對數字</b>：直接數出來的量，例如「病床 24,899 床」。</li>
+      <li><b>相對數字</b>：除以某個基準後的比例，例如「每萬人 92 床」、「成長 3.8%」。</li>
+      <li><b>基值</b>：算百分比時的「分母」，也就是「跟誰比」。基值不同，百分比就不能直接比。</li></ul></div>
+</section>
+
+<!-- ================= A ================= -->
+<section>
+  <h2>A. 數字的錯覺</h2>
+
+  <h3>A-I　絕對 vs 相對：病床數（簡報 p.3）</h3>
+  <div class="card">
+    <p style="margin-top:0"><b>說法：</b>「2014 年臺北市有 24,899 張病床，遠多於新北市和花蓮縣，所以臺北市醫療資源最好。」</p>
+    <table><tr><th>縣市</th><th>病床數</th><th>人口數</th><th>每萬人口病床數</th></tr>
+      <tr><td>臺北市</td><td>24,899</td><td>2,702,315</td><td>92.14</td></tr>
+      <tr><td>新北市</td><td>16,998</td><td>3,966,818</td><td>42.85</td></tr>
+      <tr style="background:var(--ok-soft)"><td>花蓮縣</td><td>4,489</td><td>333,392</td><td><b>134.65</b></td></tr></table>
+    <div class="box plain"><b>白話</b><p>臺北市病床多，是因為臺北市人多。要看「<b>每個人分到多少</b>」才公平。除以人口之後，花蓮縣每萬人有 134.65 張病床，反而最多。</p></div>
+    <p><b>怎麼一眼看出來：</b>拿兩個規模不同的東西（大城市 vs 小縣）比總數。<br><b>正確做法：</b>換算成「每萬人」、「每人」、「百分比」等相對數字。</p>
+    <p class="muted small" style="margin-bottom:0">算法：每萬人病床數 = 病床數 ÷ 人口 × 10,000，例如 24,899 ÷ 2,702,315 × 10,000 ≈ 92.14。</p>
+  </div>
+
+  <h3>A-II　基值不同：減薪再加薪（簡報 p.4）</h3>
+  <div class="card">
+    <p style="margin-top:0"><b>說法：</b>「月薪 30,000 元，今年先減 10%，明年景氣好再加回 10%，薪水就回來了。」</p>
+    <div class="fig" style="border:0;padding:0;max-width:440px"><svg id="salary" viewBox="0 0 420 190"></svg></div>
+    <div class="box plain"><b>白話</b><p>減 10% 是 30,000 的 10%，少 3,000；加 10% 是 27,000 的 10%，只多 2,700。<b>兩次的 10% 是從不同的數字算的</b>，所以最後只剩 29,700，回不去了。</p></div>
+    <p style="margin-bottom:0"><b>怎麼一眼看出來：</b>先減再加（或先加再減）同樣的百分比。<br><b>正確做法：</b>每一步都用實際金額算一次。</p>
+  </div>
+
+  <h3>A-III　基值不同：成長率和進步幅度（簡報 p.5–6）</h3>
+  <div class="card">
+    <p style="margin-top:0"><b>例一：</b>2014 年經濟成長率：臺灣 3.8%、美國 2.4%、中國大陸 7.3%。所以臺灣經濟比美國好？大陸比臺灣好？</p>
+    <table><tr><th>2014 年</th><th>臺灣</th><th>美國</th><th>中國大陸</th></tr>
+      <tr><td>經濟成長率</td><td>3.8%</td><td>2.4%</td><td>7.3%</td></tr>
+      <tr><td>每人生產毛額（美元）</td><td>22,635</td><td>54,605</td><td>7,591</td></tr>
+      <tr><td>實際增加（美元）</td><td>約 860</td><td><b>約 1,310</b></td><td>約 550</td></tr></table>
+    <div class="box plain"><b>白話</b><p>美國的「底」本來就很大，成長 2.4% 實際上多了 1,310 美元；大陸的底比較小，成長 7.3% 只多了 550 美元。<b>百分比大，不代表實際增加得多。</b></p></div>
+    <p><b>例二：</b>A 考試從 20 分進步到 40 分（進步 100%），B 從 90 分進步到 100 分（只進步 11%）。所以 A 比較厲害？</p>
+    <div class="box plain"><b>白話</b><p>B 本來就 90 分，就算滿分也只能進步 11%，<b>B 根本不可能進步 100%</b>。而且 B 的成績還是比 A 好很多。</p></div>
+    <p style="margin-bottom:0"><b>正確做法：</b>百分比和實際數字一起看，也要看原本的數字是多少。</p>
+  </div>
+
+  <h3>A-IV　基值不同：菜價 vs 薪水（簡報 p.7）</h3>
+  <div class="card">
+    <p style="margin-top:0"><b>說法：</b>「颱風後空心菜每公斤從 15 元漲到 26 元，漲幅七成以上，調薪只有 3%，薪水永遠追不上菜價。」</p>
+    <div class="box plain"><b>白話</b><p>菜價漲了 11 元（73%），但月薪 30,000 元加 3% 就多了 900 元，可以多買三十幾公斤空心菜。<b>一個基值是十幾元，一個是幾萬元</b>，比百分比沒有意義。</p></div>
+    <p style="margin-bottom:0"><b>正確做法：</b>比較實際金額，或用整體物價（不是單一商品）跟薪資比。</p>
+  </div>
+</section>
+
+<!-- ================= B ================= -->
+<section>
+  <h2>B. 圖表的誤導</h2>
+  <p class="muted">每張圖都可以點按鈕切換「騙人版」和「正確版」，比較看看差在哪。</p>
+
+  <h3>B-I　複選題用圓餅圖（簡報 p.8–9）</h3>
+  <div class="card">
+    <p style="margin-top:0"><b>情境：</b>問 80 個人「不喜歡網咖的原因？（可複選）」，結果：不需要 28、環境髒亂 22、吵雜 22、有人吸菸 14、設備老舊 10、其他 4。</p>
+    <div class="btns" data-for="multi"><button class="on" data-v="0">✗ 騙人版：圓餅圖</button><button data-v="1">✓ 正確版：長條圖</button></div>
+    <div class="fig" style="max-width:480px"><svg id="multi" viewBox="0 0 420 260"></svg></div>
+    <div class="box plain"><b>白話</b><p>圓餅圖的意思是「一整塊餅分成幾份，加起來剛好是全部」。但複選題一個人可以勾好幾個，80 個人總共勾了 100 次，百分比加起來是 125%，<b>根本切不成一塊餅</b>。</p></div>
+    <p style="margin-bottom:0"><b>怎麼一眼看出來：</b>題目寫「可複選」，或百分比加起來超過 100%。<br><b>正確做法：</b>用長條圖，標題註明「可複選，n=80」。<b>簡報原話：複選題絕對不能用圓餅圖。</b></p>
+  </div>
+
+  <h3>B-II　立體圖的視覺誤差（簡報 p.10–11）</h3>
+  <div class="card">
+    <p style="margin-top:0"><b>情境：</b>血型人數 A 22、B 27、O 40、AB 11，畫成立體圓餅圖。</p>
+    <div class="btns" data-for="pie3d"><button class="on" data-v="0">✗ 騙人版：立體圓餅</button><button data-v="1">✓ 正確版：平面圓餅</button></div>
+    <div class="fig" style="max-width:480px"><svg id="pie3d" viewBox="0 0 420 260"></svg></div>
+    <div class="box plain"><b>白話</b><p>把圓餅「放倒」變立體後，<b>靠近你的那幾塊會變大，還多了一圈側面</b>；遠的那幾塊被壓扁。所以同樣的比例，放在前面看起來就是比較大。</p></div>
+    <p style="margin-bottom:0"><b>簡報 p.11 的真實例子：</b>2008 年 Macworld 發表會用了一張立體圓餅圖，讓 19.5% 的區塊因為放在前面，看起來比 21.2% 的區塊還大。<br><b>正確做法：</b>用平面圖，並標出數字。</p>
+  </div>
+
+  <h3>B-III　百分比 vs 絕對次數（簡報 p.12）</h3>
+  <div class="card">
+    <p style="margin-top:0"><b>情境：</b>兩家書店各類書的銷售金額（萬元）：忠孝門市 漫畫 40、小說 20、雜誌 30（共 90 萬）；信義門市 漫畫 50、小說 70、雜誌 70（共 190 萬）。</p>
+    <div class="btns" data-for="store"><button class="on" data-v="0">✗ 騙人版：兩個圓餅</button><button data-v="1">✓ 正確版：群組長條</button></div>
+    <div class="fig" style="max-width:480px"><svg id="store" viewBox="0 0 420 260"></svg></div>
+    <div class="box plain"><b>白話</b><p>兩個圓餅畫得一樣大，但一個代表 90 萬、一個代表 190 萬。漫畫在忠孝那塊比較大（44%），讓人以為忠孝漫畫賣比較多；其實<b>信義的漫畫賣了 50 萬，比忠孝的 40 萬還多</b>。</p></div>
+    <p style="margin-bottom:0"><b>正確做法：</b>要比金額，就把兩家放在同一張群組長條圖、同一個刻度。</p>
+  </div>
+
+  <h3>B-IV　原點不是 0（簡報 p.13–14）</h3>
+  <div class="card">
+    <p style="margin-top:0"><b>例一：</b>1～9 月貸款利率（%）：2.97、3.08、2.65、2.82、2.80、2.82、2.79、2.67、2.70。</p>
+    <div class="btns" data-for="rate"><button class="on" data-v="0">✗ 騙人版：Y 軸 2.5～3.1</button><button data-v="1">✓ 正確版：Y 軸 0～3.5</button></div>
+    <div class="fig" style="max-width:480px"><svg id="rate" viewBox="0 0 420 260"></svg></div>
+    <p><b>例二：</b>不良率：本公司 3.6%，其他公司 4.4%。</p>
+    <div class="btns" data-for="defect"><button class="on" data-v="0">✗ 騙人版：Y 軸從 3.5</button><button data-v="1">✓ 正確版：Y 軸從 0</button></div>
+    <div class="fig" style="max-width:480px"><svg id="defect" viewBox="0 0 420 260"></svg></div>
+    <div class="box plain"><b>白話</b><p>長條圖是用「<b>高度</b>」表示大小。如果 Y 軸從 3.5 開始，等於把每根長條下面 3.5 那一大段切掉。剩下的部分：本公司只剩 0.1，其他公司剩 0.9，<b>看起來差 9 倍，其實只差 1.22 倍</b>。</p></div>
+    <p style="margin-bottom:0"><b>怎麼一眼看出來：</b>看 Y 軸最下面的數字是不是 0。<br><b>正確做法：</b>長條圖 Y 軸一定從 0 開始。折線圖如果真的要放大細節，要清楚標示「Y 軸未從 0 開始」。</p>
+  </div>
+
+  <h3>B-V　兩張圖刻度不同（簡報 p.15）</h3>
+  <div class="card">
+    <p style="margin-top:0"><b>情境：</b>A 公司：面膜 60、保養品 20、化妝品 50（共 130）；B 公司：300、400、700（共 1,400）。</p>
+    <div class="btns" data-for="scale"><button class="on" data-v="0">✗ 騙人版：各自刻度</button><button data-v="1">✓ 正確版：同一刻度</button></div>
+    <div class="fig" style="max-width:520px"><svg id="scale" viewBox="0 0 420 260"></svg></div>
+    <div class="box plain"><b>白話</b><p>兩張圖並排時，眼睛會直接比長條的高度。但左圖最高是 80、右圖最高是 800，<b>尺不一樣</b>，所以兩家公司看起來差不多大，其實 B 公司是 A 的 10 倍以上。</p></div>
+    <p style="margin-bottom:0"><b>怎麼一眼看出來：</b>兩張並排的圖，Y 軸最大值不一樣。<br><b>正確做法：</b>兩張圖用同一個刻度，或合併成一張圖。</p>
+  </div>
+</section>
+
+<section>
+  <h2>總整理：一張表記起來</h2>
+  <div class="card" style="padding:0;overflow-x:auto"><table>
+    <tr><th>類型</th><th class="l">騙人的地方</th><th class="l">一句話口訣</th></tr>
+    <tr><td>A-I</td><td class="l">只比總數</td><td class="l">規模不同，要除一下</td></tr>
+    <tr><td>A-II～IV</td><td class="l">百分比的分母不同</td><td class="l">先問「跟誰比」</td></tr>
+    <tr><td>B-I</td><td class="l">複選題畫圓餅</td><td class="l">加起來超過 100%，不能切餅</td></tr>
+    <tr><td>B-II</td><td class="l">立體圖</td><td class="l">前面的會變大</td></tr>
+    <tr><td>B-III</td><td class="l">總數不同的圓餅互比</td><td class="l">比金額用長條</td></tr>
+    <tr><td>B-IV</td><td class="l">Y 軸不從 0 開始</td><td class="l">先看最下面的數字</td></tr>
+    <tr><td>B-V</td><td class="l">兩張圖刻度不同</td><td class="l">先看最上面的數字</td></tr>
+  </table></div>
+  <div class="box done"><b>看懂這 9 個例子了嗎？</b><p>下一站就用這些觀念來寫學習單。不確定的話，再點按鈕切換幾次，比較兩個版本差在哪裡。</p></div>
+</section>
+
+<div class="pager"></div>
+</main>
+<footer>依據簡報〈統計的謬誤〉p.2–15 整理｜白話說明為補充內容</footer>
+<script src="charts.js"></script>
+</body>
+</html>
