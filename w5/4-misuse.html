@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>④ 圖表誤用案例｜第 5 週｜115 年交通數據分析課程</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-week="5" data-page="4">
+<header><div class="wrap">
+  <small>北市陽明高中｜高一校訂必修</small>
+  <h1>115 年交通數據分析課程</h1>
+  <div class="ptitle"><span class="wk">第 5 週｜強制險問卷分析</span>④ 圖表誤用案例：報告要放的「錯在哪、怎麼改」</div>
+  <p><span class="meta">第 4 站｜約 20 分鐘</span>範本第 4 頁要「找一個誤用圖表的案例說明為何錯誤？如何修正？」。下面 4 個都是用這份問卷做的，按按鈕切換錯誤和正確。</p>
+</div></header>
+<nav class="top"></nav>
+
+<main>
+<div class="progress"></div>
+<div class="box src"><b>來源</b>要求出自報告範本第 4 頁。四種誤用的類型都是第 4 週〈統計的謬誤〉與〈圖表誤用〉學過的（<a href="../w4/4-misuse.html">回去複習第 4 週 ④</a>）；案例是用本週問卷重新做的補充內容。</div>
+
+<section>
+  <h2>報告裡怎麼放？</h2>
+  <div class="card">
+    <p style="margin-top:0">一個案例放<b>一頁</b>就夠了，左右兩張圖：</p>
+    <ul style="margin-bottom:0">
+      <li><b>左邊：錯誤的圖</b>，標題寫「✗ 誤用」，圈出錯的地方。</li>
+      <li><b>右邊：修正後的圖</b>，標題寫「✓ 修正」。</li>
+      <li>下面兩行字：<b>為什麼錯</b>（會讓人誤以為什麼）、<b>怎麼改</b>（改了哪個設定）。</li>
+    </ul></div>
+  <div class="box tip"><b>最好選「自己做分析時差點犯的錯」</b>例如你們做分析 4 時，Excel 自動把 Y 軸從 3 開始，你們發現後改成 0，這就是最真實的案例。截下「改之前」和「改之後」兩張圖就可以了。</div>
+</section>
+
+<section>
+  <h2>案例 1：Y 軸沒有從 0 開始（截斷座標軸）</h2>
+  <div class="btns" data-mis="m1" data-case="axis"><button data-m="bad" class="on">✗ 誤用</button><button data-m="good">✓ 修正</button></div>
+  <div class="fig"><svg id="m1" viewBox="0 0 640 300"></svg></div>
+  <div class="card" data-mcap="m1">
+    <p data-m="bad" style="margin:0"><b class="bad">為什麼錯？</b>Y 軸從 3.0 開始，3.42 的長條看起來是 3.09 的 4 倍多，好像「理賠過的人非常不滿意」。其實滿分 5 分，兩組只差 0.33 分。</p>
+    <p data-m="good" style="margin:0"><b class="good">怎麼改？</b>點 Y 軸 → 座標軸格式 → 最小值設為 <b>0</b>（滿意度量表最大值設 5）。差距還是看得到，但不會被誇大。</p></div>
+</section>
+
+<section>
+  <h2>案例 2：只看人數，不看比例（絕對 vs 相對）</h2>
+  <div class="btns" data-mis="m2" data-case="abs"><button data-m="bad" class="on">✗ 誤用</button><button data-m="good">✓ 修正</button></div>
+  <div class="fig"><svg id="m2" viewBox="0 0 640 300"></svg></div>
+  <div class="card" data-mcap="m2">
+    <p data-m="bad" style="margin:0"><b class="bad">為什麼錯？</b>出過事的機車騎士 47 人最多，看起來「騎機車最危險」。但問卷裡騎機車的人本來就最多（176 人），人多出事的當然也多。</p>
+    <p data-m="good" style="margin:0"><b class="good">怎麼改？</b>改用<b>列總和百分比</b>：每一種車有幾 % 的人出過事。機車 26.7% 反而是三種車裡<b>最低</b>的，結論完全相反。（這就是第 3 週一直說「不同群組要用百分比比較」的原因）</p></div>
+</section>
+
+<section>
+  <h2>案例 3：樣本太少還下結論</h2>
+  <div class="btns" data-mis="m3" data-case="small"><button data-m="bad" class="on">✗ 誤用</button><button data-m="good">✓ 修正</button></div>
+  <div class="fig"><svg id="m3" viewBox="0 0 640 300"></svg></div>
+  <div class="card" data-mcap="m3">
+    <p data-m="bad" style="margin:0"><b class="bad">為什麼錯？</b>「大客車/大車」事故率 100%，看起來最危險。但問卷裡大客車<b>只有 1 個人</b>，他剛好出過 1 次事。1 個人的結果不能代表所有大客車司機。</p>
+    <p data-m="good" style="margin:0"><b class="good">怎麼改？</b>在圖上<b>標出每組人數</b>；人數太少的組（例如少於 30 人）淡化或移除，並在文字裡說明「樣本太少，不下結論」。</p></div>
+</section>
+
+<section>
+  <h2>案例 4：圓餅圖放進了不該放的「無」</h2>
+  <div class="btns" data-mis="m4" data-case="pie"><button data-m="bad" class="on">✗ 誤用</button><button data-m="good">✓ 修正</button></div>
+  <div class="fig"><svg id="m4" viewBox="0 0 640 300"></svg></div>
+  <div class="card" data-mcap="m4">
+    <p data-m="bad" style="margin:0"><b class="bad">為什麼錯？</b>題目是「肇事原因」，但 211 位沒出過事的人填「無」也被畫進去，占了 70%。真正的原因都擠在剩下 30% 裡，七種顏色很難比大小。</p>
+    <p data-m="good" style="margin:0"><b class="good">怎麼改？</b>樞紐分析表用列標籤的篩選<b>取消勾選「無」</b>，只看出過事的 89 人；類別多的時候改用<b>長條圖由多到少排</b>，比圓餅圖好比較。</p></div>
+</section>
+
+<section>
+  <h2>其他可以找的誤用（第 4 週學過的）</h2>
+  <div class="grid g2">
+    <div class="card"><b>3D 圓餅圖</b><p class="small" style="margin-bottom:0">前面的扇形看起來比較大。改成平面圓餅圖。</p></div>
+    <div class="card"><b>相關說成因果</b><p class="small" style="margin-bottom:0">「開越多越容易出事」是相關；不能說「開車里程<b>造成</b>事故」，可能還有職業等其他因素。</p></div>
+    <div class="card"><b>沒有標題、沒有單位</b><p class="small" style="margin-bottom:0">看圖的人不知道是「人數」還是「%」。補上圖表標題和座標軸標題。</p></div>
+    <div class="card"><b>用錯百分比</b><p class="small" style="margin-bottom:0">想比較男女，卻用了欄總和百分比。比較「列」的群組要用列總和百分比。</p></div>
+  </div>
+</section>
+<div class="pager"></div>
+</main>
+<footer>依據課程資料夾「第 5 週｜強制險問卷分析」整理</footer>
+<script src="../common.js"></script>
+<script src="w5.js"></script>
+</body>
+</html>

@@ -30,8 +30,22 @@
 
 原始檔案在根目錄：簡報（迴歸、圖表的誤用）、Excel（課堂示範、學生練習作業）。
 
+## 第 5 週｜強制險問卷分析（[w5/](w5/)）
+
+| 站 | 頁面 | 內容 |
+|---|---|---|
+| 首頁 | [w5/index.html](w5/index.html) | 學習地圖：要交什麼、三份檔案怎麼接起來 |
+| ① | [w5/1-insurance.html](w5/1-insurance.html) | 強制險重點（報告的交通安全介紹素材，附簡報頁碼） |
+| ② | [w5/2-data.html](w5/2-data.html) | 認識問卷：14 個欄位的類型與適用工具 |
+| ③ | [w5/3-analysis.html](w5/3-analysis.html) | 分析示範：5 個發現（交叉分析、分組、篩選、平均值、散佈圖） |
+| ④ | [w5/4-misuse.html](w5/4-misuse.html) | 圖表誤用案例（錯誤 vs 正確） |
+| ⑤ | [w5/5-report.html](w5/5-report.html) | 小組報告：7 頁範本怎麼寫、評分規準（要交） |
+| ⑥ | [w5/6-checklist.html](w5/6-checklist.html) | 繳交與上台前檢查清單 |
+
+原始檔案在 `w5/`：問卷資料、報告範本、強制險宣導教材（PDF；原 54 MB 的 pptx 未收錄）。
+
 ## 共用檔案
 
 - `style.css`：全站樣式
 - `common.js`：共用函式、各週分頁導覽、基本圖表
-- `w3/w3.js`、`w4/charts.js`：各週的圖表
+- `w3/w3.js`、`w4/charts.js`、`w5/w5.js`：各週的圖表

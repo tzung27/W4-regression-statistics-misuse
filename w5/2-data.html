@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>② 認識問卷資料｜第 5 週｜115 年交通數據分析課程</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-week="5" data-page="2">
+<header><div class="wrap">
+  <small>北市陽明高中｜高一校訂必修</small>
+  <h1>115 年交通數據分析課程</h1>
+  <div class="ptitle"><span class="wk">第 5 週｜強制險問卷分析</span>② 認識問卷資料：14 個欄位怎麼用</div>
+  <p><span class="meta">第 2 站｜約 15 分鐘</span>先知道每個欄位是「類別」還是「數值」，才知道能用哪個 Excel 工具。</p>
+</div></header>
+<nav class="top"></nav>
+
+<main>
+<div class="progress"></div>
+<div class="box src"><b>來源</b>資料是 <code><a href="第 5 週｜強制險問卷分析-問卷資料.xlsx">第 5 週｜強制險問卷分析-問卷資料.xlsx</a></code>，範本第 2 頁列出了可以用的欄位，並要求「資料類別：<b>至少選擇 4 個類別</b>討論」。</div>
+
+<section>
+  <h2>資料長什麼樣子？</h2>
+  <div class="card">
+    <ul style="margin:0">
+      <li>只有一張工作表 <code>Sheet1</code>，範圍是 <b>A1:N301</b>。</li>
+      <li><b>第 1 列是標題</b>，第 2～301 列是資料，<b>一列 = 一位受訪的駕駛人</b>，共 <b>300 人</b>。</li>
+      <li>沒有空白格，不用先清理。</li>
+    </ul>
+  </div>
+  <div class="box trap"><b>和第 3 週不一樣：標題在第 1 列</b>第 3 週的資料從第 3 列開始，這次標題就在第 1 列。插入樞紐分析表時，範圍要是 <code>Sheet1!$A$1:$N$301</code>。點資料裡任一格再按插入，Excel 會自動抓對。</div>
+</section>
+
+<section>
+  <h2>14 個欄位：類別還是數值？</h2>
+  <div class="card" style="padding:0;overflow-x:auto">
+  <table>
+    <tr><th>欄</th><th class="l">欄位</th><th>類型</th><th class="l">內容（300 人的分布）</th></tr>
+    <tr><td>A</td><td class="l">ID</td><td class="muted">編號</td><td class="l muted">1～300，只是編號，<b>不要拿來分析</b></td></tr>
+    <tr><td>B</td><td class="l">性別</td><td><span class="tag">類別</span></td><td class="l">男性 158、女性 142</td></tr>
+    <tr><td>C</td><td class="l">年齡</td><td><span class="tag ok">數值</span></td><td class="l">18～74 歲，平均 39 歲</td></tr>
+    <tr><td>D</td><td class="l">教育程度</td><td><span class="tag">類別</span></td><td class="l">高中以下 30、高中/職 75、大學 144、研究所以上 51</td></tr>
+    <tr><td>E</td><td class="l">月薪(新台幣)</td><td><span class="tag ok">數值</span></td><td class="l">10,000～180,947 元，中位數約 4.1 萬</td></tr>
+    <tr><td>F</td><td class="l">車種</td><td><span class="tag">類別</span></td><td class="l">機車 176、汽車 106、小貨車/商用車 17、大客車/大車 <b>1</b></td></tr>
+    <tr><td>G</td><td class="l">駕齡(年)</td><td><span class="tag ok">數值</span></td><td class="l">0～54 年，平均 20.6 年</td></tr>
+    <tr><td>H</td><td class="l">每週平均行駛公里</td><td><span class="tag ok">數值</span></td><td class="l">1～518 公里，中位數 86 公里</td></tr>
+    <tr><td>I</td><td class="l">是否了解強制險範圍</td><td><span class="tag">類別</span></td><td class="l">完全了解 69、部分了解 162、不了解 69</td></tr>
+    <tr><td>J</td><td class="l">是否有加保附加險</td><td><span class="tag">類別</span></td><td class="l">有 81、無 219</td></tr>
+    <tr><td>K</td><td class="l">過去3年事故次數</td><td><span class="tag">類別</span><br><span class="small muted">（看起來像數字）</span></td><td class="l">0 次 211、1 次 56、2 次 18、3+ 15</td></tr>
+    <tr><td>L</td><td class="l">是否曾理賠</td><td><span class="tag">類別</span></td><td class="l">是 64、否 236</td></tr>
+    <tr><td>M</td><td class="l">肇事主因</td><td><span class="tag">類別</span></td><td class="l"><b>無 211</b>、其他原因 30、未保持行車安全距離 24、未依規定讓車 11、酒後駕駛失控 9、轉彎不當 9、違反號誌/標誌管制 6</td></tr>
+    <tr><td>N</td><td class="l">對強制險滿意度(1-5)</td><td><span class="tag acc">順序</span><br><span class="small muted">（可當數值算平均）</span></td><td class="l">1 分 7、2 分 52、3 分 111、4 分 90、5 分 40</td></tr>
+  </table></div>
+
+  <div class="box plain"><b>白話解釋：怎麼分辨？</b>
+    <p>問自己：「這個欄位<b>算平均有沒有意義</b>？」年齡平均 39 歲 → 有意義 → <b>數值</b>。性別「平均」是什麼？→ 沒意義 → <b>類別</b>。</p></div>
+  <div class="box trap"><b>兩個陷阱欄位</b>
+    <ul>
+      <li><b>過去3年事故次數</b>：裡面有「3+」這種文字，Excel 把整欄當<b>文字</b>。所以它只能當<b>類別</b>用（0、1、2、3+ 四組），不能算平均。</li>
+      <li><b>肇事主因</b>：有 211 人填「<b>無</b>」，就是沒出過事的人。分析肇事原因時要<b>先把「無」篩掉</b>，不然七成的圖都是「無」（第 4 站有這個誤用案例）。</li>
+    </ul></div>
+</section>
+
+<section>
+  <h2>兩個欄位配在一起：用什麼工具？</h2>
+  <p>這就是第 3、4 週學的「雙變數」：</p>
+  <div class="card" style="padding:0;overflow-x:auto">
+  <table>
+    <tr><th>組合</th><th class="l">Excel 工具</th><th class="l">圖表</th><th class="l">例子</th></tr>
+    <tr><td><b>類別 × 類別</b><br><span class="small muted">第 3 週</span></td><td class="l">樞紐分析表 → 交叉分析表（看<b>列總和百分比</b>）</td><td class="l">群組直條圖、百分比堆疊圖、圓餅圖</td><td class="l">性別 × 事故次數</td></tr>
+    <tr><td><b>數值 × 類別</b><br><span class="small muted">第 3 週</span></td><td class="l">① 樞紐分析表 → 數值<b>組成群組</b>，再交叉<br>② 或：類別放「列」、數值放「值」改成<b>平均值</b></td><td class="l">直條圖</td><td class="l">每週公里（分組）× 事故次數<br>是否曾理賠 × 平均滿意度</td></tr>
+    <tr><td><b>數值 × 數值</b><br><span class="small muted">第 4 週</span></td><td class="l">散佈圖 → 趨勢線 → 顯示方程式和 R²</td><td class="l">XY 散佈圖</td><td class="l">年齡 × 駕齡</td></tr>
+    <tr><td><b>只看一個類別</b></td><td class="l">樞紐分析表只放「列」和「值」</td><td class="l">長條圖、圓餅圖</td><td class="l">肇事主因（篩掉「無」）</td></tr>
+  </table></div>
+  <div class="box why"><b>為什麼要「至少 4 個類別」？</b>
+    <p>老師要的是「找出關係」，不是「列出統計」。只畫「男 158、女 142」的圓餅圖，沒有比較就沒有發現。至少 4 個欄位，你才能做出 2 組以上的比較，例如「性別 × 事故次數」和「每週公里 × 事故次數」，再用結論把兩者串起來。</p></div>
+</section>
+
+<section>
+  <h2>哪些組合比較有東西可以講？</h2>
+  <p>我們把所有組合都算過一遍。下面是<b>差異比較明顯</b>的（第 3 站有完整示範），和<b>幾乎沒差別</b>的（也可以寫，「沒有關係」也是一種結論）：</p>
+  <div class="grid g2">
+    <div class="card"><span class="tag ok">差異明顯</span>
+      <ul style="margin-bottom:0">
+        <li>每週行駛公里 × 事故次數：<b>每週超過 200 公里的人，約 6 成出過事</b>；200 公里以下只有 2 成多。</li>
+        <li>性別 × 事故次數：男性 34% 出過事，女性 25%；出事 2 次以上，男性 25 人、女性 8 人。</li>
+        <li>事故次數 × 是否曾理賠：出過 1 次事故的人裡，有 <b>13 人沒理賠</b>。</li>
+        <li>是否曾理賠 × 滿意度：理賠過的人，平均滿意度反而比較低（3.09 vs 3.42）。</li>
+        <li>年齡 × 駕齡：幾乎是一直線（R² ≈ 0.98）。</li>
+      </ul></div>
+    <div class="card"><span class="tag warn">幾乎沒差別</span>
+      <ul style="margin-bottom:0">
+        <li>每週行駛公里 × 滿意度：R² 約 0.002，看不出關係。</li>
+        <li>年齡 × 月薪：看不出關係。</li>
+        <li>教育程度 × 是否了解強制險：各組「完全了解」都在 14%～25%，沒有「讀越多越了解」。</li>
+        <li>是否有加保附加險 × 是否曾理賠：有加保 20%、沒加保 22% 理賠過，差不多。</li>
+      </ul></div>
+  </div>
+  <div class="box tip"><b>這份資料可能是「模擬資料」</b>年齡減駕齡，大部分人落在 16～21 歲（也就是 16 歲就開始開車），有些關係也很「平均」。報告裡可以說「本問卷為課程提供的資料」，解讀時用「<b>在這份問卷中</b>…」開頭，不要說成「全台灣的駕駛人都…」。這也呼應第 3 週學的<b>樣本 vs 母體</b>。</div>
+</section>
+<div class="pager"></div>
+</main>
+<footer>依據課程資料夾「第 5 週｜強制險問卷分析」整理</footer>
+<script src="../common.js"></script>
+<script src="w5.js"></script>
+</body>
+</html>

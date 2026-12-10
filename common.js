@@ -24,7 +24,15 @@ const WEEKS={
     {f:"3-homework.html",n:"③ Excel 作業",t:"自己做一次：車輛數與事故"},
     {f:"4-misuse.html",n:"④ 統計謬誤",t:"數字和圖表怎麼騙人"},
     {f:"5-worksheet.html",n:"⑤ 學習單",t:"圖表分析學習單怎麼寫"},
-    {f:"6-checklist.html",n:"⑥ 繳交檢查",t:"交出去之前最後確認"}]}
+    {f:"6-checklist.html",n:"⑥ 繳交檢查",t:"交出去之前最後確認"}]},
+  5:{name:"第 5 週｜強制險問卷分析",dir:"w5",pages:[
+    {f:"index.html",n:"首頁",t:"學習地圖：先做哪一個？"},
+    {f:"1-insurance.html",n:"① 強制險重點",t:"報告的「交通安全介紹」素材"},
+    {f:"2-data.html",n:"② 認識問卷",t:"14 個欄位，哪些是類別、哪些是數值"},
+    {f:"3-analysis.html",n:"③ 分析示範",t:"用樞紐分析找出 5 個發現"},
+    {f:"4-misuse.html",n:"④ 圖表誤用",t:"報告要放的「誤用圖表案例」"},
+    {f:"5-report.html",n:"⑤ 報告怎麼做",t:"7 頁簡報一頁一頁寫"},
+    {f:"6-checklist.html",n:"⑥ 繳交檢查",t:"上台與繳交前最後確認"}]}
 };
 (function(){
   const wk=document.body.dataset.week|0, cur=document.body.dataset.page|0;

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>③ 分析示範｜第 5 週｜115 年交通數據分析課程</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-week="5" data-page="3">
+<header><div class="wrap">
+  <small>北市陽明高中｜高一校訂必修</small>
+  <h1>115 年交通數據分析課程</h1>
+  <div class="ptitle"><span class="wk">第 5 週｜強制險問卷分析</span>③ 分析示範：用樞紐分析找出 5 個發現</div>
+  <p><span class="meta">第 3 站｜約 60 分鐘</span>每個分析都有：問題 → Excel 步驟 → 圖 → 怎麼解讀 → 可以接到強制險的哪一塊。報告挑 2～3 個用就夠了。</p>
+</div></header>
+<nav class="top"></nav>
+
+<main>
+<div class="progress"></div>
+<div class="box src"><b>來源</b>範本第 4、6 頁要求「說明數據處理的步驟（螢幕截圖），以及用了什麼 Excel 工具」「利用數據處理課程教的技巧（樞紐分析表、xy 散佈、長條圖、圓餅圖）」。下面的分析題目和數字是依問卷 300 筆資料計算的<b>參考示範</b>。</div>
+
+<section>
+  <h2>開始前：共同的準備</h2>
+  <ol class="steps xl">
+    <li><h4>另存一份自己的檔案</h4>
+      <p>打開問卷 Excel，按 <kbd>F12</kbd> 另存新檔，檔名加組別，例如 <code>第3組_問卷分析.xlsx</code>。</p>
+      <div class="box trap"><b>檔名不要用方括號 [ ]</b>像 <code>[107_36]_問卷.xlsx</code> 這種檔名，插入樞紐分析表時會跳出「資料來源參照無效」。用底線或空格就好。</div></li>
+    <li><h4>插入樞紐分析表（每個分析都一樣）</h4>
+      <p>點資料裡任一格（例如 A1）→ <kbd>插入</kbd> → <kbd>樞紐分析表</kbd> → 範圍確認是 <code>Sheet1!$A$1:$N$301</code> → 選「<b>新工作表</b>」→ <kbd>確定</kbd>。</p>
+      <div class="box why"><b>為什麼選「新工作表」？</b><p>這次沒有老師預先標好的位置，一個分析一張新工作表最不會互相蓋到。做完把工作表改名（例如「分析1_公里」），報告截圖時比較好找。</p></div></li>
+    <li><h4>每做完一張圖就截圖</h4>
+      <p>範本第 4 頁要「螢幕截圖」說明步驟。建議截：<b>①樞紐分析表欄位窗格</b>（看得出你把什麼拖到哪裡）、<b>②做好的表</b>、<b>③圖</b>。Windows 按 <kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> 可以框選截圖。</p></li>
+  </ol>
+</section>
+
+<section>
+  <h2>分析 1：開越多，越容易出事嗎？<span class="tag ok">數值分組 × 類別</span></h2>
+  <div class="card"><b>問題</b>：每週平均行駛公里數不同的人，過去 3 年的事故次數有沒有不一樣？<br><b>欄位</b>：每週平均行駛公里（數值）、過去3年事故次數（類別）</div>
+  <ol class="steps">
+    <li><h4>拖欄位</h4><p>「每週平均行駛公里(公裏)」拖到<b>列</b>；「過去3年事故次數」拖到<b>欄</b>；「ID」拖到<b>值</b>，改成<b>計數</b>（右鍵值 → 摘要值方式 → 計數）。</p>
+      <div class="box why"><b>為什麼用 ID 計數？</b><p>每個人都有 ID，數 ID 就是數「有幾個人」。如果用數值欄位放進值，Excel 預設會「加總」，數字會很奇怪。</p></div></li>
+    <li><h4>把公里數組成群組</h4><p>這時候列會出現幾百個不同的公里數。在任一個公里數上按<b>右鍵</b> → <kbd>組成群組</kbd> → 開始點 <b>1</b>、結束點 <b>600</b>、間距值 <b>100</b> → <kbd>確定</kbd>。</p>
+      <div class="box plain"><b>白話解釋</b><p>這就是第 3 週說的「數值先分組，再當類別」。Excel 會變成 1-100、101-200、201-300…。301 以上的人很少（9 人），報告裡可以合併成「301 以上」。</p></div></li>
+    <li><h4>改成列總和百分比</h4><p>在表格數字上按右鍵 → <kbd>值的顯示方式</kbd> → <kbd>列總和百分比</kbd>。</p>
+      <div class="box why"><b>為什麼要看列總和百分比？</b><p>1-100 公里有 173 人，301 以上只有 9 人。人數差太多，比「件數」不公平，要比「<b>每一組裡有幾 % 出過事</b>」。</p></div></li>
+  </ol>
+  <div class="btns" data-w5="tKm" data-set="km" data-kind="tab"><button data-m="count">項目個數</button><button data-m="row" class="on">列總和百分比</button></div>
+  <div class="card" style="padding:0;overflow-x:auto"><table class="ct" id="tKm"></table></div>
+  <p class="small muted" data-cap="tKm"></p>
+  <div class="btns" data-w5="cKm" data-set="km"><button data-m="pct" class="on">百分比堆疊直條圖</button><button data-m="byRow">群組直條圖</button></div>
+  <div class="fig"><svg id="cKm" viewBox="0 0 640 320"></svg></div>
+  <div class="box done"><b>做到這裡應該看到</b>「0 次」的比例：1-100 公里 74.6%、101-200 公里 78.3%、201-300 公里 <b>40.0%</b>、301 以上 <b>33.3%</b>。也就是說，<b>每週開超過 200 公里的 44 人裡，有 27 人（61%）過去 3 年出過事</b>；200 公里以下只有約 24%。</div>
+  <div class="card"><b>解讀範例</b>
+    <p style="margin-bottom:0">在這份問卷的 300 人中，每週行駛 200 公里以下的人，約 4 個人中有 1 個過去 3 年出過事故；但每週超過 200 公里的人，<b>超過 6 成</b>出過事故，而且「3 次以上」的比例也明顯變高。可能的原因是：開得越多，暴露在道路上的時間越長，遇到危險的機會就越多。這呼應強制險簡報說的<b>風險管理</b>：常開車的人風險比較高，更需要保險這種「風險移轉」，也更要做好「風險降低」（保持距離、不疲勞駕駛）。</p></div>
+  <div class="box trap"><b>注意：這是「相關」，不是「證明」</b>開得多的人可能是職業駕駛、送貨員，事故多也可能跟職業有關。報告裡用「可能」「推測」，不要寫「開車越多<b>一定</b>越容易出事」。（第 4 週〈統計的謬誤〉：相關不等於因果）</div>
+</section>
+
+<section>
+  <h2>分析 2：男生比較容易出事嗎？<span class="tag">類別 × 類別</span></h2>
+  <div class="card"><b>問題</b>：男性和女性駕駛人，過去 3 年的事故次數有沒有不一樣？<br><b>欄位</b>：性別、過去3年事故次數</div>
+  <p>步驟和第 3 週一模一樣：性別拖到<b>列</b>、事故次數拖到<b>欄</b>、ID 拖到<b>值</b>（計數）→ 再複製一份改<b>列總和百分比</b>。</p>
+  <div class="btns" data-w5="tSex" data-set="sex" data-kind="tab"><button data-m="count">項目個數</button><button data-m="row" class="on">列總和百分比</button><button data-m="col">欄總和百分比</button></div>
+  <div class="card" style="padding:0;overflow-x:auto"><table class="ct" id="tSex"></table></div>
+  <p class="small muted" data-cap="tSex"></p>
+  <div class="btns" data-w5="cSex" data-set="sex"><button data-m="pct" class="on">百分比堆疊</button><button data-m="byCol">群組直條圖</button><button data-m="pie">圓餅圖</button></div>
+  <div class="fig"><svg id="cSex" viewBox="0 0 640 320"></svg></div>
+  <div class="box done"><b>做到這裡應該看到</b>女性 0 次 75.4%、男性 0 次 65.8%。出事 2 次以上：女性 8 人（5.6%）、男性 25 人（15.8%）。</div>
+  <div class="card"><b>解讀範例</b>
+    <p style="margin-bottom:0">男性過去 3 年出過事故的比例（34.2%）比女性（24.6%）高約 10 個百分點；而「重複出事（2 次以上）」的差距更大，男性約是女性的 3 倍。可以推測男性駕駛的行車習慣可能比較冒險，或者開車的距離比較長（可以再用分析 1 的方法檢查）。</p></div>
+  <div class="box tip"><b>欄總和百分比可以回答另一個問題</b>切到「欄總和百分比」看「3 次以上」那一欄：15 個重複出事的人裡，<b>男性占 73%</b>。這和列總和百分比回答的問題不一樣，報告裡要說清楚你看的是哪一種。</div>
+</section>
+
+<section>
+  <h2>分析 3：出事的人，主要是什麼原因？<span class="tag">單一類別＋篩選</span></h2>
+  <div class="card"><b>問題</b>：出過事故的人，肇事主因是什麼？<br><b>欄位</b>：肇事主因（篩掉「無」）</div>
+  <ol class="steps">
+    <li><h4>拖欄位</h4><p>「肇事主因」拖到<b>列</b>，「ID」拖到<b>值</b>（計數）。</p></li>
+    <li><h4>篩掉「無」</h4><p>點「列標籤」旁邊的 <kbd>▾</kbd> → 取消勾選「<b>無</b>」→ <kbd>確定</kbd>。總計應該變成 <b>89</b>。</p>
+      <div class="box why"><b>為什麼要篩掉？</b><p>「無」代表沒出過事，不是一種肇事原因。留著它，圖裡 70% 都是「無」，真正的原因被擠成細細的一條（第 4 站有錯誤示範）。</p></div></li>
+    <li><h4>由多到少排序</h4><p>在數字上按右鍵 → <kbd>排序</kbd> → <kbd>從最大到最小排序</kbd>。再插入<b>直條圖</b>。</p></li>
+  </ol>
+  <div class="fig"><svg id="chCause" viewBox="0 0 640 300"></svg></div>
+  <div class="card"><b>解讀範例</b>
+    <p style="margin-bottom:0">89 位出過事故的人中，最常見的明確原因是「未保持行車安全距離」（24 人，27%）；「酒後駕駛失控」有 9 人（10%）。雖然酒駕人數不多，但強制險簡報指出，酒駕不但有高額罰款和刑責，每一次紀錄還會讓名下每台車的強制險加費 3,600 元，代價非常高。</p></div>
+  <div class="box trap"><b>「其他原因」最多，怎麼辦？</b>「其他原因」30 人是最多的，但它不是一個明確的原因，沒辦法提出建議。報告裡可以照實說「其他原因最多，但無法得知細節」，再討論<b>明確原因裡最多的</b>。</div>
+</section>
+
+<section>
+  <h2>分析 4：理賠過的人，對強制險比較滿意嗎？<span class="tag acc">類別 × 平均值</span></h2>
+  <div class="card"><b>問題</b>：曾經理賠過的人，對強制險的滿意度和沒理賠過的人一樣嗎？<br><b>欄位</b>：是否曾理賠、對強制險滿意度(1-5)</div>
+  <ol class="steps">
+    <li><h4>拖欄位</h4><p>「是否曾理賠」拖到<b>列</b>；「對強制險滿意度(1-5)」拖到<b>值</b>。</p></li>
+    <li><h4>把「加總」改成「平均值」</h4><p>值會先顯示「加總 - 對強制險滿意度」（806、198，沒有意義）。在數字上按右鍵 → <kbd>摘要值方式</kbd> → <kbd>平均值</kbd>。再按 <kbd>常用</kbd> → <kbd>減少小數位數</kbd>，留 2 位。</p>
+      <div class="box plain"><b>白話解釋</b><p>這是新招：以前都是「數幾個人」，這次是「算這一組人的平均分數」。滿意度 1～5 分可以算平均，所以可以這樣用。</p></div></li>
+    <li><h4>插入直條圖，Y 軸從 0 開始</h4><p>Excel 有時會自動把 Y 軸從 2.9 或 3 開始，差距會被放大。點 Y 軸 → 右鍵 <kbd>座標軸格式</kbd> → 最小值改 <b>0</b>、最大值改 <b>5</b>。</p></li>
+  </ol>
+  <div class="fig"><svg id="chSat" viewBox="0 0 640 300"></svg></div>
+  <div class="box done"><b>做到這裡應該看到</b>否（236 人）3.42、是（64 人）3.09。</div>
+  <div class="card"><b>解讀範例</b>
+    <p style="margin-bottom:0">真正用過強制險理賠的人，平均滿意度（3.09）反而比沒用過的人（3.42）低 0.33 分；理賠過的人裡，給 1 分的比例也比較高（7.8% vs 0.8%）。推測可能是：強制險<b>不賠財物損失</b>、醫療上限 20 萬，實際出事後才發現保障不如預期。這也說明了任意險（附加險）的重要性。</p></div>
+  <div class="box tip"><b>再加一個發現：出過事卻沒理賠</b>用同樣方法做「過去3年事故次數 × 是否曾理賠」（計數）：<b>出過 1 次事故的 56 人裡，13 人沒有理賠</b>。可能是沒受傷（強制險只賠人）、沒報警、或不知道可以申請 → 剛好接到簡報 p.32「出事要先報警」和 p.39「2 年請求權時效」。</div>
+  <div class="btns" data-w5="tClaim" data-set="claim" data-kind="tab"><button data-m="count" class="on">項目個數</button><button data-m="row">列總和百分比</button></div>
+  <div class="card" style="padding:0;overflow-x:auto"><table class="ct" id="tClaim"></table></div>
+  <p class="small muted" data-cap="tClaim"></p>
+</section>
+
+<section>
+  <h2>分析 5：兩個數字有關係嗎？<span class="tag ok">數值 × 數值（散佈圖）</span></h2>
+  <div class="card"><b>問題</b>：①年紀越大，駕齡越長嗎？②開越多的人，對強制險越滿意嗎？<br><b>欄位</b>：年齡、駕齡；每週平均行駛公里、對強制險滿意度</div>
+  <ol class="steps">
+    <li><h4>選兩欄資料</h4><p>散佈圖<b>不用樞紐分析表</b>，直接在 Sheet1 選。先選 C 欄（年齡）的 C1:C301，按住 <kbd>Ctrl</kbd> 再選 G 欄（駕齡）的 G1:G301。</p>
+      <div class="box why"><b>為什麼按 Ctrl？</b><p>年齡在 C、駕齡在 G，中間隔了好幾欄。按住 Ctrl 可以選不相鄰的兩欄。<b>先選的會變成 X 軸</b>。</p></div></li>
+    <li><h4>插入散佈圖</h4><p><kbd>插入</kbd> → <kbd>散佈圖</kbd> → 第一個（只有點）。</p></li>
+    <li><h4>加趨勢線、方程式、R²</h4><p>點任一個點 → 右鍵 <kbd>加上趨勢線</kbd> → 線性 → 勾「<b>在圖表上顯示方程式</b>」和「<b>在圖表上顯示 R 平方值</b>」。（第 4 週的做法）</p></li>
+  </ol>
+  <div class="grid g2">
+    <div class="fig" style="margin:0"><svg id="scAge" viewBox="0 0 640 330"></svg></div>
+    <div class="fig" style="margin:0"><svg id="scKm" viewBox="0 0 640 330"></svg></div>
+  </div>
+  <div class="card"><b>解讀範例</b>
+    <p>① 年齡和駕齡幾乎排成一直線，R² ≈ 0.98，斜率約 1：<b>年紀多 1 歲，駕齡就多約 1 年</b>。這很合理，但也沒什麼新發現。</p>
+    <p style="margin-bottom:0">② 每週行駛公里和滿意度的點散成一大片，R² 只有約 0.002，趨勢線幾乎是平的：<b>開多開少，對強制險的滿意度沒有差別</b>。（滿意度只有 1～5 五種分數，點會疊在 5 條橫線上，圖中稍微錯開方便看。）</p></div>
+  <div class="box tip"><b>「沒有關係」也是一個結論</b>R² 很小不代表你做錯了。報告裡可以說「原本推測開越多的人越會用到保險、可能越滿意，但資料顯示兩者沒有明顯關係」。這比硬說「有關係」誠實得多。</div>
+</section>
+
+<section>
+  <h2>還想做別的？換欄位就好</h2>
+  <div class="card" style="padding:0;overflow-x:auto">
+  <table>
+    <tr><th>想問的問題</th><th class="l">列</th><th class="l">欄</th><th class="l">值</th></tr>
+    <tr><td class="l">騎機車的人比較少加保附加險嗎？</td><td class="l">車種</td><td class="l">是否有加保附加險</td><td class="l">ID 計數 → 列總和百分比</td></tr>
+    <tr><td class="l">越了解強制險，越會加保附加險嗎？</td><td class="l">是否了解強制險範圍</td><td class="l">是否有加保附加險</td><td class="l">ID 計數 → 列總和百分比</td></tr>
+    <tr><td class="l">哪個年齡層最常出事？</td><td class="l">年齡（組成群組，間距 10）</td><td class="l">過去3年事故次數</td><td class="l">ID 計數 → 列總和百分比</td></tr>
+    <tr><td class="l">加保附加險的人，薪水比較高嗎？</td><td class="l">是否有加保附加險</td><td class="l">（不用）</td><td class="l">月薪 → 平均值</td></tr>
+  </table></div>
+  <details><summary>偷看答案</summary><div class="answer">
+    <ul style="margin:0">
+      <li>車種 × 附加險：機車 31% 有加保、汽車 21%、小貨車 24%（大客車只有 1 人，不要比）。</li>
+      <li>了解程度 × 附加險：完全了解 28%、部分了解 31%、不了解 17%。「不了解」的人最少加保，但「完全了解」並沒有比「部分了解」高。</li>
+      <li>年齡層 × 事故：各年齡層出過事的比例都在 26%～34%，差別不大（60 歲以上只有 15 人）。</li>
+      <li>附加險 × 月薪平均：有加保 58,991 元、沒加保 46,034 元。</li>
+    </ul></div></details>
+</section>
+<div class="pager"></div>
+</main>
+<footer>依據課程資料夾「第 5 週｜強制險問卷分析」整理</footer>
+<script src="../common.js"></script>
+<script src="w5.js"></script>
+</body>
+</html>
