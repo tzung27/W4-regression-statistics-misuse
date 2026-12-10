@@ -112,3 +112,16 @@ details summary{cursor:pointer;font-weight:600;color:var(--pri)}
 .big{font-size:24px;font-weight:800;color:var(--pri)}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
 @media print{nav.top,.pager{display:none} .steps>li,.card,.ws-q{break-inside:avoid}}
+/* 課程大標題與週別分頁 */
+header .ptitle{font-size:21px;font-weight:700;margin:6px 0 4px;line-height:1.5}
+header .ptitle .wk{display:inline-block;font-size:14px;font-weight:600;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:1px 12px;margin-right:10px;vertical-align:3px}
+header .meta{display:inline-block;font-size:13px;background:rgba(0,0,0,.15);border-radius:6px;padding:0 8px;margin-right:8px}
+nav.top .weeks{background:#f2f5f9;border-bottom:1px solid var(--line);max-width:none;justify-content:center}
+nav.top .weeks a{padding:7px 14px;font-size:14px;border-bottom-width:2px}
+nav.top .weeks a.cur{background:#fff}
+nav.top .pages{}
+.weekcard{display:block;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
+.weekcard:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.08)}
+.weekcard h3{margin:6px 0 6px;color:var(--pri)}
+td.den{background:#fff3c4 !important;outline:2px solid #e2b93b;outline-offset:-2px}
+table.ct th{background:#eef3f9} table.ct td{text-align:center}

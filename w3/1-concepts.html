@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>① 觀念：雙變數與交叉分析表｜第 3 週｜115 年交通數據分析課程</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-week="3" data-page="1">
+<header><div class="wrap">
+  <small>北市陽明高中｜高一校訂必修</small>
+  <h1>115 年交通數據分析課程</h1>
+  <div class="ptitle"><span class="wk">第 3 週｜肇事原因的雙變數討論</span>① 雙變數與交叉分析表（白話版）</div>
+  <p><span class="meta">第 1 站｜只要讀，不用做｜約 25 分鐘</span>做 Excel 之前，先弄懂你等一下會看到的每一個名詞。</p>
+</div></header>
+<nav class="top"></nav>
+
+<main>
+<div class="progress"></div>
+
+<div class="box src"><b>來源</b>雙變數的分類出自簡報 p.2；四個步驟、三種百分比、圖表種類出自 p.4–12。白話說明和互動表格是補充內容。</div>
+
+<section>
+  <h2>1. 什麼是「變數」？什麼是「類別」和「數值」？</h2>
+  <div class="box plain"><b>白話解釋</b>
+    <p><b>變數</b>就是「每一筆資料都要記錄的一個項目」。一件車禍事故，我們可能記錄：駕駛人的性別、肇事原因、年齡、車速……每一個都是一個變數。</p></div>
+  <div class="grid g2">
+    <div class="card"><span class="tag">類別變數</span>
+      <p>答案是<b>一個分類、一個名稱</b>。不能拿來加減。</p>
+      <p style="margin-bottom:0">例：性別（男／女）、肇事原因（讓車／轉彎…）、年齡層（青年／中壯年／高齡者）、運具（機車／汽車）</p></div>
+    <div class="card"><span class="tag ok">數值變數</span>
+      <p>答案是<b>一個可以比大小、可以算平均的數字</b>。</p>
+      <p style="margin-bottom:0">例：車速 52 km/h、日均車流量 23.9 千輛、薪資 32,000 元</p></div>
+  </div>
+  <div class="box trap"><b>常見誤會</b><p>老師的 Excel 第 1 列寫著「性別：0 表示女性，1 表示男性」。<b>用數字代表，不代表它是數值變數</b>。0 和 1 只是代號，「男性的平均是 0.79」沒有意義。性別永遠是<b>類別變數</b>。（實際資料裡已經直接寫「男性／女性」了。）</p></div>
+</section>
+
+<section>
+  <h2>2. 「雙變數」有三種組合（簡報 p.2）</h2>
+  <p><b>雙變數</b> = 同時看兩個變數，想知道它們之間有沒有關係。兩個變數各是類別還是數值，組合起來有三種，每一種用的工具不一樣：</p>
+  <div class="fig"><svg id="typeTree" viewBox="0 0 680 300"></svg></div>
+  <div class="box why"><b>為什麼要先判斷類型？</b>
+    <p>因為<b>類型決定了你能用什麼工具</b>。類別沒辦法算平均、也不能畫散佈圖（「男性」要放在 X 軸的哪個位置？）；只能<b>數數看每種組合有幾件</b>。這就是交叉分析表在做的事。這也是四步驟裡的 Step 2。</p></div>
+</section>
+
+<section>
+  <h2>3. 交叉分析表（列聯表）：把兩個分類「交叉數數」</h2>
+  <p>原始資料是一列一件事故，200 列擠在一起根本看不出什麼。交叉分析表把<b>一個變數放在左邊（列）、另一個放在上面（欄）</b>，每一格數「同時符合這兩個條件」的有幾件：</p>
+  <div class="fig"><svg id="rawToTab" viewBox="0 0 640 250"></svg></div>
+  <div class="box plain"><b>白話解釋</b>
+    <p>就像班上統計「誰喜歡哪種飲料」：左邊列出男生、女生，上面列出奶茶、果汁、汽水，每一格寫有幾個人。<b>Excel 的「樞紐分析表」就是幫你自動數這些格子的工具</b>，不用自己一個一個算。</p></div>
+</section>
+
+<section>
+  <h2>4. 三種百分比：差別在「除以誰」</h2>
+  <p>只看件數會有問題：男性 158 件、女性只有 42 件，男性每一格當然都比較大。要公平比較，就要換成百分比。<b>關鍵是分母（除以誰）</b>，簡報 p.7–9 把分母標成黃色。點下面的按鈕試試看，<b>黃色格子就是分母</b>：</p>
+  <div class="btns" data-w3="ctDemo" data-set="demo" data-kind="tab">
+    <button data-m="count" class="on">項目個數</button><button data-m="total">總計百分比</button><button data-m="col">欄總和百分比</button><button data-m="row">列總和百分比</button></div>
+  <div class="card" style="padding:0;overflow-x:auto"><table class="ct" id="ctDemo"></table></div>
+  <p class="small" data-cap="ctDemo"></p>
+
+  <div class="card" style="padding:0;overflow-x:auto">
+  <table>
+    <tr><th>種類</th><th class="l">分母（除以誰）</th><th class="l">加起來 = 100% 的方向</th><th class="l">回答什麼問題？（以「女性 × 其他原因」為例）</th></tr>
+    <tr><td><b>總計百分比</b></td><td class="l">全部 200 件</td><td class="l">整張表</td><td class="l">19 ÷ 200 = 9.5%：全部事故裡，「女性因其他原因肇事」占 9.5%</td></tr>
+    <tr><td><b>欄總和百分比</b></td><td class="l">那一欄的總計（其他原因 96 件）</td><td class="l">每一欄<b>直的</b></td><td class="l">19 ÷ 96 = 19.8%：因「其他原因」肇事的人裡，女性占 19.8%</td></tr>
+    <tr><td><b>列總和百分比</b></td><td class="l">那一列的總計（女性 42 件）</td><td class="l">每一列<b>橫的</b></td><td class="l">19 ÷ 42 = 45.2%：女性肇事的事故裡，有 45.2% 是「其他原因」</td></tr>
+  </table></div>
+  <div class="box tip"><b>怎麼記？</b>
+    <ul><li><b>欄</b>是直的（想像「欄杆」直直立著）→ 欄總和百分比 = 每一<b>直行</b>加起來 100%。</li>
+    <li><b>列</b>是橫的（想像「排列」一排）→ 列總和百分比 = 每一<b>橫列</b>加起來 100%。</li></ul></div>
+  <div class="box why"><b>想比較「男生和女生的肇事原因有沒有不同」，要看哪一種？</b>
+    <p>看<b>列總和百分比</b>。因為它是把男生、女生<b>各自</b>當成 100%，人數多寡的影響被消掉了，才能公平比較。結果：女性 45.2%、男性 48.7% 是「其他原因」，兩者很接近 → 男女的肇事原因分布差不多。</p>
+    <p style="margin-bottom:0">這也是第 4 週〈統計的謬誤〉講的「<b>絕對 vs 相對</b>」：只比件數（158 vs 42）會誤以為男生每種原因都「比較嚴重」。</p></div>
+</section>
+
+<section>
+  <h2>5. 該畫哪一種圖？（簡報 p.10–12）</h2>
+  <p>交叉分析表做好之後，老師示範了三類圖。點按鈕切換，看看同一份資料畫出來的樣子：</p>
+  <div class="btns" data-w3="chDemo" data-set="demo">
+    <button data-m="byRow" class="on">群組（依性別）</button><button data-m="byCol">群組（依原因）</button><button data-m="stack">堆疊</button><button data-m="pct">百分比堆疊</button><button data-m="pie">圓餅圖</button></div>
+  <div class="fig"><svg id="chDemo" viewBox="0 0 640 320"></svg></div>
+  <div class="card" style="padding:0;overflow-x:auto">
+  <table>
+    <tr><th>圖</th><th class="l">適合回答</th><th class="l">要注意</th></tr>
+    <tr><td><b>群組直條圖</b></td><td class="l">每一格「幾件」，直接比高低</td><td class="l">男女總數不同，件數高不代表比例高</td></tr>
+    <tr><td><b>堆疊直條圖</b></td><td class="l">每個群組的總數，以及裡面由什麼組成</td><td class="l">中間幾段的高低不好比</td></tr>
+    <tr><td><b>百分比堆疊</b></td><td class="l">各群組的<b>組成比例</b>（= 列總和百分比的圖）</td><td class="l">看不出總數差多少，標題要註明各組件數</td></tr>
+    <tr><td><b>圓餅圖</b></td><td class="l"><b>一個</b>群組內部的比例</td><td class="l">每個群組各畫一個；要比較就並排，並寫出各組總數</td></tr>
+  </table></div>
+  <div class="box trap"><b>常見錯誤</b><p>兩個圓餅圖一樣大，但女性只有 42 件、男性 158 件。如果有人說「看圓餅圖，女性的其他原因和男性差不多大塊，所以件數差不多」就錯了。這正是第 4 週〈圖表的誤導 III〉：<b>百分比和絕對次數的誤導</b>。</p></div>
+</section>
+
+<section>
+  <h2>6. 四個步驟（兩週都一樣）</h2>
+  <div class="grid g2">
+    <div class="card"><span class="tag">Step 1 確認問題</span><p style="margin-bottom:0">要比較什麼？例：性別和肇事原因有沒有關係？</p></div>
+    <div class="card"><span class="tag">Step 2 判斷變數類型</span><p style="margin-bottom:0">兩個都是分類 → 雙類別變數。也要寫出母體和樣本。</p></div>
+    <div class="card"><span class="tag">Step 3 選圖表工具</span><p style="margin-bottom:0">雙類別 → 樞紐分析做交叉分析表，再畫群組／堆疊／圓餅圖。</p></div>
+    <div class="card"><span class="tag">Step 4 解讀數據</span><p style="margin-bottom:0">先說整體，再比較群組，最後說意義和建議。</p></div>
+  </div>
+  <div class="box plain"><b>母體和樣本是什麼？</b>
+    <p><b>母體</b> = 你真正想了解的全部對象（109 年全台灣的肇事資料）；<b>樣本</b> = 實際拿到手、拿來分析的那一部分（109 年桃園地區約 200 起）。用樣本推論母體時要小心：桃園的情況不一定等於全台灣。</p></div>
+</section>
+
+<section>
+  <h2>小測驗：確認自己懂了</h2>
+  <details><summary>1. 「年齡層（青年／中壯年／高齡者）」是類別還是數值變數？</summary><div class="answer">類別變數。雖然原本的年齡是數字，但已經<b>分組</b>成三個類別了（簡報 p.2：數值先分組，再以類別方式處理）。</div></details>
+  <details><summary>2. 想知道「全部事故中，男性因轉彎不當肇事占幾 %」，要用哪種百分比？</summary><div class="answer">總計百分比：32 ÷ 200 = 16%。</div></details>
+  <details><summary>3. 想知道「轉彎不當的事故裡，女性占幾 %」，要用哪種百分比？</summary><div class="answer">欄總和百分比：7 ÷ 39 ≈ 17.9%。分母是「轉彎不當」那一欄的總計。</div></details>
+  <details><summary>4. 想比較男生、女生各自最常見的肇事原因，要用哪種百分比？</summary><div class="answer">列總和百分比。把男、女各自當作 100%，才能公平比較。</div></details>
+  <details><summary>5. 列總和百分比表裡，哪個方向加起來會是 100%？</summary><div class="answer">橫的（每一列）。例如女性那一列：26.2% + 11.9% + 45.2% + 16.7% = 100%。</div></details>
+</section>
+
+<div class="pager"></div>
+</main>
+<footer>依據簡報〈肇事原因的雙變數討論〉p.2–12 整理｜白話說明為補充內容</footer>
+<script src="../common.js"></script>
+<script src="w3.js"></script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>② 課堂示範：性別與肇事原因｜第 3 週｜115 年交通數據分析課程</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-week="3" data-page="2">
+<header><div class="wrap">
+  <small>北市陽明高中｜高一校訂必修</small>
+  <h1>115 年交通數據分析課程</h1>
+  <div class="ptitle"><span class="wk">第 3 週｜肇事原因的雙變數討論</span>② 課堂示範：跟著老師做一次</div>
+  <p><span class="meta">第 2 站｜要交｜約 50 分鐘</span>題目：桃園地區約 200 起事故，男性和女性的肇事原因有什麼不同？</p>
+</div></header>
+<nav class="top"></nav>
+
+<main>
+<div class="progress"></div>
+
+<div class="box src"><b>來源</b>這一題就是簡報 p.3–13 的範例。要交的是 <code>3.W3_課堂示範Excel 3(學生版).xlsx</code>（只有資料）。另一個 <code>3.W3_課堂示範Excel 3.xlsx</code> 裡的「EX 2-3（完成檔）」工作表是老師做好的答案。Step 4 的解讀文字出自簡報 p.13；Excel 每一步按哪裡、為什麼，是補充說明。</div>
+
+<section>
+  <h2>先看懂題目</h2>
+  <div class="card">
+    <p style="margin-top:0"><b>題目在說什麼？（白話翻譯）</b></p>
+    <p>警政署整理了 109 年桃園地區約 200 件車禍，每一件記錄了兩件事：<b>肇事的人是男是女</b>、<b>肇事原因是什麼</b>（未依規定讓車、未保持安全距離、轉彎不當、其他原因）。</p>
+    <p style="margin-bottom:0">老師要你用 Excel 把這 200 筆整理成表和圖，然後回答：<b>男生和女生的肇事原因有沒有不一樣？</b>你的看法是什麼？</p>
+  </div>
+  <div class="grid g2">
+    <div class="card"><span class="tag">Step 1 確認問題</span><p style="margin-bottom:0">性別與肇事原因有什麼關係？縱軸是「人次（件數）」。</p></div>
+    <div class="card"><span class="tag">Step 2 判斷類型</span><p style="margin-bottom:0">性別（男／女）、肇事原因（4 種）都是分類 → <b>雙類別變數</b>。<br>母體：109 年全台灣肇事資料；樣本：109 年桃園地區約 200 起。</p></div>
+    <div class="card"><span class="tag">Step 3 選圖表</span><p style="margin-bottom:0">雙類別 → <b>樞紐分析</b>做交叉分析表 → 群組直條圖、堆疊圖、圓餅圖。</p></div>
+    <div class="card"><span class="tag">Step 4 解讀數據</span><p style="margin-bottom:0">寫出整體比例、男女比較、你的看法。</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>你要做出的成品長這樣</h2>
+  <p>和老師的完成檔一樣，在同一張工作表上會有：</p>
+  <div class="card" style="padding:0;overflow-x:auto">
+  <table>
+    <tr><th>位置（建議）</th><th class="l">內容</th></tr>
+    <tr><td>D4</td><td class="l">樞紐分析表 ①：項目個數</td></tr>
+    <tr><td>K4</td><td class="l">樞紐分析表 ②：總計百分比</td></tr>
+    <tr><td>R4</td><td class="l">樞紐分析表 ③：欄總和百分比</td></tr>
+    <tr><td>Y4</td><td class="l">樞紐分析表 ④：列總和百分比</td></tr>
+    <tr><td>第 11 列起</td><td class="l">上面 4 張表「貼上值」的複本（畫圖用）</td></tr>
+    <tr><td>第 16 列以下</td><td class="l">6 張圖：群組直條圖 ×2、堆疊圖、百分比堆疊圖、圓餅圖 ×2（男、女）</td></tr>
+    <tr><td>圖的下方</td><td class="l">Step 4 文字解讀</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>Excel 操作：一步一步來</h2>
+  <ol class="steps xl">
+    <li><h4>打開學生版檔案，切到「EX 2-3」工作表</h4>
+      <p>打開 <code>3.W3_課堂示範Excel 3(學生版).xlsx</code>，點最下方的「<b>EX 2-3</b>」分頁。資料在 A3:B203：A 欄是性別，B 欄是肇事原因，第 3 列是標題，下面 200 列每列一件事故。</p>
+      <div class="box tip"><b>先另存新檔</b>按 <kbd>F12</kbd>，檔名加上班級座號姓名，例如 <code>101_05_王小明_課堂示範Excel3.xlsx</code>。</div>
+      <div class="box trap"><b>不用理「工作表2」</b>檔案裡另一張「工作表2」只有 15 列重複的資料，是範本留下來的，這題用不到。</div></li>
+
+    <li><h4>插入樞紐分析表</h4>
+      <p>點資料裡<b>任何一格</b>（例如 A3）→ 上方 <kbd>插入</kbd> → 最左邊 <kbd>樞紐分析表</kbd>（新版 Excel 再選「來自表格或範圍」）。跳出視窗後：</p>
+      <ul><li>「表格/範圍」會自動填 <code>EX 2-3!$A$3:$B$203</code>，確認有包含第 3 列標題、到第 203 列。</li>
+        <li>下面選「<b>已經存在的工作表</b>」，「位置」點一下 <b>D4</b> 格。</li>
+        <li>按 <kbd>確定</kbd>。</li></ul>
+      <div class="box why"><b>為什麼放在同一張工作表的 D4？</b><p>資料和結果放一起，老師打開一眼就看得到；老師的完成檔也是放在 D4。如果選「新工作表」也可以，只是要記得交的時候別漏掉。</p></div>
+      <div class="box done"><b>做到這裡應該看到</b>D4 出現一個空的框框寫著「樞紐分析表」，右邊跑出「樞紐分析表欄位」窗格。</div></li>
+
+    <li><h4>拖曳欄位：性別 → 列、肇事原因 → 欄、肇事原因 → 值</h4>
+      <p>在右邊窗格，用滑鼠把欄位名稱拖到下面的四個區域：</p>
+      <div class="fig"><svg id="pivotPane" viewBox="0 0 640 312"></svg></div>
+      <ul><li>把「<b>性別</b>」拖到「<b>列</b>」</li>
+        <li>把「<b>肇事原因</b>」拖到「<b>欄</b>」</li>
+        <li>再把「<b>肇事原因</b>」拖一次到「<b>Σ 值</b>」，它會自動變成「計數 - 肇事原因」</li></ul>
+      <div class="box why"><b>為什麼「值」是「計數」？</b><p>「轉彎不當」是文字，不能加起來。Excel 看到文字會自動改用<b>計數</b>，也就是「數有幾筆」，這正是我們要的：每種組合有幾件事故。拖「性別」到值也一樣（老師的完成檔第一張是「計數 - 性別」），結果相同。</p></div>
+      <div class="box trap"><b>常見錯誤：兩個都拖到「列」</b>會變成一長條清單，不是表格。一個放<b>列</b>、一個放<b>欄</b>，才會「交叉」。</div>
+      <div class="box done"><b>做到這裡應該看到</b><table class="ct" data-fixed="demo:count"></table><p class="small muted" style="margin:6px 0 0">Excel 會照字的順序排欄位：未依規定讓車、未保持安全距離、其他原因、轉彎不當，和老師的一樣。左上角是「計數 - 肇事原因」、「列標籤」、「欄標籤」，不用改。</p></div></li>
+
+    <li><h4>複製出另外 3 張樞紐分析表</h4>
+      <p>選取 <b>D4:I8</b>（整張樞紐分析表）→ <kbd>Ctrl</kbd>+<kbd>C</kbd> → 點 <b>K4</b> → <kbd>Ctrl</kbd>+<kbd>V</kbd>。再貼到 <b>R4</b>、<b>Y4</b>。</p>
+      <div class="box why"><b>為什麼要 4 張一樣的？</b><p>等一下要讓它們用<b>四種不同的方式</b>顯示：件數、總計百分比、欄總和百分比、列總和百分比（簡報 p.6–9）。放在一起，對照分母比較方便。</p></div></li>
+
+    <li><h4>改「值的顯示方式」：三種百分比</h4>
+      <p>在 K4 那張表的<b>任一個數字</b>上按<b>右鍵</b> → <kbd>值的顯示方式</kbd> → <b>總計百分比</b>。</p>
+      <div class="fig"><svg id="showAs" viewBox="0 0 490 310"></svg></div>
+      <p>R4 那張改成 <b>欄總和百分比</b>，Y4 那張改成 <b>列總和百分比</b>。</p>
+      <div class="box tip"><b>小數位數</b>Excel 預設顯示 2 位小數的百分比（例如 5.50%）。想跟簡報一樣，可以在 <kbd>常用</kbd> 用 <kbd>.00→.0</kbd>（減少小數位數）調整。</div>
+      <div class="box done"><b>做到這裡應該看到</b>（點按鈕切換，黃色是分母）
+        <div class="btns" data-w3="ctStep" data-set="demo" data-kind="tab"><button data-m="total" class="on">K4 總計百分比</button><button data-m="col">R4 欄總和百分比</button><button data-m="row">Y4 列總和百分比</button></div>
+        <div style="overflow-x:auto"><table class="ct" id="ctStep"></table></div><p class="small" data-cap="ctStep"></p></div>
+      <div class="box trap"><b>常見錯誤：欄和列搞反</b>檢查方法：<b>欄總和百分比</b>的表，最下面「總計」那列每格都是 100%；<b>列總和百分比</b>的表，最右邊「總計」那欄每格都是 100%。</div></li>
+
+    <li><h4>把表格「貼上值」到第 11 列（畫圖用）</h4>
+      <p>選 <b>D5:I8</b> → <kbd>Ctrl</kbd>+<kbd>C</kbd> → 點 <b>D11</b> → 右鍵 → 貼上選項選 <kbd>123</kbd>（值）。把 D11 的「列標籤」改成「<b>項目</b>」。另外三張也照做（K11、R11、Y11）。</p>
+      <div class="box why"><b>為什麼要多一份「貼上值」的表？</b><p>直接從樞紐分析表畫圖，Excel 會畫成「樞紐分析圖」，圖上會多出一堆灰色的欄位按鈕，不好調整。貼成一般數字之後，畫圖、改格式都比較自由。老師的完成檔也是這樣做的（第 11 列的「項目」表）。</p></div></li>
+
+    <li><h4>畫群組直條圖（兩張）</h4>
+      <p>選 <b>D11:H13</b>（項目、四種原因、女性、男性；<b>不要選到總計</b>）→ <kbd>插入</kbd> → 直條圖 → <b>群組直條圖</b>。</p>
+      <p>這時 X 軸是四種原因、每個原因有女、男兩根。再插入一張一樣的圖，點 <kbd>圖表設計</kbd> → <kbd>切換列/欄</kbd>，X 軸就變成女性、男性。</p>
+      <div class="btns" data-w3="chStep" data-set="demo"><button data-m="byCol" class="on">第 1 張：依原因</button><button data-m="byRow">第 2 張：切換列/欄後</button></div>
+      <div class="fig"><svg id="chStep" viewBox="0 0 640 320"></svg></div>
+      <div class="box trap"><b>常見錯誤：選到「總計」</b>總計（200、158）會變成一根超高的柱子，把其他柱子壓得很矮，也重複算了。畫圖只選<b>內容格</b>。</div>
+      <p>圖表標題改成「<b>肇事原因情況調查</b>」（和老師一樣），用 <kbd>＋</kbd> 勾選「座標軸標題」，Y 軸寫「件數」。</p></li>
+
+    <li><h4>畫堆疊直條圖和百分比堆疊直條圖</h4>
+      <p>同樣選 <b>D11:H13</b> → <kbd>插入</kbd> → 直條圖 → <b>堆疊直條圖</b>；再做一張 <b>100% 堆疊直條圖</b>。建議都按一下 <kbd>切換列/欄</kbd>，讓每根柱子是一個性別：</p>
+      <div class="btns" data-w3="chStack" data-set="demo"><button data-m="stack" class="on">堆疊直條圖</button><button data-m="pct">100% 堆疊直條圖</button></div>
+      <div class="fig"><svg id="chStack" viewBox="0 0 640 320"></svg></div>
+      <div class="box why"><b>為什麼兩種都要畫？</b><p><b>堆疊圖</b>看得出男性事故（158）遠多於女性（42）；<b>100% 堆疊圖</b>把兩根拉成一樣高，才看得出「組成比例」其實很像。它就是「列總和百分比」的圖。兩張一起看，才不會被件數騙。</p></div></li>
+
+    <li><h4>畫圓餅圖（男、女各一張）</h4>
+      <p><b>男性</b>：先選 <b>D11:H11</b>（標題列），按住 <kbd>Ctrl</kbd> 再選 <b>D13:H13</b>（男性那列）→ <kbd>插入</kbd> → 圓形圖 → <b>平面圓形圖</b>。標題改「男性肇事原因情況調查」。<br>
+      <b>女性</b>：選 D11:H11，按住 <kbd>Ctrl</kbd> 選 <b>D12:H12</b>，同樣做法，標題「女性肇事原因情況調查」。</p>
+      <p>點圖 → <kbd>＋</kbd> → 資料標籤 → 其他選項 → 勾「<b>百分比</b>」、取消「值」。</p>
+      <div class="fig"><svg data-fixed="demo:pie" viewBox="0 0 640 290"></svg></div>
+      <div class="box trap"><b>不要用立體圓餅圖</b>立體圖會讓前面那塊看起來比較大（第 4 週〈圖表的誤導 II〉）。選<b>平面</b>的。</div>
+      <div class="box tip"><b>標題寫出件數</b>例如「男性肇事原因（n=158）」。因為兩個圓一樣大，讀者會以為男女人數一樣，寫出 n 就不會誤會。</div></li>
+  </ol>
+</section>
+
+<section>
+  <h2>Step 4：解讀數據（要寫在 Excel 裡）</h2>
+  <p>在圖的下方找一格（例如 D60）開始寫。照這三段寫：</p>
+  <div class="fig"><svg id="readFlow" viewBox="0 0 640 150"></svg></div>
+  <div class="card">
+    <p style="margin-top:0"><span class="tag">📚 老師的解讀（簡報 p.13）</span></p>
+    <ol style="margin-bottom:0">
+      <li>整理 158 位男生與 42 位女生的肇事原因。</li>
+      <li>以整體來看，23% 為未依規定讓車、10% 為未保持安全距離、20% 為轉彎不當、有 48% 為其他原因。</li>
+      <li>男女生的肇事原因之情況多寡皆為其他原因最多、未依規定讓車次多、轉彎不當第三多，而未保持安全距離則最少。</li>
+      <li>資料顯示，撇除無法確認的原因，用路人針對讓車與轉彎不當是造成肇事原因的主因。</li>
+    </ol></div>
+  <div class="box why"><b>老師的每一句是從哪張表來的？</b>
+    <ul><li>「158 位男生與 42 位女生」← 項目個數表的「總計」欄。</li>
+      <li>「23%、10%、20%、48%」← 總計百分比表（或列總和百分比表）的<b>最下面「總計」列</b>。</li>
+      <li>「男女生…都是其他原因最多…」← <b>列總和百分比</b>：女性 45.2% ＞ 26.2% ＞ 16.7% ＞ 11.9%；男性 48.7% ＞ 21.5% ＞ 20.3% ＞ 9.5%，排名一樣。</li>
+      <li>「讓車與轉彎不當是主因」← 「其他原因」是無法歸類的，扣掉它，剩下最多的就是讓車（23%）和轉彎（20%）。</li></ul></div>
+  <details><summary>想寫得更好？加分寫法（補充）</summary><div class="answer">
+    <p style="margin-top:0">可以再加一段「<b>不能只看件數</b>」：男性每一種原因的件數都比女性多（例如其他原因 77 vs 19），但那是因為樣本裡男性本來就多（158 vs 42，約 3.8 倍）。換成列總和百分比後，男女各原因的比例差不到 5 個百分點，所以<b>不能說男性比較會違規</b>，只能說男性肇事的件數比較多。</p>
+    <p style="margin-bottom:0">也可以提出建議：既然讓車和轉彎不當是主因，可以加強路口讓車觀念的宣導、在事故多的路口設置轉彎專用號誌。</p></div></details>
+</section>
+
+<div class="pager"></div>
+</main>
+<footer>依據簡報〈肇事原因的雙變數討論〉p.3–13 與 3.W3_課堂示範Excel 3.xlsx 整理</footer>
+<script src="../common.js"></script>
+<script src="w3.js"></script>
+</body>
+</html>

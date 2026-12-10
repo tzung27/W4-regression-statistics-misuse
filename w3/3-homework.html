@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>③ Excel 3 作業：年齡層與事故形態｜第 3 週｜115 年交通數據分析課程</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-week="3" data-page="3">
+<header><div class="wrap">
+  <small>北市陽明高中｜高一校訂必修</small>
+  <h1>115 年交通數據分析課程</h1>
+  <div class="ptitle"><span class="wk">第 3 週｜肇事原因的雙變數討論</span>③ Excel 3 作業：自己做一次</div>
+  <p><span class="meta">第 3 站｜要交｜約 50 分鐘</span>題目：不同年齡層的駕駛人，發生的事故形態有什麼不同？</p>
+</div></header>
+<nav class="top"></nav>
+
+<main>
+<div class="progress"></div>
+
+<div class="box src"><b>來源</b>題目和資料出自 <code>3.W3_學生練習_Excel 3作業.xlsx</code>，做法和簡報 p.3–13 的課堂示範相同。檔案裡沒有答案；下方的「做到這裡應該看到」和參考解讀是依原始資料重新計算的補充內容。</div>
+
+<section>
+  <h2>先看懂題目</h2>
+  <div class="card">
+    <p style="margin-top:0"><b>題目原文（A1 格）</b></p>
+    <p class="muted">本研究依據交通部道安資訊統計，針對 200 起交通事故案例進行三維度分析，探討「駕駛人年齡層」、「主要運具」與「事故形態」之間的相關性。請運用 Excel 樞紐分析表進行數據整理與繪圖，針對「駕駛人年齡層」與「事故形態」提出分析報告。</p>
+    <p style="margin-bottom:0"><b>白話翻譯</b>：每件事故記了三件事（年齡層、騎什麼車、怎麼撞的），但這份作業<b>只要分析其中兩個</b>：<b>年齡層 × 事故形態</b>。也就是問：年輕人、中年人、老年人，最常發生的事故類型一樣嗎？</p>
+  </div>
+  <div class="grid g2">
+    <div class="card"><span class="tag">Step 1 確認問題</span><p style="margin-bottom:0">駕駛人年齡層與事故形態有什麼關係？</p></div>
+    <div class="card"><span class="tag">Step 2 判斷類型</span><p style="margin-bottom:0">年齡層（3 組）、事故形態（4 種）都是分類 → <b>雙類別變數</b>。<br>母體：全國交通事故；樣本：這 200 多件案例。</p></div>
+    <div class="card"><span class="tag">Step 3 選圖表</span><p style="margin-bottom:0">樞紐分析 → 4 種交叉分析表 → 群組直條圖 ×2、圓餅圖 ×3、堆疊圖、百分比堆疊圖。</p></div>
+    <div class="card"><span class="tag">Step 4 解讀數據</span><p style="margin-bottom:0">寫在檔案裡「解讀數據」（F68）的下方。</p></div>
+  </div>
+  <div class="box trap"><b>「主要運具」（B 欄）不用放進表裡</b>題目說的是「針對年齡層與事故形態」。B 欄可以先不管（最後解讀時可以拿來當加分的補充，見下面）。</div>
+  <div class="box tip"><b>題目說 200 起，實際有 202 筆</b>資料從第 4 列到第 205 列，共 202 筆。照實際資料做就好，總計會是 <b>202</b>。解讀時寫「202 件」比較精確。</div>
+</section>
+
+<section>
+  <h2>和課堂示範有什麼不一樣？</h2>
+  <div class="card" style="padding:0;overflow-x:auto">
+  <table>
+    <tr><th></th><th class="l">課堂示範</th><th class="l">Excel 3 作業</th></tr>
+    <tr><td>資料範圍</td><td class="l">A3:B203（2 欄）</td><td class="l"><b>A3:C205</b>（3 欄，多了運具）</td></tr>
+    <tr><td>列（左邊）</td><td class="l">性別（2 組）</td><td class="l"><b>年齡層（3 組）</b></td></tr>
+    <tr><td>欄（上面）</td><td class="l">肇事原因（4 種）</td><td class="l"><b>事故形態（4 種）</b></td></tr>
+    <tr><td>圓餅圖</td><td class="l">2 張（男、女）</td><td class="l"><b>3 張</b>（每個年齡層一張）</td></tr>
+    <tr><td>放哪裡</td><td class="l">自己決定</td><td class="l"><b>檔案已經寫好每張表、每張圖的標題位置</b>，照著放</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>檔案裡的位置地圖</h2>
+  <p>打開檔案往右看，F 欄以後已經有老師寫好的標題，告訴你每樣東西要放哪：</p>
+  <div class="card" style="padding:0;overflow-x:auto">
+  <table>
+    <tr><th>標題所在格</th><th class="l">標題文字</th><th class="l">你要放</th></tr>
+    <tr><td>F3</td><td class="l">交叉分析表－計數－年齡層－事故型態(無計算)</td><td class="l">樞紐分析表 ①，位置選 <b>F5</b></td></tr>
+    <tr><td>L3</td><td class="l">…(總計百分比)</td><td class="l">樞紐分析表 ②，放 <b>L5</b></td></tr>
+    <tr><td>R3</td><td class="l">…(欄總和百分比)</td><td class="l">樞紐分析表 ③，放 <b>R5</b></td></tr>
+    <tr><td>X3</td><td class="l">…(列總和百分比)</td><td class="l">樞紐分析表 ④，放 <b>X5</b></td></tr>
+    <tr><td>F24、L24</td><td class="l">群組長條圖－依年齡層區分／依事故型態區分</td><td class="l">2 張群組直條圖</td></tr>
+    <tr><td>F40、L40、R40</td><td class="l">圓餅圖－青年／中壯年／高齡者在各事故形態比例</td><td class="l">3 張圓餅圖</td></tr>
+    <tr><td>F53、L53</td><td class="l">堆疊圖／百分比堆疊圖</td><td class="l">2 張堆疊圖</td></tr>
+    <tr><td>F68</td><td class="l">解讀數據</td><td class="l">文字解讀</td></tr>
+  </table></div>
+  <div class="box tip"><b>標題裡的「銷售狀況」</b>F53、L53 的標題寫「…在各年齡層的<b>銷售</b>狀況」，是範本沿用別的題目留下的字。可以改成「<b>分布</b>狀況」，圖表標題不要照抄「銷售」。</div>
+</section>
+
+<section>
+  <h2>Excel 操作：一步一步來</h2>
+  <ol class="steps xl">
+    <li><h4>另存新檔</h4>
+      <p>打開 <code>3.W3_學生練習_Excel 3作業.xlsx</code>，按 <kbd>F12</kbd>，檔名加班級座號姓名。</p></li>
+
+    <li><h4>插入樞紐分析表，放在 F5</h4>
+      <p>點 A3 → <kbd>插入</kbd> → <kbd>樞紐分析表</kbd>。確認範圍是 <code>工作表1!$A$3:$C$205</code> → 選「已經存在的工作表」→ 位置點 <b>F5</b> → <kbd>確定</kbd>。</p>
+      <div class="box why"><b>為什麼放 F5 不放 F3？</b><p>F3 已經有老師寫的標題，放 F3 會把標題蓋掉。留一列空白，表和標題才不會黏在一起。一張樞紐分析表剛好佔 6 欄（F～K），下一張的標題在 L 欄，剛好接上。</p></div></li>
+
+    <li><h4>拖曳欄位：年齡層 → 列、事故形態 → 欄、事故形態 → 值</h4>
+      <p>和課堂示範一樣，只是換成這兩個欄位。「主要運具」不要勾。</p>
+      <div class="box done"><b>做到這裡應該看到</b><table class="ct" data-fixed="hw:count"></table>
+        <p class="small muted" style="margin:6px 0 0">Excel 會照筆畫排順序，年齡層可能排成「中壯年、青年、高齡者」，事故形態的順序也可能不同。<b>順序不同沒關係，每一格的數字對得上就好。</b>想調整的話：在「青年」那格按右鍵 → <kbd>移動</kbd> → 上移。</p></div></li>
+
+    <li><h4>複製 3 張，改值的顯示方式</h4>
+      <p>選整張樞紐分析表（F5:K10）→ 複製 → 貼到 <b>L5</b>、<b>R5</b>、<b>X5</b>。然後在數字上按右鍵 → <kbd>值的顯示方式</kbd>：L5 選<b>總計百分比</b>、R5 選<b>欄總和百分比</b>、X5 選<b>列總和百分比</b>。</p>
+      <div class="box done"><b>做到這裡應該看到</b>（黃色是分母）
+        <div class="btns" data-w3="hwTab" data-set="hw" data-kind="tab"><button data-m="total" class="on">L5 總計百分比</button><button data-m="col">R5 欄總和百分比</button><button data-m="row">X5 列總和百分比</button></div>
+        <div style="overflow-x:auto"><table class="ct" id="hwTab"></table></div><p class="small" data-cap="hwTab"></p></div>
+      <div class="box trap"><b>檢查方法</b>欄總和百分比的表，最下面「總計」那列每格都是 100%；列總和百分比的表，最右邊每格都是 100%。不是的話就是選錯了。</div></li>
+
+    <li><h4>貼上值，做一份畫圖用的表</h4>
+      <p>選 F6:K10（不含第 5 列的「計數」那列）→ 複製 → 點 <b>F13</b> → 右鍵 → 貼上<kbd>123</kbd>（值）。把「列標籤」改成「項目」。</p>
+      <div class="box why"><b>為什麼？</b><p>和課堂示範一樣：一般表格畫出來的圖比較好調整，不會有樞紐分析圖的灰色按鈕。F13～F17 在圖的標題（F24）上面，不會擋到。</p></div></li>
+
+    <li><h4>群組直條圖 ×2（放 F24、L24 下方）</h4>
+      <p>選 F13 開始的「項目＋4 種事故形態＋3 個年齡層」（<b>不要選總計</b>）→ <kbd>插入</kbd> → 群組直條圖。拖到 F25 附近。再做一張，按 <kbd>切換列/欄</kbd>，拖到 L25 附近。</p>
+      <div class="btns" data-w3="hwBar" data-set="hw"><button data-m="byRow" class="on">F24：依年齡層區分</button><button data-m="byCol">L24：依事故型態區分</button></div>
+      <div class="fig"><svg id="hwBar" viewBox="0 0 640 320"></svg></div>
+      <div class="box tip"><b>怎麼知道是哪一張？</b>「依年齡層區分」= X 軸是 3 個年齡層；「依事故型態區分」= X 軸是 4 種事故形態。插入後不對就按 <kbd>切換列/欄</kbd>。</div></li>
+
+    <li><h4>圓餅圖 ×3（放 F40、L40、R40 下方）</h4>
+      <p>每個年齡層一張：選標題列（項目＋4 種事故形態），按住 <kbd>Ctrl</kbd> 再選那個年齡層的那一列 → <kbd>插入</kbd> → <b>平面</b>圓形圖 → 資料標籤顯示<b>百分比</b>。</p>
+      <div class="fig"><svg data-fixed="hw:pie" viewBox="0 0 640 290"></svg></div>
+      <div class="box trap"><b>青年的「行人穿越衝撞」是 0 件</b>所以青年的圓餅圖只有 3 塊，不是做錯。</div>
+      <div class="box tip"><b>標題加上件數</b>例如「青年(18-24歲)各事故形態比例（n=68）」。三個圓一樣大，但人數差很多（68、94、40）。</div></li>
+
+    <li><h4>堆疊圖、百分比堆疊圖（放 F53、L53 下方）</h4>
+      <p>同樣選畫圖用的表（不含總計）→ <kbd>插入</kbd> → <b>堆疊直條圖</b>，再做一張 <b>100% 堆疊直條圖</b>。建議讓 X 軸是年齡層（每根柱子 = 一個年齡層）。</p>
+      <div class="btns" data-w3="hwStack" data-set="hw"><button data-m="stack" class="on">堆疊圖</button><button data-m="pct">百分比堆疊圖</button></div>
+      <div class="fig"><svg id="hwStack" viewBox="0 0 640 320"></svg></div>
+      <div class="box done"><b>看出來了嗎？</b>百分比堆疊圖裡，三根柱子的顏色組成<b>差很多</b>：青年以藍色（交叉路口相對撞）為主、中壯年以橘色（追撞）為主、高齡者以紫色（行人穿越衝撞）為主。這就是這份作業最重要的發現。</div></li>
+  </ol>
+</section>
+
+<section>
+  <h2>Step 4：解讀數據（寫在 F68 下方）</h2>
+  <p>照課堂示範的三段寫法：<b>先看整體 → 再比較年齡層 → 說出意義和建議</b>。先自己寫，再打開參考答案對照。</p>
+  <div class="card">
+    <p style="margin-top:0"><b>寫之前，先從表裡找出這些數字：</b></p>
+    <ul style="margin-bottom:0">
+      <li>總件數、各年齡層件數（項目個數表的「總計」）</li>
+      <li>整體最多的兩種事故形態各占幾 %（總計百分比表的最下面一列）</li>
+      <li>每個年齡層<b>最多</b>的是哪一種、占幾 %（<b>列總和百分比</b>表）</li>
+      <li>「行人穿越衝撞」裡，高齡者占幾 %（<b>欄總和百分比</b>表）</li>
+    </ul></div>
+  <details><summary>打開參考解讀（先自己寫再看）</summary><div class="answer">
+    <p style="margin-top:0"><b>1. 整體情況</b>：本次分析 202 件事故，其中青年 68 件、中壯年 94 件、高齡者 40 件。整體以「交叉路口相對撞」（38.1%）和「追撞/同向擦撞」（37.1%）最多，兩者合計約七成五；「自撞/跌倒」占 12.9%，「行人穿越衝撞」占 11.9%。</p>
+    <p><b>2. 年齡層比較</b>（列總和百分比）：三個年齡層最常見的事故形態<b>都不一樣</b>。青年以交叉路口相對撞最多（51.5%），其次是追撞（38.2%）；中壯年以追撞/同向擦撞最多（50.0%），其次是交叉路口相對撞（38.3%）；高齡者則以行人穿越衝撞最多（55.0%），其次是自撞/跌倒（25.0%）。從欄總和百分比來看，行人穿越衝撞的 24 件中，有 22 件（91.7%）是高齡者。</p>
+    <p style="margin-bottom:0"><b>3. 意義與建議</b>：年齡層和事故形態有明顯關聯，改善對策應該依年齡層設計。青年在路口相撞的比例最高，可加強路口減速、防禦駕駛的教育；中壯年多為追撞，應宣導保持安全距離、不分心駕駛；高齡者多是行人過馬路被撞或自己跌倒，可延長行人綠燈秒數、設置行人庇護島、改善人行道平整度。</p>
+  </div></details>
+  <details><summary>加分：用「主要運具」解釋原因（三維度分析）</summary><div class="answer">
+    <p style="margin-top:0">再做一張「年齡層 × 主要運具」的樞紐分析表，會發現：青年 68 件<b>全部</b>是騎機車；中壯年是機車 48、汽車 46；高齡者幾乎都是慢車/自行車（22）和行人（17）。</p>
+    <p style="margin-bottom:0">這可以解釋上面的差異：高齡者多半是走路或騎腳踏車，所以事故形態才會集中在「行人穿越衝撞」和「自撞/跌倒」。這提醒我們：<b>年齡層和事故形態有關，不一定是「年齡」本身造成的，可能是背後的「交通工具」不同</b>。這和第 4 週學的「相關不等於因果」是同一個道理。</p>
+  </div></details>
+</section>
+
+<div class="pager"></div>
+</main>
+<footer>依據 3.W3_學生練習_Excel 3作業.xlsx 與簡報〈肇事原因的雙變數討論〉整理｜參考解讀為補充內容</footer>
+<script src="../common.js"></script>
+<script src="w3.js"></script>
+</body>
+</html>

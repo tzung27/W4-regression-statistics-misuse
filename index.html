@@ -3,113 +3,50 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>第 4 週｜迴歸與統計資料誤用 — 學習地圖</title>
+<title>115 年交通數據分析課程</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body data-page="0">
+<body data-week="0" data-page="0">
 <header><div class="wrap">
-  <small>北市陽明高中｜高一校訂必修｜第 4 週</small>
-  <h1>迴歸與統計資料誤用<br>學習地圖：先做哪一個？怎麼做？</h1>
-  <p>照著這個網站一站一站走，就能把本週的三份作業做完。</p>
+  <small>北市陽明高中｜高一校訂必修</small>
+  <h1>115 年交通數據分析課程</h1>
+  <div class="ptitle">課程首頁：選一週開始</div>
+  <p>每一週都有自己的分頁：先讀觀念，再跟著課堂示範做，最後自己完成作業。</p>
 </div></header>
 <nav class="top"></nav>
 
 <main>
 
 <section>
-  <div class="box plain"><b>先說一句</b>
-    <p>覺得看不懂很正常。老師的簡報是上課時「邊講邊看」用的，很多話老師是用嘴巴說的，所以只看簡報一定會卡住。這個網站把那些「沒寫在簡報上的話」補回來，而且每一步都會告訴你<b>要做什麼、為什麼要這樣做</b>。</p>
-  </div>
-
-  <h2>這週在學什麼？（一句話版本）</h2>
+  <h2>各週分頁</h2>
   <div class="grid g2">
-    <div class="card"><span class="tag">主題一：迴歸</span>
-      <p style="margin-bottom:0">有兩組數字（例如「路口車流量」和「事故數」），想知道<b>一個變多時，另一個會不會跟著變多、會多多少</b>。做法是把資料畫成點，再畫一條最貼近這些點的直線。</p></div>
-    <div class="card"><span class="tag acc">主題二：統計資料誤用</span>
-      <p style="margin-bottom:0">同樣的數字，換個畫法或換個說法，就能讓人產生錯誤印象。要學會<b>看穿圖表和數字哪裡在誤導人</b>，自己畫圖時也不要犯同樣的錯。</p></div>
+    <a class="card weekcard" href="w3/index.html">
+      <span class="tag">第 3 週</span><span class="tag xl">Excel 樞紐分析</span>
+      <h3>肇事原因的雙變數討論</h3>
+      <p>兩個<b>分類</b>之間有沒有關係？用樞紐分析做交叉分析表，學會三種百分比，再畫群組／堆疊／圓餅圖。</p>
+      <p class="small muted" style="margin-bottom:0">要交：課堂示範（性別 × 肇事原因）、Excel 3 作業（年齡層 × 事故形態）<br>4 站，約 2 小時 15 分鐘 →</p></a>
+    <a class="card weekcard" href="w4/index.html">
+      <span class="tag">第 4 週</span><span class="tag xl">散佈圖・迴歸</span><span class="tag acc">統計謬誤</span>
+      <h3>迴歸與統計資料誤用</h3>
+      <p>兩個<b>數字</b>之間有沒有關係、差多少？用散佈圖和趨勢線找出 y = ax + b；再學會看穿會騙人的圖表。</p>
+      <p class="small muted" style="margin-bottom:0">要交：課堂示範（車流量 × 事故）、Excel 4 作業、圖表分析學習單<br>6 站，約 3 小時 10 分鐘 →</p></a>
   </div>
 </section>
 
 <section>
-  <h2>要交哪三份作業？</h2>
-  <div class="card" style="padding:0;overflow-x:auto">
-  <table>
-    <tr><th>作業</th><th class="l">用哪個檔案</th><th class="l">要做出什麼</th></tr>
-    <tr><td><b>課堂示範（迴歸）</b></td><td class="l"><code>4.W4_課堂示範Excel 4.xlsx</code></td><td class="l">散佈圖＋趨勢線＋方程式＋R²＋文字解讀</td></tr>
-    <tr><td><b>Excel 4 作業</b></td><td class="l"><code>4.W4_學生練習_Excel 4作業.xlsx</code></td><td class="l">同上，換一組資料自己做</td></tr>
-    <tr><td><b>圖表分析學習單</b></td><td class="l">向老師拿（這個資料夾裡沒有）</td><td class="l">指出圖表哪裡有誤導，並說明正確畫法</td></tr>
-  </table>
+  <h2>每一週都用同樣的四個步驟</h2>
+  <div class="grid g2">
+    <div class="card"><span class="tag">Step 1 確認問題</span><p style="margin-bottom:0">想知道哪兩件事有沒有關係？</p></div>
+    <div class="card"><span class="tag">Step 2 判斷變數類型</span><p style="margin-bottom:0">類別還是數值？決定能用什麼工具。</p></div>
+    <div class="card"><span class="tag">Step 3 選圖表工具</span><p style="margin-bottom:0">雙類別 → 交叉分析表（第 3 週）；雙數值 → 散佈圖（第 4 週）。</p></div>
+    <div class="card"><span class="tag">Step 4 解讀數據</span><p style="margin-bottom:0">先說整體，再比較，最後說意義與建議。</p></div>
   </div>
-  <p class="muted small">老師的作業說明原文：「請完成課堂示範（迴歸：4.W4_課堂示範Excel 4 學生版；圖表誤用：圖表分析學習單，需上傳）與作業 4.W4_學生練習_Excel 4作業，並於課程後繳交上傳。」總分 100 分。</p>
+  <div class="box why"><b>為什麼先學第 3 週再學第 4 週？</b>
+    <p>第 3 週處理「分類」的資料，只要數數和算百分比；第 4 週處理「數字」的資料，要畫散佈圖、算方程式，比較難一點。而且第 3 週學的「不同群組要用百分比比較」，就是第 4 週〈統計的謬誤〉裡「絕對 vs 相對」的基礎。</p></div>
 </section>
 
-<section>
-  <h2>這些作業是從哪裡來的？</h2>
-  <p>三份作業<b>都是根據老師的兩份簡報設計的</b>，不是憑空出的題目。下面這張圖說明它們的關係：</p>
-  <div class="fig"><svg id="mapSvg" viewBox="0 0 720 280"></svg></div>
-  <div class="card" style="padding:0;overflow-x:auto">
-  <table>
-    <tr><th>作業</th><th class="l">對應的講義</th><th class="l">老師為什麼這樣設計</th></tr>
-    <tr><td>課堂示範</td><td class="l">簡報〈迴歸〉p.2–9，整份簡報就是在講這題</td><td class="l">老師先帶你做一次。Excel 檔裡還有一張「EX 2-6（完成檔）」工作表，是老師做好的答案，可以對照。</td></tr>
-    <tr><td>Excel 4 作業</td><td class="l">同一份〈迴歸〉簡報的四個步驟</td><td class="l">換一組新資料（某國 25 年的車輛數和事故數），看你能不能<b>自己</b>把同樣的步驟做出來。檔案裡沒有答案。</td></tr>
-    <tr><td>圖表分析學習單</td><td class="l">簡報〈統計的謬誤〉p.2–15</td><td class="l">練習用簡報教的「數字的錯覺」和「圖表的誤導」去檢查真實的圖表。</td></tr>
-  </table>
-  </div>
-  <div class="box src"><b>這個網站的內容，哪些是老師的、哪些是補充的？</b>
-    <ul>
-      <li><b>老師的</b>：資料、四步驟、課堂示範的解讀文字（簡報 p.7–9）、所有謬誤的例子。</li>
-      <li><b>補充的</b>：白話解說、Excel 每一步要按哪裡、驗算的函數、作業的參考寫法、學習單的範例答案。這些是依照老師的簡報整理出來的，網頁裡會用 📚 標出來源。</li>
-      <li>所有數字（方程式、R²）都是用原始資料重新算過的，和簡報上的結果一致。</li>
-    </ul></div>
-</section>
-
-<section>
-  <h2>建議的順序（照這個走）</h2>
-  <div class="road">
-    <a class="stop" href="1-concepts.html"><span class="num">1</span>
-      <span><span class="t">① 先搞懂觀念：迴歸是什麼？</span><br><span class="d">散佈圖、趨勢線、斜率、R² 各是什麼意思。只讀不用做，有一個可以拉動的小工具幫你理解。</span></span>
-      <span class="time">約 20 分鐘</span></a>
-    <a class="stop" href="2-demo.html"><span class="num xl">2</span>
-      <span><span class="t">② 跟著做：課堂示範<span class="hand">要交</span></span><br><span class="d">車流量 vs 事故數。一個步驟一個步驟照做，每一步都告訴你按哪裡、為什麼。做完可以和老師的完成檔對答案。</span></span>
-      <span class="time">約 40 分鐘</span></a>
-    <a class="stop" href="3-homework.html"><span class="num xl">3</span>
-      <span><span class="t">③ 自己做：Excel 4 作業<span class="hand">要交</span></span><br><span class="d">步驟和第 2 站幾乎一樣，只是換資料。另外要多想一件事：「相關不等於因果」。</span></span>
-      <span class="time">約 50 分鐘</span></a>
-    <a class="stop" href="4-misuse.html"><span class="num acc">4</span>
-      <span><span class="t">④ 學觀念：數字和圖表怎麼騙人</span><br><span class="d">把〈統計的謬誤〉簡報的 9 個例子一個一個用白話講清楚，每個圖都可以切換「騙人版」和「正確版」。</span></span>
-      <span class="time">約 30 分鐘</span></a>
-    <a class="stop" href="5-worksheet.html"><span class="num acc">5</span>
-      <span><span class="t">⑤ 寫學習單<span class="hand">要交</span></span><br><span class="d">用「四看」檢查法分析每一張圖，照「四欄格式」寫答案。附 8 題完整範例。</span></span>
-      <span class="time">約 40 分鐘</span></a>
-    <a class="stop" href="6-checklist.html"><span class="num ok">6</span>
-      <span><span class="t">⑥ 繳交前檢查</span><br><span class="d">可以打勾的清單，確定每份作業都有該有的東西再上傳。</span></span>
-      <span class="time">約 10 分鐘</span></a>
-  </div>
-
-  <div class="box why"><b>為什麼是這個順序？</b>
-    <ol style="margin:4px 0 0;padding-left:20px">
-      <li><b>先觀念、再動手</b>：不知道 R² 是什麼，做出來也看不懂，解讀就寫不出來。</li>
-      <li><b>先做課堂示範、再做作業</b>：課堂示範有老師的完成檔可以對答案，做錯了馬上知道。學會之後，作業只是「換資料再做一次」，會快很多。</li>
-      <li><b>兩份 Excel 連著做</b>：操作步驟一模一樣，趁手還記得的時候做完。</li>
-      <li><b>謬誤放在後面</b>：學習單和 Excel 是不同主題，可以分開做。而且你自己畫過圖之後，更容易看出別人的圖哪裡有問題。</li>
-    </ol></div>
-</section>
-
-<section>
-  <h2>這個網站裡的小標誌</h2>
-  <div class="grid g3">
-    <div class="box plain" style="margin:0"><b>白話解釋</b>用日常的話再說一次</div>
-    <div class="box why" style="margin:0"><b>為什麼</b>這一步的理由</div>
-    <div class="box trap" style="margin:0"><b>常見錯誤</b>很多人會在這裡出錯</div>
-    <div class="box tip" style="margin:0"><b>小技巧</b>可以讓你做得更好</div>
-    <div class="box done" style="margin:0"><b>做到這裡應該看到</b>用來確認自己做對了</div>
-    <div class="box src" style="margin:0"><b>來源</b>這段內容出自哪份講義</div>
-  </div>
-</section>
-
-<div class="pager"></div>
 </main>
-<footer>依據課程資料夾「迴歸與統計資料誤用」整理</footer>
-<script src="charts.js"></script>
+<footer>北市陽明高中｜高一校訂必修｜115 年交通數據分析課程</footer>
+<script src="common.js"></script>
 </body>
 </html>
