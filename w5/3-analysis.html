@@ -52,6 +52,32 @@
   <div class="btns" data-w5="tKm" data-set="km" data-kind="tab"><button data-m="count">項目個數</button><button data-m="row" class="on">列總和百分比</button></div>
   <div class="card" style="padding:0;overflow-x:auto"><table class="ct" id="tKm"></table></div>
   <p class="small muted" data-cap="tKm"></p>
+  <h3>把表格變成圖</h3>
+  <p>上面的表做好之後，照下面的步驟就會畫出百分比堆疊直條圖。</p>
+  <ol class="steps xl">
+    <li><h4>先讓表格剩下 4 組</h4>
+      <p>在任一個公里數上按右鍵 → <kbd>組成群組</kbd>，把結束點從 600 改成 <b>300</b> → <kbd>確定</kbd>。Excel 會把 301 以上的人自動合併成一組，叫做 <code>&gt;301</code>。想改名的話，點那一格直接打「301 以上」，按 <kbd>Enter</kbd>。</p>
+      <div class="box why"><b>剛剛為什麼用 600，現在改 300？</b><p>用 600 可以看到每一組的完整人數，但最後三組只有 7、1、1 人，畫成圖會多出三根沒有代表性的柱子。改成 300 就剛好是 4 根。兩種算出來的數字都對，人數沒有變。</p></div></li>
+    <li><h4>確認表格是「列總和百分比」</h4>
+      <p>最右邊的「總計」那一欄應該都是 100%。如果看到的是人數，先回到上面的第 3 步改。</p>
+      <div class="box why"><b>為什麼要先改成百分比？</b><p>用人數也畫得出一樣高的柱子，但等一下加上去的數字會是「129、26」這種人數，不是「75%、15%」。</p></div></li>
+    <li><h4>插入圖表</h4>
+      <p>點表格裡任一格 → <kbd>插入</kbd> → <kbd>樞紐分析圖</kbd>→ 左邊選 <kbd>直條圖</kbd> → 上面選<b>第 3 個圖示</b>（百分比堆疊直條圖）→ <kbd>確定</kbd>。</p>
+      <figure class="fig shot"><img src="img/chart-dialog.png" alt="Excel 插入圖表視窗：左邊選直條圖，上方第 3 個圖示是百分比堆疊直條圖，用紅框標出" style="max-width:620px"><figcaption>Excel 實際畫面：選紅框的第 3 個圖示（紅框是另外加的）</figcaption></figure>
+      <div class="box trap"><b>三個圖示很像，不要選錯</b>第 1 個是群組（柱子並排），第 2 個是堆疊（柱子疊起來，高度不一樣），第 3 個是百分比堆疊（每根都一樣高，都是 100%）。</div></li>
+    <li><h4>加上標題和數字</h4>
+      <p>點圖表 → 右上角的 <kbd>＋</kbd> → 勾<b>圖表標題</b>、<b>資料標籤</b>、<b>座標軸標題</b>。再點標題，改成「每週行駛公里 × 過去 3 年事故次數」。</p>
+      <figure class="fig shot"><img src="img/chart-result.png" alt="Excel 畫面：上面是四組的列總和百分比表，下面是加上標題和資料標籤的百分比堆疊直條圖" style="max-width:620px"><figcaption>Excel 實際畫面：上面是表格，下面是剛做好的圖（還沒整理，顏色和網站不同沒關係）</figcaption></figure></li>
+    <li><h4>整理乾淨</h4>
+      <ul>
+        <li><b>灰色按鈕</b>：在圖上的灰色按鈕按右鍵 → <kbd>隱藏圖表上的所有欄位按鈕</kbd>。</li>
+        <li><b>小數太長</b>：在表格的數字上按右鍵 → <kbd>數字格式</kbd> → <kbd>百分比</kbd>，小數位數改成 <b>0</b>，圖上的數字會跟著變短。</li>
+        <li><b>數字擠在一起</b>（例如 1%、0%）：先點一下數字，再點一下只選到那一個，按 <kbd>Delete</kbd> 刪掉。</li>
+        <li><b>換顏色</b>：點柱子的一段 → 右鍵 → <kbd>填滿</kbd>。建議「0 次」用淡色，出過事的用明顯的顏色。</li>
+      </ul></li>
+  </ol>
+  <div class="box tip"><b>想畫「群組直條圖」？</b>步驟一樣，但是表格用<b>項目個數</b>（人數），圖示選<b>第 1 個</b>。按下面的按鈕可以比較兩種圖：群組直條圖看得到人數，但很難看出「比例」，所以這題用百分比堆疊比較適合。</div>
+  <p><b>完成的圖：</b></p>
   <div class="btns" data-w5="cKm" data-set="km"><button data-m="pct" class="on">百分比堆疊直條圖</button><button data-m="byRow">群組直條圖</button></div>
   <div class="fig"><svg id="cKm" viewBox="0 0 640 320"></svg></div>
   <div class="box done"><b>做到這裡應該看到</b>「0 次」的比例：1-100 公里 74.6%、101-200 公里 78.3%、201-300 公里 <b>40.0%</b>、301 以上 <b>33.3%</b>。也就是說，<b>每週開超過 200 公里的 44 人裡，有 27 人（61%）過去 3 年出過事</b>；200 公里以下只有約 24%。</div>
@@ -67,6 +93,14 @@
   <div class="btns" data-w5="tSex" data-set="sex" data-kind="tab"><button data-m="count">項目個數</button><button data-m="row" class="on">列總和百分比</button><button data-m="col">欄總和百分比</button></div>
   <div class="card" style="padding:0;overflow-x:auto"><table class="ct" id="tSex"></table></div>
   <p class="small muted" data-cap="tSex"></p>
+  <h3>把表格變成圖</h3>
+  <ol class="steps xl">
+    <li><h4>百分比堆疊直條圖</h4><p>點「列總和百分比」那張表的任一格 → <kbd>插入</kbd> → <kbd>樞紐分析圖</kbd> → <kbd>直條圖</kbd> → 第 <b>3</b> 個圖示。標題和數字的加法和分析 1 一樣。</p></li>
+    <li><h4>群組直條圖</h4><p>點「項目個數」那張表 → 同樣的路徑，選第 <b>1</b> 個圖示。想讓男女並排比較，就點圖表 → <kbd>設計</kbd> → <kbd>切換列/欄</kbd>。</p>
+      <div class="box trap"><b>切換後，表格也會跟著變</b>圖和樞紐分析表是連在一起的。不想動到原本的表，就先複製一份表格再畫圖。</div></li>
+    <li><h4>圓餅圖（男、女各一張）</h4><p>圓餅圖一次只能畫一組人。另外插入一張樞紐分析表：<b>性別</b>拖到<b>篩選</b>，<b>過去3年事故次數</b>拖到<b>列</b>，<b>ID</b> 拖到<b>值</b>（計數）。上面的篩選選「女性」→ <kbd>插入</kbd> → <kbd>樞紐分析圖</kbd> → <kbd>圓形圖</kbd>；複製一份，改選「男性」，再做一張。</p></li>
+  </ol>
+  <p><b>完成的圖：</b></p>
   <div class="btns" data-w5="cSex" data-set="sex"><button data-m="pct" class="on">百分比堆疊</button><button data-m="byCol">群組直條圖</button><button data-m="pie">圓餅圖</button></div>
   <div class="fig"><svg id="cSex" viewBox="0 0 640 320"></svg></div>
   <div class="box done"><b>做到這裡應該看到</b>女性 0 次 75.4%、男性 0 次 65.8%。出事 2 次以上：女性 8 人（5.6%）、男性 25 人（15.8%）。</div>
@@ -82,7 +116,9 @@
     <li><h4>拖欄位</h4><p>「肇事主因」拖到<b>列</b>，「ID」拖到<b>值</b>（計數）。</p></li>
     <li><h4>篩掉「無」</h4><p>點「列標籤」旁邊的 <kbd>▾</kbd> → 取消勾選「<b>無</b>」→ <kbd>確定</kbd>。總計應該變成 <b>89</b>。</p>
       <div class="box why"><b>為什麼要篩掉？</b><p>「無」代表沒出過事，不是一種肇事原因。留著它，圖裡 70% 都是「無」，真正的原因被擠成細細的一條（第 4 站有錯誤示範）。</p></div></li>
-    <li><h4>由多到少排序</h4><p>在數字上按右鍵 → <kbd>排序</kbd> → <kbd>從最大到最小排序</kbd>。再插入<b>直條圖</b>。</p></li>
+    <li><h4>由多到少排序</h4><p>在數字上按右鍵 → <kbd>排序</kbd> → <kbd>從最大到最小排序</kbd>。</p></li>
+    <li><h4>插入直條圖</h4><p>點表格任一格 → <kbd>插入</kbd> → <kbd>樞紐分析圖</kbd> → <kbd>直條圖</kbd> → 第 <b>1</b> 個圖示 → <kbd>確定</kbd>。按圖表右上角的 <kbd>＋</kbd>，勾「資料標籤」、取消「圖例」（只有一種顏色，不需要圖例），再把標題改成「出過事的 89 人：肇事主因（人數）」。</p>
+      <div class="box tip"><b>原因的字太長、變成斜的？</b>改選左邊的<b>橫條圖</b>，字就會橫著排，比較好讀。簡報第 7 張用的就是橫條圖。</div></li>
   </ol>
   <div class="fig"><svg id="chCause" viewBox="0 0 640 300"></svg></div>
   <div class="card"><b>解讀範例</b>
