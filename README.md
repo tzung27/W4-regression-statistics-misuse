@@ -44,8 +44,18 @@
 
 原始檔案在 `w5/`：問卷資料、報告範本、強制險宣導教材（PDF；原 54 MB 的 pptx 未收錄）。
 
+## 第 6 週｜小組報告（[w6/](w6/)）
+
+| 站 | 頁面 | 內容 |
+|---|---|---|
+| 首頁 | [w6/index.html](w6/index.html) | 學習地圖：交簡報、報告 4 分鐘、互評 |
+| ① | [w6/1-submit.html](w6/1-submit.html) | 繳交前檢查、檔名、上傳雲端資料夾（要交） |
+| ② | [w6/2-talk.html](w6/2-talk.html) | 4 分鐘時間分配、計時器、講稿範例、問答準備 |
+| ③ | [w6/3-peer.html](w6/3-peer.html) | 互評標準、評語寫法、計分表草稿（要交） |
+| ④ | [w6/4-checklist.html](w6/4-checklist.html) | 當天檢查清單 |
+
 ## 共用檔案
 
 - `style.css`：全站樣式
 - `common.js`：共用函式、各週分頁導覽、基本圖表
-- `w3/w3.js`、`w4/charts.js`、`w5/w5.js`：各週的圖表
+- `w3/w3.js`、`w4/charts.js`、`w5/w5.js`、`w6/w6.js`：各週的圖表

@@ -32,7 +32,13 @@ const WEEKS={
     {f:"3-analysis.html",n:"③ 分析示範",t:"用樞紐分析找出 5 個發現"},
     {f:"4-misuse.html",n:"④ 圖表誤用",t:"報告要放的「誤用圖表案例」"},
     {f:"5-report.html",n:"⑤ 報告怎麼做",t:"7 頁簡報一頁一頁寫"},
-    {f:"6-checklist.html",n:"⑥ 繳交檢查",t:"上台與繳交前最後確認"}]}
+    {f:"6-checklist.html",n:"⑥ 繳交檢查",t:"上台與繳交前最後確認"}]},
+  6:{name:"第 6 週｜小組報告",dir:"w6",pages:[
+    {f:"index.html",n:"首頁",t:"學習地圖：交簡報、講 4 分鐘、互評"},
+    {f:"1-submit.html",n:"① 繳交簡報",t:"檢查、檔名、上傳到雲端"},
+    {f:"2-talk.html",n:"② 4 分鐘報告",t:"時間分配、講稿範例、計時器"},
+    {f:"3-peer.html",n:"③ 互評",t:"看什麼、怎麼打分數、評語怎麼寫"},
+    {f:"4-checklist.html",n:"④ 當天檢查",t:"繳交、上台、互評最後確認"}]}
 };
 (function(){
   const wk=document.body.dataset.week|0, cur=document.body.dataset.page|0;

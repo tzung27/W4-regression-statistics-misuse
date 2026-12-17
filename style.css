@@ -127,3 +127,9 @@ nav.top .pages{}
 .weekcard h3{margin:6px 0 6px;color:var(--pri)}
 td.den{background:#fff3c4 !important;outline:2px solid #e2b93b;outline-offset:-2px}
 table.ct th{background:#eef3f9} table.ct td{text-align:center}
+
+/* 第 6 週：計時器、互評 */
+.timer{text-align:center} .timer .tnow{font-size:22px;font-weight:700;color:var(--pri)} .timer .tclock{font-size:64px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+.timer .tbar{display:flex;gap:3px;height:14px;margin:10px 0} .timer .tbar i{background:var(--line);border-radius:3px} .timer .tbar i.past{background:#9db8d6} .timer .tbar i.cur{background:var(--acc)}
+.timer .tsub{color:var(--muted)}
+#pTab input{width:72px;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;text-align:center} #pGroup,#pNote{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:6px} #pNote{width:100%;box-sizing:border-box}
