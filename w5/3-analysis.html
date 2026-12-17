@@ -29,7 +29,7 @@
       <p>點資料裡任一格（例如 A1）→ <kbd>插入</kbd> → <kbd>樞紐分析表</kbd> → 範圍確認是 <code>Sheet1!$A$1:$N$301</code> → 選「<b>新工作表</b>」→ <kbd>確定</kbd>。</p>
       <div class="box why"><b>為什麼選「新工作表」？</b><p>這次沒有老師預先標好的位置，一個分析一張新工作表最不會互相蓋到。做完把工作表改名（例如「分析1_公里」），報告截圖時比較好找。</p></div></li>
     <li><h4>每做完一張圖就截圖</h4>
-      <p>範本第 4 頁要「螢幕截圖」說明步驟。建議截：<b>①樞紐分析表欄位窗格</b>（看得出你把什麼拖到哪裡）、<b>②做好的表</b>、<b>③圖</b>。Windows 按 <kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> 可以框選截圖。</p></li>
+      <p>範本第 4 頁要「螢幕截圖」說明步驟。建議截：<b>①樞紐分析表欄位窗格</b>（看得出你把什麼拖到哪裡）、<b>②做好的表</b>、<b>③圖</b>。Windows 按 <kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> 可以框選截圖。截好的圖怎麼排進簡報，看 <a href="5-report.html#shots">⑤「步驟截圖」這一張怎麼做</a>。</p></li>
   </ol>
 </section>
 
@@ -38,9 +38,14 @@
   <div class="card"><b>問題</b>：每週平均行駛公里數不同的人，過去 3 年的事故次數有沒有不一樣？<br><b>欄位</b>：每週平均行駛公里（數值）、過去3年事故次數（類別）</div>
   <ol class="steps">
     <li><h4>拖欄位</h4><p>「每週平均行駛公里(公裏)」拖到<b>列</b>；「過去3年事故次數」拖到<b>欄</b>；「ID」拖到<b>值</b>，改成<b>計數</b>（右鍵值 → 摘要值方式 → 計數）。</p>
+      <figure class="fig shot"><img src="img/pivot-fields.png" alt="樞紐分析表欄位窗格：欄是過去3年事故次數，列是每週平均行駛公里，值是計數 - ID" style="max-width:412px"><figcaption>Excel 實際畫面：右下角的四個格子要長這樣（「篩選」是空的）</figcaption></figure>
       <div class="box why"><b>為什麼用 ID 計數？</b><p>每個人都有 ID，數 ID 就是數「有幾個人」。如果用數值欄位放進值，Excel 預設會「加總」，數字會很奇怪。</p></div></li>
-    <li><h4>把公里數組成群組</h4><p>這時候列會出現幾百個不同的公里數。在任一個公里數上按<b>右鍵</b> → <kbd>組成群組</kbd> → 開始點 <b>1</b>、結束點 <b>600</b>、間距值 <b>100</b> → <kbd>確定</kbd>。</p>
-      <div class="box plain"><b>白話解釋</b><p>這就是第 3 週說的「數值先分組，再當類別」。Excel 會變成 1-100、101-200、201-300…。301 以上的人很少（9 人），報告裡可以合併成「301 以上」。</p></div></li>
+    <li><h4>把公里數組成群組</h4><p>這時候列會出現一長串不同的公里數。在任一個公里數上按<b>右鍵</b> → <kbd>組成群組</kbd> → 開始點 <b>1</b>、結束點 <b>600</b>、間距值 <b>100</b> → <kbd>確定</kbd>。</p>
+      <figure class="fig shot"><img src="img/group-dialog.png" alt="Excel 群組視窗：開始點 1、結束點 600、間距值 100" style="max-width:276px"><figcaption>Excel 實際畫面：「群組」視窗填好的樣子</figcaption></figure>
+      <div class="box tip"><b>前面的勾勾不見了？</b>「開始點」「結束點」前面有勾，代表用 Excel 自動抓的最小值、最大值。你自己輸入數字後，勾會自動取消，這是正常的。</div>
+      <div class="box plain"><b>白話解釋</b><p>這就是第 3 週說的「數值先分組，再當類別」。Excel 會變成 1-100、101-200、201-300…。301 以上的人很少（9 人），報告裡可以合併成「301 以上」。</p></div>
+      <figure class="fig shot"><img src="img/pivot-result.png" alt="分組後的樞紐分析表：六組公里數與事故次數的人數，總計 300" style="max-width:400px"><figcaption>Excel 實際畫面：分組完成的結果</figcaption></figure>
+      <div class="box done"><b>做到這裡應該看到</b>6 組公里數，各組總計是 173、83、35、7、1、1，右下角是 <b>300</b>。最後三組加起來 9 人，就是下面表格裡的「301 以上」。</div></li>
     <li><h4>改成列總和百分比</h4><p>在表格數字上按右鍵 → <kbd>值的顯示方式</kbd> → <kbd>列總和百分比</kbd>。</p>
       <div class="box why"><b>為什麼要看列總和百分比？</b><p>1-100 公里有 173 人，301 以上只有 9 人。人數差太多，比「件數」不公平，要比「<b>每一組裡有幾 % 出過事</b>」。</p></div></li>
   </ol>

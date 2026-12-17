@@ -63,6 +63,8 @@ kbd{border:1px solid #c9ced6;border-bottom-width:2px;border-radius:4px;padding:0
 .flow .arr{align-self:center;color:var(--pri);font-size:26px;font-weight:700}
 svg{max-width:100%;height:auto;display:block}
 .fig{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;margin:12px 0}
+#shots{scroll-margin-top:100px}
+.fig.shot{text-align:center} .fig.shot img{display:block;margin:0 auto;width:100%;height:auto;border:1px solid var(--line)}
 .fig figcaption{font-size:14px;color:var(--muted);text-align:center;margin-top:4px}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
 .btns button{font:inherit;font-size:14px;padding:5px 14px;border-radius:99px;border:1px solid var(--pri);background:#fff;color:var(--pri);cursor:pointer}
