@@ -28,7 +28,7 @@
       <li><b>右邊：修正後的圖</b>，標題寫「✓ 修正」。</li>
       <li>下面兩行字：<b>為什麼錯</b>（會讓人誤以為什麼）、<b>怎麼改</b>（改了哪個設定）。</li>
     </ul></div>
-  <div class="box tip"><b>最好選「自己做分析時差點犯的錯」</b>例如你們做分析 4 時，Excel 自動把 Y 軸從 3 開始，你們發現後改成 0，這就是最真實的案例。截下「改之前」和「改之後」兩張圖就可以了。</div>
+  <div class="box tip"><b>最好選「自己做分析時差點犯的錯」</b>例如做分析 4 的直條圖時，Excel 自動選的 Y 軸常常不是從 0 開始（這份資料會從 2.9 開始）。如果你們真的遇到，再改成 0，這就是最真實的案例。截下「改之前」和「改之後」兩張圖就可以了。</div>
 </section>
 
 <section>
@@ -36,7 +36,7 @@
   <div class="btns" data-mis="m1" data-case="axis"><button data-m="bad" class="on">✗ 誤用</button><button data-m="good">✓ 修正</button></div>
   <div class="fig"><svg id="m1" viewBox="0 0 640 300"></svg></div>
   <div class="card" data-mcap="m1">
-    <p data-m="bad" style="margin:0"><b class="bad">為什麼錯？</b>Y 軸從 3.0 開始，3.42 的長條看起來是 3.09 的 4 倍多，好像「理賠過的人非常不滿意」。其實滿分 5 分，兩組只差 0.33 分。</p>
+    <p data-m="bad" style="margin:0"><b class="bad">為什麼錯？</b>Y 軸從 3.0 開始，3.42 的長條看起來是 3.09 的 4 倍多，好像「理賠過的人非常不滿意」。其實滿分 5 分，兩組只差 0.32 分（用還沒四捨五入的 3.415 − 3.094 算）。</p>
     <p data-m="good" style="margin:0"><b class="good">怎麼改？</b>點 Y 軸 → 座標軸格式 → 最小值設為 <b>0</b>（滿意度量表最大值設 5）。差距還是看得到，但不會被誇大。</p></div>
 </section>
 

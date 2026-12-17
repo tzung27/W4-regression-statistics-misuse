@@ -125,7 +125,7 @@ on("chSat",s=>hbar(s,{title:"是否曾理賠 × 對強制險的平均滿意度",
 /* ================= 誤用 vs 正確：切換按鈕 ================= */
 const MIS={
   axis:{bad:{bad:1,title:"✗ Y 軸從 3.0 開始：看起來差了 4 倍",cats:SAT.claim.cats,v:SAT.claim.v,ymin:3,ymax:3.5,step:.1,ylab:"平均滿意度",fmt:v=>v.toFixed(2),colors:[PAL[0],PAL[1]]},
-        good:{title:"✓ Y 軸從 0 開始（滿分 5）：其實只差 0.33 分",cats:SAT.claim.cats,v:SAT.claim.v,ymin:0,ymax:5,step:1,ylab:"平均滿意度",fmt:v=>v.toFixed(2),colors:[PAL[0],PAL[1]]}},
+        good:{title:"✓ Y 軸從 0 開始（滿分 5）：其實只差 0.32 分",cats:SAT.claim.cats,v:SAT.claim.v,ymin:0,ymax:5,step:1,ylab:"平均滿意度",fmt:v=>v.toFixed(2),colors:[PAL[0],PAL[1]]}},
   abs:{bad:{bad:1,title:"✗ 只看人數：機車出事的人最多",cats:["機車","汽車","小貨車/商用車"],v:[47,34,7],ymin:0,ymax:50,step:10,ylab:"有事故的人數",colors:[PAL[1],PAL[1],PAL[1]],notes:["","",""]},
        good:{title:"✓ 看比例：每 100 位騎士／駕駛有幾位出事",cats:["機車","汽車","小貨車/商用車"],v:[26.7,32.1,41.2],ymin:0,ymax:50,step:10,unit:"%",ylab:"有事故的比例",colors:[PAL[2],PAL[2],PAL[2]],notes:["47 ÷ 176 人","34 ÷ 106 人","7 ÷ 17 人"]}},
   small:{bad:{bad:1,title:"✗ 大客車事故率 100%？最危險？",cats:["大客車/大車","小貨車/商用車","汽車","機車"],v:[100,41.2,32.1,26.7],ymin:0,ymax:100,step:20,unit:"%",ylab:"有事故的比例",colors:[C.warn,PAL[0],PAL[0],PAL[0]]},
